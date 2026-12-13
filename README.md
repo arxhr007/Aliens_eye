@@ -102,8 +102,15 @@ From source:
 ```bash
 git clone https://github.com/arxhr007/Aliens_eye.git
 cd Aliens_eye
-pip install -e .
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,train]"
+python -m pytest -q
 ```
+
+`.[dev,train]` installs the development and training dependencies needed for
+the full test suite. For runtime use only, install with `python -m pip install -e .`.
 
 ## Usage
 
