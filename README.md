@@ -112,6 +112,8 @@ python -m pytest -q
 `.[dev,train]` installs the development and training dependencies needed for
 the full test suite. For runtime use only, install with `python -m pip install -e .`.
 
+On Windows, activate the environment with `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
+
 ## Usage
 
 ```bash
