@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.13.1 (2026-12-17)
+
+### Changed
+- The banner's eight-pointed star (✴) is now a plain one (✦): some terminals and fonts
+  drew the old character as a colour emoji, which pushed the art out of line.
+- The README opens with a short demo GIF of a scan.
+
 ## 2.13.0 (2026-12-16)
 
 ### Added
