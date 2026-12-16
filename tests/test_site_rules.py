@@ -424,3 +424,114 @@ async def test_a_made_up_name_is_never_found(tmp_path, logger):
             scanner.config.control_check = control_check
             result = await scanner._scan_site(site.name, site.url, name, None, None)
             assert result["status"] != "Found", (rule, control_check)
+
+
+# --- browser re-checks on the catalog path ---------------------------------------
+
+class FakeBrowser:
+    """Stands in for BrowserFallback: ``pages(url) -> (status, html, final_url)``."""
+
+    def __init__(self, pages):
+        self.pages, self.seen = pages, []
+
+    async def fetch_page(self, url):
+        self.seen.append(url)
+        answer = self.pages(url)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+
+def browser_scanner(site, tmp_path, logger, plain, rendered):
+    scanner = scanner_for(site, tmp_path, logger, plain)
+    scanner.config.use_playwright = True
+    scanner.browser_fallback = FakeBrowser(rendered)
+    return scanner
+
+
+WALL = html("<p>Checking your browser before accessing the site.</p>", "Just a moment...")
+NOT_A_MEMBER = html('<div class="no-such-member">There is no such member.</div>', "Not found")
+
+
+async def test_a_blocked_catalog_page_is_read_in_the_browser(tmp_path, logger):
+    site = definition(**HTML_RULE)
+
+    def plain(url):
+        return fetched(url, WALL, 403, content_type="text/html")
+
+    def rendered(url):
+        return (200, PROFILE, url) if url.endswith("/alice") else (404, NOT_A_MEMBER, url)
+
+    scanner = browser_scanner(site, tmp_path, logger, plain, rendered)
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    checks = result["ai_analysis"]["explanation"]["checks"]
+    assert result["status"] == "Found"
+    assert checks["browser"]["outcome"] == "selected"
+    assert checks["control"]["outcome"] == "different"         # the control was rendered too
+    assert len(scanner.browser_fallback.seen) == 2
+
+
+async def test_a_made_up_name_behind_a_wall_is_not_found_in_the_browser(tmp_path, logger):
+    site = definition(**HTML_RULE)
+    scanner = browser_scanner(
+        site, tmp_path, logger,
+        lambda url: fetched(url, WALL, 403, content_type="text/html"),
+        lambda url: (404, NOT_A_MEMBER, url),
+    )
+    result = await scanner._scan_site(site.name, site.url, "zq0f3a9c1d7e5b2a", None, None)
+    assert result["status"] == "Not Found"
+
+
+async def test_a_page_that_stays_a_challenge_keeps_the_plain_answer(tmp_path, logger):
+    site = definition(**HTML_RULE)
+    scanner = browser_scanner(
+        site, tmp_path, logger,
+        lambda url: fetched(url, WALL, 403, content_type="text/html"),
+        lambda url: (403, WALL, url),
+    )
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    assert result["status"] == "Maybe"
+    assert result["ai_analysis"]["explanation"]["checks"]["browser"]["outcome"] == "still_blocked"
+
+
+async def test_a_browser_failure_keeps_the_plain_answer(tmp_path, logger):
+    site = definition(**HTML_RULE)
+    scanner = browser_scanner(
+        site, tmp_path, logger,
+        lambda url: fetched(url, WALL, 403, content_type="text/html"),
+        lambda url: RuntimeError("no browser"),
+    )
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    assert result["status"] == "Maybe"
+    assert result["ai_analysis"]["explanation"]["checks"]["browser"]["outcome"] == "unavailable"
+
+
+async def test_an_open_page_never_starts_the_browser(tmp_path, logger):
+    site = definition(**HTML_RULE)
+
+    def plain(url):
+        return fetched(url, PROFILE if url.endswith("/alice") else SIGN_IN, content_type="text/html")
+
+    scanner = browser_scanner(site, tmp_path, logger, plain, lambda url: (200, "", url))
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    assert result["status"] == "Found"
+    assert not scanner.browser_fallback.seen
+
+
+async def test_api_probes_and_disabled_browsers_are_never_rendered(tmp_path, logger):
+    probe = definition(**WIKI)       # has a probe_url: answers JSON
+    scanner = browser_scanner(
+        probe, tmp_path, logger, lambda url: fetched(url, "{}", 403), lambda url: (200, PROFILE, url),
+    )
+    await scanner._scan_site(probe.name, probe.url, "alice", None, None)
+    assert not scanner.browser_fallback.seen
+
+    page = definition(**HTML_RULE)
+    scanner = browser_scanner(
+        page, tmp_path / "off", logger,
+        lambda url: fetched(url, WALL, 403, content_type="text/html"), lambda url: (200, PROFILE, url),
+    )
+    scanner.config.use_playwright = False
+    result = await scanner._scan_site(page.name, page.url, "alice", None, None)
+    assert not scanner.browser_fallback.seen
+    assert result["ai_analysis"]["explanation"]["checks"]["browser"]["outcome"] == "disabled"

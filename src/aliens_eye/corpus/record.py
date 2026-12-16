@@ -131,6 +131,7 @@ class RecordingFetcher:
                     notes={
                         **dict(context.get("notes") or {}),
                         **({"request_identity": config.request.identity} if config.request is not None else {}),
+                        **({"via": result.via} if result.via != "http" else {}),
                     },
                 )
             )

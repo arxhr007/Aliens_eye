@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.13.0 (2026-12-16)
+
+### Added
+- **Browser-like retries for blocked sites.** When a site answers 401, 403, 429 or 503, or
+  drops the connection, the request is sent once more with Chrome's TLS and HTTP/2
+  handshake (new dependency: `curl_cffi`). The answer is judged by the same rules and
+  checks as any other; a second block keeps the first answer. The retry keeps the
+  network guard: http(s) only, every redirect hop checked, and the checked address is
+  the one connected to. Skipped through a SOCKS proxy. `--no-impersonate`, or
+  `"impersonate": false` in `config.json`, turns it off. Recorded corpora note which
+  client produced each page.
+- **`--playwright` now covers catalog sites.** A catalog site that still answers with a
+  block or a challenge page is rendered in a browser, for the profile and for its control
+  username alike; before, catalog sites skipped the browser entirely. API-probe sites are
+  never rendered. The `browser` extra now installs Patchright (Playwright without the
+  automation tells) and uses it when present, Playwright otherwise. Every document the
+  browser loads, redirects included, must be on a public address.
+
 ## 2.12.0 (2026-11-19)
 
 ### Removed

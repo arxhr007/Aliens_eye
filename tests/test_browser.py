@@ -113,6 +113,15 @@ def world(monkeypatch):
     package.async_api = module
     monkeypatch.setitem(sys.modules, "playwright", package)
     monkeypatch.setitem(sys.modules, "playwright.async_api", module)
+    # These tests drive the fake Playwright; a real Patchright, if installed,
+    # would otherwise be preferred over it.
+    monkeypatch.setitem(sys.modules, "patchright", None)
+    monkeypatch.setitem(sys.modules, "patchright.async_api", None)
+
+    async def public(url, allow_private=False):
+        return True
+
+    monkeypatch.setattr("aliens_eye.core.netguard.is_public_url", public)
     return world
 
 
@@ -265,3 +274,44 @@ async def test_a_driver_that_cannot_start_is_stopped_and_can_be_retried(world, m
     assert content == "<html>ok</html>"
     assert len(starters) == 2 and len(world.browsers) == 1
     await fallback.close()
+
+
+async def test_an_interstitial_is_given_time_to_hand_over_to_the_page(world):
+    """A challenge that loads the real page on its own is read as that page and its status."""
+    class Response:
+        def __init__(self, status, frame):
+            self.status, self.frame = status, frame
+            self.request = types.SimpleNamespace(resource_type="document")
+
+    class SlowPage(FakePage):
+        main_frame = object()
+
+        def on(self, event, handler):
+            self.handler = handler
+
+        async def goto(self, url, **kwargs):
+            await super().goto(url, **kwargs)
+            self.handler(Response(403, self.main_frame))
+            return Response(403, self.main_frame)
+
+        async def wait_for_function(self, script, timeout):
+            self.waited = timeout
+            self.handler(Response(200, self.main_frame))
+
+        async def wait_for_load_state(self, state, timeout):
+            pass
+
+    async def new_page(self):
+        page = SlowPage(self.world)
+        self.world.all_pages.append(page)
+        return page
+
+    FakeContext.new_page, original = new_page, FakeContext.new_page
+    try:
+        fallback = BrowserFallback(timeout=5, user_agent="test")
+        status, content, _ = await fallback.fetch_page("https://example.test/alice")
+        await fallback.close()
+    finally:
+        FakeContext.new_page = original
+    assert status == 200 and content == "<html>ok</html>"
+    assert world.all_pages[-1].waited == 12_000

@@ -61,6 +61,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **Resumable scans** — checkpoint progress and continue after an interruption (`--resume file.jsonl`)
 - **Modern terminal UI** — live progress, sorted result tables, summary panels (powered by [rich](https://github.com/Textualize/rich)); plus an interactive browser (`aliens_eye tui`, optional extra)
 - **MCP server** — expose scanning to LLM agents (`aliens_eye serve`, optional extra)
+- **Past script blockers** — a site that answers 401/403/429/503 is asked once more with a browser-like connection (Chrome's TLS and HTTP/2 handshake, via curl_cffi); `--no-impersonate` turns it off
 - **Proxy & Tor support** — `--proxy socks5://...` or just `--tor`
 - **Site filtering** — `--site github,reddit`, `--exclude-site`, `--no-nsfw`, plus drop-in `sites.d/` plugin site maps
 - **A second opinion on every Found** — the site is also asked for a username that cannot exist; if it shows the same page, the hit is downgraded to Maybe
@@ -69,7 +70,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **Ablations** — `aliens_eye eval ablate` scores detector configurations with bootstrap confidence intervals
 - **Retrainable + active learning** — retrain with `aliens_eye train`, or hand-label uncertain hits with `aliens_eye label`
 - **Reports** in JSON, CSV, HTML, Markdown, PDF, and graph formats (GEXF, Mermaid, Maltego CSV)
-- **Playwright fallback** for JavaScript-heavy pages (optional extra)
+- **Browser re-checks** (`--playwright`, optional extra) — sites that still block after the browser-like retry, and JavaScript-heavy pages, are rendered in a real Chromium driven by Patchright
 
 ## Install
 
@@ -80,8 +81,8 @@ pip install aliens-eye
 Optional extras:
 
 ```bash
-pip install "aliens-eye[browser]"   # Playwright fallback for hard pages
-python -m playwright install chromium
+pip install "aliens-eye[browser]"   # browser re-checks for hard pages (Patchright)
+python -m patchright install chromium
 
 pip install "aliens-eye[train]"     # scikit-learn, for retraining the ML model
 pip install "aliens-eye[correlate]" # Pillow, for avatar-image matching in --correlate
@@ -224,6 +225,8 @@ A **Found** then has to survive three checks, because a page is scored on how pr
 - an HTTP `404`/`410` is reported as Not Found, and any other error code as Maybe at most;
 - a bot-check or error page is capped at Maybe;
 - the site is asked for a random control username, and if it answers with the same page, the result is capped at Maybe (`--no-control-check` skips this; it costs one extra request per Found).
+
+A site that blocks the first request (401/403/429/503, or a dropped connection) is asked once more with a browser-like connection. The second answer is judged by the same checks; if it is also a block, the first answer stands. The retry never leaves public addresses and pins the address it checked. It is skipped through a SOCKS proxy; `--no-impersonate` (or `"impersonate": false` in `config.json`) turns it off. With `--playwright` (and the `browser` extra), a catalog site that still answers with a block or a challenge page is then rendered in a real browser; API-probe sites never are.
 
 > **Treat Found/Maybe as leads to verify, not as findings or proof of identity.** The shipped model was fit on 1,455 samples and is unchanged by the catalog expansion. Archived benchmark results describe particular captured responses, not current live accuracy. Historical splits used site names, and aliases such as `chess` / `chess.com` cross that boundary; older “unseen platform” claims therefore need qualification. New training collection excludes holdout host groups, and new grouped cross-validation keeps aliases together. Source-provided account labels still require independent review.
 

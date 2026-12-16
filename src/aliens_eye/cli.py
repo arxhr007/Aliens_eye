@@ -101,7 +101,13 @@ def build_parser() -> ArgumentParser:
     parser.add_argument(
         "--playwright",
         action="store_true",
-        help="Enable Playwright fallback for Maybe results (requires aliens-eye[browser])",
+        help="Re-read pages in a browser: Maybe results from custom site maps, and catalog sites that block "
+             "the plain request (requires aliens-eye[browser]; uses Patchright when installed)",
+    )
+    parser.add_argument(
+        "--no-impersonate",
+        action="store_true",
+        help="Do not re-ask blocked sites (401/403/429/503) with a browser-like connection",
     )
     parser.add_argument(
         "--no-control-check",
@@ -547,6 +553,7 @@ def apply_config(config: ScannerConfig, data: dict) -> dict:
         "output_dir": "output_dir",
         "use_playwright": "use_playwright",
         "control_check": "control_check",
+        "impersonate": "impersonate",
         "max_fingerprints_per_label": "max_fingerprints_per_label",
         "proxy": "proxy",
         "use_ml": "use_ml",
@@ -596,6 +603,8 @@ def apply_cli_overrides(config: ScannerConfig, args) -> None:
         config.use_playwright = True
     if getattr(args, "no_control_check", False):
         config.control_check = False
+    if getattr(args, "no_impersonate", False):
+        config.impersonate = False
     if args.tor:
         config.proxy = TOR_PROXY
     elif args.proxy:
@@ -774,14 +783,14 @@ async def run_scan(args) -> None:
     browser_fallback = None
     if config.use_playwright:
         browser_fallback = BrowserFallback(config.timeout, DEFAULT_USER_AGENT)
-        # Sites with a catalog rule are judged by that rule and are not rendered
-        # in a browser; saying so beats a flag that silently does nothing.
-        ruled = len(getattr(sites_data, "definitions", {}))
-        if ruled:
-            logger.warning(
-                "Browser re-checks apply to %d of %d sites: the %d with a catalog "
-                "rule are judged by that rule (a custom --sites map is re-checked in full)",
-                len(sites_data) - ruled, len(sites_data), ruled,
+        # Catalog sites are re-read in the browser only when they block the
+        # plain request; sites answered through an API probe never are.
+        definitions = getattr(sites_data, "definitions", {})
+        probes = sum(1 for site in definitions.values() if site.probe_url or site.headers)
+        if probes:
+            logger.info(
+                "Browser re-checks: catalog sites only when blocked; %d API-probe sites are never rendered",
+                probes,
             )
 
     checkpoint = None

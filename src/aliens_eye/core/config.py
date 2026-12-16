@@ -200,6 +200,9 @@ class ScannerConfig:
     # downgrade to Maybe when both answers are the same page. One extra request
     # per site that reports Found.
     control_check: bool = True
+    # When a site answers with a block (401/403/429/503, or drops the
+    # connection), ask once more with a browser's TLS/HTTP-2 handshake.
+    impersonate: bool = True
     max_fingerprints_per_label: int = 50
     proxy: str | None = None
     include_sites: list[str] | None = None

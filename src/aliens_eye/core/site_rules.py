@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 import secrets
 import string
@@ -140,6 +141,66 @@ def _control_is_wall(scanner, control, name: str, site: SiteDefinition) -> bool:
     return _looks_like_bot_wall(bundle.signals)
 
 
+def _browser_enabled(scanner, site: SiteDefinition) -> bool:
+    """Whether a page of ``site`` may be re-read in the browser when it is blocked.
+
+    Only profile pages: an API probe answers JSON, which a browser would wrap
+    in its own viewer, and a probe with custom headers would lose them.
+    """
+    return bool(
+        scanner.config.use_playwright and scanner.browser_fallback is not None
+        and not site.probe_url and not site.headers
+    )
+
+
+def _challenge_page(response) -> bool:
+    """A challenge or block page, judged from the status and the title alone."""
+    from .impersonate import is_blocked
+
+    if is_blocked(response):
+        return True
+    title = response.content[:4096].lower()
+    return any(marker in title for marker in (
+        "<title>just a moment", "<title>attention required", "<title>access denied",
+        "<title>checking your browser", "cf-challenge", "challenge-platform",
+    ))
+
+
+async def _fetch(scanner, site: SiteDefinition, session, url, config, rate_limiter, observation):
+    """The site's answer, re-read in the browser when the plain request was blocked.
+
+    The rendered page replaces the blocked one only when it is not itself a
+    block, so every check after this reads the best answer the site gave.
+    """
+    from .http import FetchResult
+
+    response = await scanner.fetch(session, url, config, rate_limiter, scanner.logger)
+    if not _browser_enabled(scanner, site) or not _challenge_page(response):
+        return response
+    if observation is not None:
+        observation.update(outcome="attempted", source="rendered")
+    started = asyncio.get_running_loop().time()
+    try:
+        code, content, final_url = await scanner.browser_fallback.fetch_page(url)
+    except Exception as exc:  # noqa: BLE001 - the plain answer stands
+        scanner.logger.debug("Browser re-check failed for %s: %s", site.name, exc)
+        if observation is not None:
+            observation["outcome"] = "unavailable"
+        return response
+    rendered = FetchResult(
+        url=url, final_url=final_url, status=code or 200, content=content,
+        response_time=asyncio.get_running_loop().time() - started, headers={"Content-Type": "text/html"},
+        error=None, redirect_count=0, via="browser",
+    )
+    if _challenge_page(rendered):
+        if observation is not None:
+            observation["outcome"] = "still_blocked"
+        return response
+    if observation is not None:
+        observation.update(outcome="selected", code=rendered.status)
+    return rendered
+
+
 async def scan_defined_site(scanner, site: SiteDefinition, username, session, rate_limiter) -> dict:
     from .scanner import _looks_like_bot_wall
 
@@ -158,7 +219,7 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
         "http": {"outcome": "not_run", "source": "http"},
         "bot_wall": {"outcome": "not_run", "source": "http"},
         "control": {"outcome": "not_run" if scanner.config.control_check else "disabled"},
-        "browser": {"outcome": "disabled", "source": "http"},
+        "browser": {"outcome": "not_run" if _browser_enabled(scanner, site) else "disabled", "source": "http"},
     }
     details, initial, reason = None, None, None
     response = None
@@ -170,7 +231,7 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
         reason = "invalid_site_username"
     else:
         config = replace(scanner.config, request=request)
-        response = await scanner.fetch(session, request.url, config, rate_limiter, scanner.logger)
+        response = await _fetch(scanner, site, session, request.url, config, rate_limiter, checks["browser"])
         checks["http"].update(outcome="unavailable" if response.error else "received", code=response.status)
         if response.error:
             status = "Timeout" if response.status == 408 else "Error"
@@ -249,9 +310,9 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     control = None
                     if name:
                         control_request = site.request(name)
-                        control = await scanner.fetch(
-                            session, control_request.url, replace(scanner.config, request=control_request),
-                            rate_limiter, scanner.logger,
+                        control = await _fetch(
+                            scanner, site, session, control_request.url,
+                            replace(scanner.config, request=control_request), rate_limiter, None,
                         )
                     scanner._defined_controls[key] = (name, control)
                 name, control = scanner._defined_controls[key]
