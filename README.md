@@ -19,8 +19,7 @@
 <a href="#"><img alt="License" src="https://img.shields.io/github/license/arxhr007/Aliens_eye?color=orange&style=for-the-badge"></a>
 </p>
 
-<!-- TODO: record a demo GIF (e.g. with vhs or asciinema) and drop it at docs/demo.gif -->
-<!-- <p align="center"><img src="docs/demo.gif" width="700"></p> -->
+<p align="center"><img src="https://raw.githubusercontent.com/arxhr007/Aliens_eye/main/docs/demo.gif" alt="aliens_eye scanning a username" width="760"></p>
 
 ---
 
