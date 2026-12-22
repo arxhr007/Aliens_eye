@@ -59,7 +59,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **Watch mode** — re-scan on an interval and alert on changes, optionally to a webhook (`--watch 6h --notify <url>`)
 - **Resumable scans** — checkpoint progress and continue after an interruption (`--resume file.jsonl`)
 - **Modern terminal UI** — live progress, sorted result tables, summary panels (powered by [rich](https://github.com/Textualize/rich)); plus an interactive browser (`aliens_eye tui`, optional extra)
-- **MCP server** — expose scanning to LLM agents (`aliens_eye serve`, optional extra)
+- **MCP server** — let an LLM agent scan (`aliens_eye serve`, optional extra); it gets the hits and the counts, and the complete report stays on disk
 - **Past script blockers** — a site that answers 401/403/429/503 is asked once more with a browser-like connection (Chrome's TLS and HTTP/2 handshake, via curl_cffi); `--no-impersonate` turns it off
 - **Proxy & Tor support** — `--proxy socks5://...` or just `--tor`
 - **Site filtering** — `--site github,reddit`, `--exclude-site`, `--no-nsfw`, plus drop-in `sites.d/` plugin site maps
@@ -159,6 +159,9 @@ aliens_eye username --json-stdout | jq '.variations[].sites | to_entries[] | sel
 # Only Found/Maybe sites in the report (the counts still cover every site scanned)
 aliens_eye username --json-stdout --only-found
 
+# List the sites that gave no clear answer too (reports always contain them)
+aliens_eye username --show-maybe
+
 # View results from a previous scan
 aliens_eye -r results/username_advanced_20260611_120000.json
 
@@ -223,7 +226,9 @@ A **Found** then has to survive three checks, because a page is scored on how pr
 
 - an HTTP `404`/`410` is reported as Not Found, and any other error code as Maybe at most;
 - a bot-check or error page is capped at Maybe;
-- the site is asked for a random control username, and if it answers with the same page, the result is capped at Maybe (`--no-control-check` skips this; it costs one extra request per Found).
+- the site is asked for a random control username, and if it answers with the same page, the result is capped at Maybe (`--no-control-check` skips this; it costs one extra request per Found);
+- a site that answers the control username with `404` and the searched one with success has told them apart, even where the text is the same;
+- on some 350 sites the catalog records where unknown names are sent (a sign-in page, a member list), and landing there is Not Found. A GitLab server that has since closed to visitors sends everybody there, so its public `/explore` page is checked first.
 
 A site that blocks the first request (401/403/429/503, or a dropped connection) is asked once more with a browser-like connection. The second answer is judged by the same checks; if it is also a block, the first answer stands. The retry never leaves public addresses and pins the address it checked. It is skipped through a SOCKS proxy; `--no-impersonate` (or `"impersonate": false` in `config.json`) turns it off. With `--playwright` (and the `browser` extra), a catalog site that still answers with a block or a challenge page is then rendered in a real browser; API-probe sites never are.
 
@@ -355,7 +360,7 @@ Aliens Eye merges a JSON config file with CLI flags (CLI wins). Search order wit
 
 ```json
 {
-  "concurrent": 50,
+  "concurrent": 100,
   "timeout": 10.0,
   "retries": 2,
   "rate_limit_delay": 0.2,

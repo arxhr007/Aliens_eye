@@ -36,9 +36,9 @@ TOR_PROXY = "socks5://127.0.0.1:9050"
 def display_banner(site_count: int) -> None:
     console = get_console()
     banner = rf"""[yellow]
-"[blue]New AI detection
-  feature improves
-   accuracy by 40%[/blue][yellow]"        "[blue]Scans {site_count} websites[/blue][yellow]"
+"[blue]Every hit is
+  checked against a
+   made-up name[/blue][yellow]"        "[blue]Scans {site_count} websites[/blue][yellow]"
        [red]★   [white]\\[yellow]  _.-'~~~~'-._  [white] /[yellow]
    [blue]☾[yellow]      .-~ [green]\__/[magenta]  \__/[yellow] ~-.         .
         .-~  [green] ([red]oo[green]) [magenta] ([red]oo[magenta])    [yellow]~-.
@@ -183,6 +183,10 @@ def build_parser() -> ArgumentParser:
     parser.add_argument("--from-phone", type=str, help="Seed usernames from a phone number")
     parser.add_argument(
         "--only-found", action="store_true", help="Report only Found/Maybe results"
+    )
+    parser.add_argument(
+        "--show-maybe", action="store_true",
+        help="List Maybe results in the terminal too (reports always contain them)",
     )
     parser.add_argument(
         "--json-stdout", action="store_true", help="Print results JSON to stdout (implies --plain)"
@@ -471,7 +475,7 @@ def choose_scan_level(username: str, n_sites: int, console) -> str:
 def apply_scan_profile(config: ScannerConfig, profile: str, args) -> None:
     presets = {
         "quick": {
-            "concurrent": 25,
+            "concurrent": 100,
             "timeout": 6.0,
             "retries": 1,
             "backoff_base": 0.3,
@@ -481,7 +485,7 @@ def apply_scan_profile(config: ScannerConfig, profile: str, args) -> None:
             "use_playwright": False,
         },
         "aggressive": {
-            "concurrent": 80,
+            "concurrent": 120,
             "timeout": 15.0,
             "retries": 3,
             "backoff_base": 0.4,
@@ -559,6 +563,7 @@ def apply_config(config: ScannerConfig, data: dict) -> dict:
         "use_ml": "use_ml",
         "exclude_nsfw": "exclude_nsfw",
         "explain": "explain",
+        "show_maybe": "show_maybe",
         "catalog": "catalog",
         "include_tags": "include_tags",
         "include_sources": "include_sources",
@@ -621,6 +626,8 @@ def apply_cli_overrides(config: ScannerConfig, args) -> None:
     config.exclude_sites = parse_site_list(args.exclude_site)
     if args.only_found:
         config.only_found = True
+    if getattr(args, "show_maybe", False):
+        config.show_maybe = True
     if args.json_stdout:
         config.json_stdout = True
         config.plain_output = True
@@ -728,7 +735,7 @@ async def run_scan(args) -> None:
 
     exporter_dir = config.output_dir
     if args.read:
-        ResultsExporter(exporter_dir, explain=config.explain).display_results_from_file(args.read)
+        ResultsExporter(exporter_dir, explain=config.explain, show_maybe=config.show_maybe).display_results_from_file(args.read)
         return
 
     sites_data = prepare_sites(config, logger, sites_dir=args.sites_dir)

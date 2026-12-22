@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 from datetime import datetime
 from html import escape as _esc
 from pathlib import Path
@@ -11,7 +12,7 @@ from rich.text import Text
 
 from aliens_eye.core.explain import explanation_lines
 from aliens_eye.core.report import ReportError, load_report
-from aliens_eye.utils.console import build_results_table, get_console, render_explanations
+from aliens_eye.utils.console import ScanView, build_results_table, get_console, render_explanations
 
 KNOWN_FORMATS = {
     "json", "csv", "html", "md", "markdown",
@@ -20,6 +21,11 @@ KNOWN_FORMATS = {
 
 # Formats that need the correlation graph rather than the flat report.
 GRAPH_FORMATS = {"gexf", "maltego", "mermaid"}
+
+
+def safe_stem(text: str) -> str:
+    """``text`` as a file name: a username may hold a slash or a colon, a file name may not."""
+    return re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", text)
 
 
 def _md_cell(value: Any) -> str:
@@ -38,10 +44,14 @@ class ResultsExporter:
     # short scan.
     only_found: bool = False
     explain: bool = False
+    show_maybe: bool = False
 
-    def __init__(self, output_dir: Path, only_found: bool = False, explain: bool = False) -> None:
+    def __init__(
+        self, output_dir: Path, only_found: bool = False, explain: bool = False, show_maybe: bool = False,
+    ) -> None:
         self.only_found = only_found
         self.explain = explain
+        self.show_maybe = show_maybe
         self.output_dir = output_dir
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.console = get_console()
@@ -64,7 +74,7 @@ class ResultsExporter:
         if domains is not None:
             results_data["domains"] = domains
         written: list[Path] = []
-        stem = f"{base_username}_{level}_{timestamp}"
+        stem = safe_stem(f"{base_username}_{level}_{timestamp}")
 
         if "json" in formats or "all" in formats:
             json_path = self.output_dir / f"{stem}.json"
@@ -535,6 +545,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 -r["confidence"],
             )
         )
-        self.console.print(build_results_table(rows))
         if self.explain:
+            self.console.print(build_results_table(rows))
             render_explanations(self.console, rows)
+        else:
+            ScanView(self.console).render_results(rows, self.show_maybe)

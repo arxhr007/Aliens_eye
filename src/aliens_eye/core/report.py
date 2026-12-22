@@ -83,6 +83,36 @@ def iter_sites(report: dict[str, Any]):
             yield variation, site, info
 
 
+def summarize_report(report: dict[str, Any], limit: int = 200, include_maybe: bool = False) -> dict[str, Any]:
+    """The part of a report worth reading first: who was found where, and the counts.
+
+    Most certain first. ``not_listed`` counts the profiles left out by ``limit``.
+    """
+    counts: dict[str, int] = {}
+    rows = []
+    for variation, site, info in iter_sites(report):
+        status = info.get("status", "")
+        counts[status] = counts.get(status, 0) + 1
+        if status == "Found" or (include_maybe and status == "Maybe"):
+            profile = ((info.get("ai_analysis") or {}).get("signals") or {}).get("profile") or {}
+            row = {
+                "username": variation, "site": site, "status": status,
+                "confidence": info.get("confidence", 0), "url": info.get("url", ""),
+            }
+            if profile.get("name_from_profile") and profile.get("name"):
+                row["name"] = profile["name"]
+            if profile.get("bio"):
+                row["bio"] = profile["bio"][:200]
+            rows.append(row)
+    rows.sort(key=lambda row: (row["status"] != "Found", -row["confidence"], row["site"]))
+    limit = max(0, limit)
+    summary = report.get("scan_summary", {})
+    return {
+        "username": summary.get("base_username", ""), "level": summary.get("scan_level", ""),
+        "counts": counts, "profiles": rows[:limit], "not_listed": max(0, len(rows) - limit),
+    }
+
+
 def found_keys(report: dict[str, Any]) -> set[str]:
     """Set of ``variation:site`` keys with status ``Found`` in a report."""
     return {

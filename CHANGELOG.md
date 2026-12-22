@@ -1,5 +1,47 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `--show-maybe` (`"show_maybe"` in `config.json`) lists Maybe results in the terminal.
+- `scripts/bench_corpus.py` judges a frozen corpus with the current code in about twenty
+  seconds and lists every site whose verdict changed since an earlier run.
+- `scripts/verify_catalog.py landings` learns from a corpus where each site sends names it
+  does not have; site definitions can carry it as `missing_url`.
+
+### Changed
+- **More real accounts are Found.** When a site answers a made-up name with 404 and the
+  searched one with success, that now counts as the site's own answer even when both pages
+  read the same, as on wikis where the account has no user page.
+- **Fewer made-up names end as Maybe.** 347 sites send unknown names to a fixed page, such as
+  a sign-in page or a member list. Landing there is now Not Found. GitLab servers that have
+  closed to visitors send everybody to their sign-in page; those are recognised and stay Maybe.
+- After a scan, and with `-r`, the terminal lists the Found sites and counts the Maybes in
+  one line. Saved reports are unchanged.
+- Scans are faster: 100 requests at a time by default (was 50; `--profile quick` was 25), a
+  site that timed out twice is not asked a third time, and certificate errors and refused
+  addresses are not retried.
+- The MCP server's `scan_username` returns the hits, the counts and the path of the complete
+  report instead of the report itself, which runs to tens of megabytes. It takes
+  `sites_like`, `include_maybe` and `limit`, and reports progress. `correlate` and
+  `read_report` take that path; `read_report` can return one site in full.
+- Ten catalog sites whose name carried a source prefix are now called, for example,
+  `flickr #2`. The old names still work with `--site`.
+- The banner no longer claims an accuracy gain that the evaluation does not support.
+
+### Fixed
+- The made-up name a Found is checked against now has the length and shape of the searched
+  one. It was always 16 characters, so a site that refuses long names and shows a page for
+  every shorter one seemed to confirm accounts that do not exist.
+- The Twitch team page is disabled: from its second visit on it shows a team page for any
+  name at all.
+- A blank page is no longer a hit merely for differing from the check page.
+- `aliens_eye serve` works with version 2 of the `mcp` package. A fresh install of the
+  `serve` extra gets that version, and the server refused to start with it.
+- "Making sure you're not a bot!" and two similar pages are recognised as bot checks, and
+  `--playwright` re-reads them in a browser.
+- A username containing a slash or a colon no longer breaks saving its report.
+
 ## 2.13.1 (2026-12-17)
 
 ### Changed

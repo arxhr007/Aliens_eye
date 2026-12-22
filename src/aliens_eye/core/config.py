@@ -185,7 +185,7 @@ def default_fingerprints_path() -> Path:
 
 @dataclass
 class ScannerConfig:
-    concurrent: int = 50
+    concurrent: int = 100
     timeout: float = 10.0
     max_content_bytes: int = 100_000
     retries: int = 2
@@ -215,6 +215,7 @@ class ScannerConfig:
     only_found: bool = False
     json_stdout: bool = False
     explain: bool = False
+    show_maybe: bool = False
     # Scans use the full verified catalog unless told otherwise; "standard"
     # is the smaller original list (also what evaluation and training read).
     catalog: str = DEFAULT_CATALOG

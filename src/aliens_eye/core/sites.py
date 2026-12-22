@@ -12,7 +12,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, quote, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, unquote, urlsplit, urlunsplit
 
 SCHEMA_VERSION = 1
 MAX_CATALOG_BYTES = 32_000_000
@@ -32,6 +32,16 @@ def canonical_template(url: str) -> str:
     if port and port not in (80, 443):
         host = f"{host}:{port}"
     return urlunsplit(("", host, parsed.path.rstrip("/"), parsed.query, ""))
+
+
+def landing(url: str) -> str:
+    """Where a request ended up, as a lowercase ``host/path`` without ``www.`` or the query."""
+    try:
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").removeprefix("www.")
+    except ValueError:
+        return ""
+    return f"{host}{unquote(parsed.path).rstrip('/')}".lower()
 
 
 def training_group(site: str, template: str | None = None) -> str:
@@ -192,6 +202,10 @@ class SiteDefinition:
     upstream_name: str = ""
     aliases: tuple[str, ...] = ()
     also_in: tuple[str, ...] = ()
+    #: Where the site sends a request for a username it does not have, as
+    #: ``host/path`` (see ``landing``): its sign-in page, a member list, the
+    #: front page. Only set when a real account was seen to land elsewhere.
+    missing_url: str | None = None
 
     @classmethod
     def from_dict(cls, name: str, data: dict[str, Any]) -> SiteDefinition:
@@ -219,7 +233,7 @@ class SiteDefinition:
         for key in ("follow_redirects", "nsfw", "disabled"):
             if key in values and type(values[key]) is not bool:
                 raise CatalogError(f"{name}: {key} must be boolean")
-        for key in ("encoding", "username_regex", "engine", "source", "upstream_name"):
+        for key in ("encoding", "username_regex", "engine", "source", "upstream_name", "missing_url"):
             if values.get(key) is not None and not isinstance(values[key], str):
                 raise CatalogError(f"{name}: {key} must be a string")
         headers = values.get("headers", {})

@@ -768,7 +768,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "3dtoday"
+      "upstream_name": "3dtoday",
+      "missing_url": "3dtoday.ru/404"
     },
     "3glaz.org": {
       "url": "http://3glaz.org/index/8-0-{}",
@@ -2956,7 +2957,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "albailassan.com"
+      "upstream_name": "albailassan.com",
+      "missing_url": "albailassan.com/vb/members"
     },
     "aleks2.ru": {
       "url": "http://aleks2.ru/index/8-0-{}",
@@ -4042,7 +4044,8 @@
         "ua"
       ],
       "source": "maigret",
-      "upstream_name": "Alushta24"
+      "upstream_name": "Alushta24",
+      "missing_url": "alushta24.org/user"
     },
     "alverde.net/forum": {
       "url": "https://alverde.net/forum/members/?username={}",
@@ -4075,7 +4078,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "alverde.net/forum"
+      "upstream_name": "alverde.net/forum",
+      "missing_url": "alverde.net/forum/members"
     },
     "amalgama-forum.com": {
       "url": "https://amalgama-forum.com/member.php?username={}",
@@ -4938,7 +4942,8 @@
         "anime"
       ],
       "source": "maigret",
-      "upstream_name": "Anime-planet"
+      "upstream_name": "Anime-planet",
+      "missing_url": "anime-planet.com/community"
     },
     "anime.web.tr": {
       "url": "http://www.anime.web.tr/yazar/{}/",
@@ -5664,7 +5669,8 @@
         "tr"
       ],
       "source": "maigret",
-      "upstream_name": "aoifansub.com/forum"
+      "upstream_name": "aoifansub.com/forum",
+      "missing_url": "aoifansub.com/forum/members"
     },
     "apclips": {
       "url": "https://apclips.com/{}",
@@ -5908,7 +5914,8 @@
         "forum"
       ],
       "source": "maigret",
-      "upstream_name": "Appian"
+      "upstream_name": "Appian",
+      "missing_url": "community.appian.com"
     },
     "appinn": {
       "url": "https://meta.appinn.net/u/{}",
@@ -6499,7 +6506,8 @@
         "forum"
       ],
       "source": "maigret",
-      "upstream_name": "argun.tc"
+      "upstream_name": "argun.tc",
+      "missing_url": "argun.tc/kullanicilar"
     },
     "arhrock": {
       "url": "https://arhrock.info/forum/members/?username={}",
@@ -6699,7 +6707,8 @@
         "hobby"
       ],
       "source": "maigret",
-      "upstream_name": "arowanaclub.ca"
+      "upstream_name": "arowanaclub.ca",
+      "missing_url": "arowanaclub.ca/forums/members"
     },
     "arrse": {
       "url": "https://www.arrse.co.uk//community/members/?username={}",
@@ -7789,7 +7798,8 @@
         "fr"
       ],
       "source": "maigret",
-      "upstream_name": "Aufeminin"
+      "upstream_name": "Aufeminin",
+      "missing_url": "aufeminin.com"
     },
     "aurreraathletic.eu": {
       "url": "https://aurreraathletic.eu/u/{}",
@@ -9638,7 +9648,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "basiliskstew.com"
+      "upstream_name": "basiliskstew.com",
+      "missing_url": "basiliskstew.com/forum/members"
     },
     "batauto.com": {
       "url": "https://batauto.com/members/?username={}",
@@ -11467,7 +11478,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "bioinformaticsonline.com"
+      "upstream_name": "bioinformaticsonline.com",
+      "missing_url": "bioinformaticsonline.com"
     },
     "biomedcentral": {
       "url": "https://www.biomedcentral.com/search?searchType=journalSearch&authors={}",
@@ -12579,7 +12591,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "bocaudua.vn"
+      "upstream_name": "bocaudua.vn",
+      "missing_url": "bocaudua.vn/members"
     },
     "bodybuilding": {
       "url": "https://bodyspace.bodybuilding.com/{}",
@@ -13313,7 +13326,8 @@
         "stock"
       ],
       "source": "maigret",
-      "upstream_name": "Brusheezy"
+      "upstream_name": "Brusheezy",
+      "missing_url": "brusheezy.com"
     },
     "brute": {
       "url": "https://brute.su/members/?username={}",
@@ -14231,7 +14245,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "capa9.net"
+      "upstream_name": "capa9.net",
+      "missing_url": "capa9.net/members"
     },
     "capfriendly": {
       "url": "https://www.capfriendly.com/users/{}",
@@ -14389,7 +14404,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "caravanvn.com"
+      "upstream_name": "caravanvn.com",
+      "missing_url": "caravanvn.com/members"
     },
     "caravelgames": {
       "url": "http://forum.caravelgames.com/member.php?Action=viewprofile&username={}",
@@ -16068,7 +16084,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "chiase.org"
+      "upstream_name": "chiase.org",
+      "missing_url": "chiase.org/members"
     },
     "chiefdelphi.com": {
       "url": "https://chiefdelphi.com/u/{}",
@@ -17211,7 +17228,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "clubskoda.ro"
+      "upstream_name": "clubskoda.ro",
+      "missing_url": "clubskoda.ro/members"
     },
     "clubsnap.com": {
       "url": "https://www.clubsnap.com//members/?username={}",
@@ -17738,7 +17756,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.electrolab.fr"
+      "upstream_name": "code.electrolab.fr",
+      "missing_url": "code.electrolab.fr/users/sign_in"
     },
     "code.facepalm.cloud": {
       "url": "https://code.facepalm.cloud/{}",
@@ -17765,7 +17784,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.fbi.h-da.de"
+      "upstream_name": "code.fbi.h-da.de",
+      "missing_url": "code.fbi.h-da.de/users/sign_in"
     },
     "code.ffdn.org": {
       "url": "https://code.ffdn.org/{}",
@@ -17780,7 +17800,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.ffdn.org"
+      "upstream_name": "code.ffdn.org",
+      "missing_url": "code.ffdn.org/users/sign_in"
     },
     "code.foo-projects.org": {
       "url": "https://code.foo-projects.org/{}",
@@ -17829,7 +17850,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.geolab.space"
+      "upstream_name": "code.geolab.space",
+      "missing_url": "code.geolab.space/users/sign_in"
     },
     "code.globenet.org": {
       "url": "https://code.globenet.org/{}",
@@ -17844,7 +17866,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.globenet.org"
+      "upstream_name": "code.globenet.org",
+      "missing_url": "code.globenet.org/users/sign_in"
     },
     "code.hackerspace.pl": {
       "url": "https://code.hackerspace.pl/{}",
@@ -17896,7 +17919,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.iarc.fr"
+      "upstream_name": "code.iarc.fr",
+      "missing_url": "code.iarc.fr/users/sign_in"
     },
     "code.ill.fr": {
       "url": "https://code.ill.fr/{}",
@@ -17985,7 +18009,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.mipt.ru"
+      "upstream_name": "code.mipt.ru",
+      "missing_url": "code.mipt.ru/users/sign_in"
     },
     "code.mschae23.de": {
       "url": "https://code.mschae23.de/{}",
@@ -18052,7 +18077,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.parsehub.com"
+      "upstream_name": "code.parsehub.com",
+      "missing_url": "code.parsehub.com/users/sign_in"
     },
     "code.ping.de": {
       "url": "https://code.ping.de/{}",
@@ -18116,7 +18142,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.stanford.edu"
+      "upstream_name": "code.stanford.edu",
+      "missing_url": "code.stanford.edu/users/sign_in"
     },
     "code.swecha.org": {
       "url": "https://code.swecha.org/{}",
@@ -18132,7 +18159,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.swecha.org"
+      "upstream_name": "code.swecha.org",
+      "missing_url": "code.swecha.org/users/sign_in"
     },
     "code.tczkiot.com": {
       "url": "https://code.tczkiot.com/{}",
@@ -18172,7 +18200,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.umd.edu"
+      "upstream_name": "code.umd.edu",
+      "missing_url": "code.umd.edu/users/sign_in"
     },
     "code.ungleich.ch": {
       "url": "https://code.ungleich.ch/{}",
@@ -18212,7 +18241,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.vereign.com"
+      "upstream_name": "code.vereign.com",
+      "missing_url": "code.vereign.com/users/sign_in"
     },
     "code.vexcited.com": {
       "url": "https://code.vexcited.com/{}",
@@ -18265,7 +18295,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "code.wm.edu"
+      "upstream_name": "code.wm.edu",
+      "missing_url": "code.wm.edu/users/sign_in"
     },
     "code.wsl.ch": {
       "url": "https://code.wsl.ch/{}",
@@ -18417,7 +18448,8 @@
       "upstream_name": "Codechef",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "codechef.com"
     },
     "codeforces.com": {
       "url": "http://codeforces.com/profile/{}",
@@ -27303,7 +27335,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "congdongai.vn"
+      "upstream_name": "congdongai.vn",
+      "missing_url": "congdongai.vn/members"
     },
     "connect.superhuman.com": {
       "url": "https://connect.superhuman.com/u/{}/summary",
@@ -27538,7 +27571,8 @@
       "upstream_name": "Contently",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "contently.com"
     },
     "controlbooth.com": {
       "url": "https://controlbooth.com/members/?username={}",
@@ -27732,7 +27766,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "corelab.mkcl.org"
+      "upstream_name": "corelab.mkcl.org",
+      "missing_url": "corelab.mkcl.org/users/sign_in"
     },
     "corfid.com": {
       "url": "https://corfid.com/vbb/member.php?username={}",
@@ -28114,7 +28149,8 @@
       ],
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "cracked.com"
     },
     "crackingforum": {
       "url": "https://crackingforum.com/User-{}",
@@ -28508,7 +28544,8 @@
         "hacking"
       ],
       "source": "maigret",
-      "upstream_name": "Crypto Hack"
+      "upstream_name": "Crypto Hack",
+      "missing_url": "cryptohack.org"
     },
     "cryptomatorforum": {
       "url": "https://community.cryptomator.org/u/{}",
@@ -30541,7 +30578,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "decredit.com.ua"
+      "upstream_name": "decredit.com.ua",
+      "missing_url": "decredit.com.ua/members"
     },
     "deepcomputing.discourse.group": {
       "url": "https://deepcomputing.discourse.group/u/{}",
@@ -31031,7 +31069,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "Derevnyaonline"
+      "upstream_name": "Derevnyaonline",
+      "missing_url": "derevnyaonline.ru"
     },
     "desencyclopedie.org": {
       "url": "https://desencyclopedie.org/wiki/User:{}",
@@ -31415,7 +31454,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "dev.rievo.net"
+      "upstream_name": "dev.rievo.net",
+      "missing_url": "dev.rievo.net/users/sign_in"
     },
     "dev.taixin-semi.com": {
       "url": "https://dev.taixin-semi.com/user/{}",
@@ -31703,7 +31743,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "devops.zedeks.com"
+      "upstream_name": "devops.zedeks.com",
+      "missing_url": "devops.zedeks.com/users/sign_in"
     },
     "devopsschool.com/forum": {
       "url": "https://devopsschool.com/forum/u/{}",
@@ -31738,7 +31779,8 @@
       "upstream_name": "devRant",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "devrant.com"
     },
     "devs.live": {
       "url": "https://devs.live/users/{}",
@@ -32006,7 +32048,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "diendan.isempai.com"
+      "upstream_name": "diendan.isempai.com",
+      "missing_url": "diendan.isempai.com/members"
     },
     "dieselmastera.ru": {
       "url": "http://dieselmastera.ru/index/8-0-{}",
@@ -32100,7 +32143,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "diggyforum.ru"
+      "upstream_name": "diggyforum.ru",
+      "missing_url": "diggyforum.ru/members"
     },
     "digibutter.nerr.biz": {
       "url": "https://digibutter.nerr.biz/u/{}/summary",
@@ -34908,6 +34952,25 @@
       "engine": "DiscourseJson",
       "source": "maigret",
       "upstream_name": "Discuss.Elastic.co"
+    },
+    "discuss.elastic.co #2": {
+      "url": "https://discuss.elastic.co/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "discussion",
+        "forum",
+        "tech"
+      ],
+      "source": "maigret",
+      "upstream_name": "discuss.elastic.co",
+      "aliases": [
+        "discuss.elastic.co",
+        "maigret:discuss.elastic.co:a35f5461"
+      ],
+      "also_in": [
+        "aliens-eye"
+      ]
     },
     "discuss.ens.domains": {
       "url": "https://discuss.ens.domains/u/{}",
@@ -40664,7 +40727,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "energeticambiente.it"
+      "upstream_name": "energeticambiente.it",
+      "missing_url": "energeticambiente.it/members"
     },
     "enf.jp": {
       "url": "https://enf.jp/members/?username={}",
@@ -42313,7 +42377,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "f1-forum.fi"
+      "upstream_name": "f1-forum.fi",
+      "missing_url": "f1-forum.fi/members"
     },
     "f2.freeivr.co.il": {
       "url": "https://f2.freeivr.co.il/user/{}",
@@ -43304,7 +43369,8 @@
         "sport"
       ],
       "source": "maigret",
-      "upstream_name": "fatjockey.com"
+      "upstream_name": "fatjockey.com",
+      "missing_url": "fatjockey.com/forum/members"
     },
     "fatsecret": {
       "url": "https://www.fatsecret.com/member/{}",
@@ -43341,7 +43407,8 @@
         "hobby"
       ],
       "source": "maigret",
-      "upstream_name": "faunaclassifieds.com"
+      "upstream_name": "faunaclassifieds.com",
+      "missing_url": "faunaclassifieds.com/forums/members"
     },
     "favera": {
       "url": "https://favera.ru/{}",
@@ -45238,7 +45305,8 @@
         "fr"
       ],
       "source": "maigret",
-      "upstream_name": "foforum.fr"
+      "upstream_name": "foforum.fr",
+      "missing_url": "foforum.fr/members"
     },
     "folkd": {
       "url": "http://www.folkd.com/profile/{}",
@@ -45620,7 +45688,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "forge-2.ircam.fr"
+      "upstream_name": "forge-2.ircam.fr",
+      "missing_url": "forge-2.ircam.fr/users/sign_in"
     },
     "forge.a-lec.org": {
       "url": "https://forge.a-lec.org/{}",
@@ -45766,7 +45835,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "forge.inrae.fr"
+      "upstream_name": "forge.inrae.fr",
+      "missing_url": "forge.inrae.fr/users/sign_in"
     },
     "forge.iut-larochelle.fr": {
       "url": "https://forge.iut-larochelle.fr/{}",
@@ -45836,7 +45906,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "forge.liiib.re"
+      "upstream_name": "forge.liiib.re",
+      "missing_url": "forge.liiib.re/users/sign_in"
     },
     "forge.losno.co": {
       "url": "https://forge.losno.co/{}",
@@ -46513,7 +46584,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foroact.com"
+      "upstream_name": "foroact.com",
+      "missing_url": "foroact.com/members"
     },
     "foroapuestas.forobet.com": {
       "url": "https://foroapuestas.forobet.com/member.php?username={}",
@@ -46531,7 +46603,8 @@
         "sport"
       ],
       "source": "maigret",
-      "upstream_name": "foroapuestas.forobet.com"
+      "upstream_name": "foroapuestas.forobet.com",
+      "missing_url": "foroapuestas.forobet.com/member.php"
     },
     "forobeta.com": {
       "url": "https://forobeta.com/members/?username={}",
@@ -46565,7 +46638,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forobeta.com"
+      "upstream_name": "forobeta.com",
+      "missing_url": "forobeta.com/members"
     },
     "forobits.com": {
       "url": "https://forobits.com/u/{}",
@@ -46624,7 +46698,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foroderelojes.es"
+      "upstream_name": "foroderelojes.es",
+      "missing_url": "foroderelojes.es/members"
     },
     "forodvd.com": {
       "url": "https://forodvd.com/member.php?username={}",
@@ -46674,7 +46749,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foroelectricidad.net"
+      "upstream_name": "foroelectricidad.net",
+      "missing_url": "foroelectricidad.net/members"
     },
     "foromotos.net": {
       "url": "https://foromotos.net/members/?username={}",
@@ -46708,7 +46784,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foromotos.net"
+      "upstream_name": "foromotos.net",
+      "missing_url": "foromotos.net/members"
     },
     "foropl.com": {
       "url": "https://foropl.com/members/?username={}",
@@ -46742,7 +46819,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foropl.com"
+      "upstream_name": "foropl.com",
+      "missing_url": "foropl.com/members"
     },
     "foropuros.com": {
       "url": "https://foropuros.com/members/?username={}",
@@ -46776,7 +46854,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "foropuros.com"
+      "upstream_name": "foropuros.com",
+      "missing_url": "foropuros.com/members"
     },
     "foros.consultoria-sap.com": {
       "url": "https://foros.consultoria-sap.com/u/{}",
@@ -47134,7 +47213,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum-mechanika.pl"
+      "upstream_name": "forum-mechanika.pl",
+      "missing_url": "forum-mechanika.pl/members"
     },
     "forum-mil.ru": {
       "url": "http://forum-mil.ru/index/8-0-{}",
@@ -53099,7 +53179,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.elektrolab.eu"
+      "upstream_name": "forum.elektrolab.eu",
+      "missing_url": "forum.elektrolab.eu/members"
     },
     "forum.elixirforum.com": {
       "url": "https://forum.elixirforum.com/u/{}/summary",
@@ -53173,7 +53254,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.elkaisar.com"
+      "upstream_name": "forum.elkaisar.com",
+      "missing_url": "forum.elkaisar.com/members"
     },
     "forum.elli-e.de": {
       "url": "https://forum.elli-e.de/member.php?username={}",
@@ -56075,7 +56157,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.iinkor.com"
+      "upstream_name": "forum.iinkor.com",
+      "missing_url": "forum.iinkor.com/members"
     },
     "forum.ikmultimedia.com": {
       "url": "https://forum.ikmultimedia.com/u/{}",
@@ -56277,7 +56360,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.informaticagames.com"
+      "upstream_name": "forum.informaticagames.com",
+      "missing_url": "forum.informaticagames.com/members"
     },
     "forum.injectorservice.com.ua": {
       "url": "https://forum.injectorservice.com.ua/search.php?author={}",
@@ -56666,7 +56750,8 @@
       ],
       "follow_redirects": true,
       "source": "maigret",
-      "upstream_name": "forum.joelmo.dev"
+      "upstream_name": "forum.joelmo.dev",
+      "missing_url": "forum.joelmo.dev/users"
     },
     "forum.journey.cloud": {
       "url": "https://forum.journey.cloud/u/{}",
@@ -57986,7 +58071,8 @@
         "gambling"
       ],
       "source": "maigret",
-      "upstream_name": "forum.lottoced.com"
+      "upstream_name": "forum.lottoced.com",
+      "missing_url": "forum.lottoced.com/members"
     },
     "forum.lulzbot.com": {
       "url": "https://forum.lulzbot.com/u/{}",
@@ -58078,7 +58164,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.lvivport.com"
+      "upstream_name": "forum.lvivport.com",
+      "missing_url": "forum.lvivport.com/members"
     },
     "forum.lwks.com": {
       "url": "https://forum.lwks.com/members/?username={}",
@@ -59165,7 +59252,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.mohaddis.com"
+      "upstream_name": "forum.mohaddis.com",
+      "missing_url": "forum.mohaddis.com/members"
     },
     "forum.monchismen.com": {
       "url": "https://forum.monchismen.com/u/{}",
@@ -59377,7 +59465,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.motorguia.net"
+      "upstream_name": "forum.motorguia.net",
+      "missing_url": "forum.motorguia.net/members"
     },
     "forum.mozii.org": {
       "url": "https://forum.mozii.org/u/{}",
@@ -59731,7 +59820,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.neformat.com.ua"
+      "upstream_name": "forum.neformat.com.ua",
+      "missing_url": "forum.neformat.com.ua/members"
     },
     "forum.neje.shop": {
       "url": "https://forum.neje.shop/u/{}/summary",
@@ -60356,7 +60446,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.onerp.hu"
+      "upstream_name": "forum.onerp.hu",
+      "missing_url": "forum.onerp.hu/members"
     },
     "forum.onlinesoccermanager.com": {
       "url": "https://forum.onlinesoccermanager.com/user/{}",
@@ -61734,7 +61825,8 @@
         "news"
       ],
       "source": "maigret",
-      "upstream_name": "forum.portfolio.hu"
+      "upstream_name": "forum.portfolio.hu",
+      "missing_url": "forum.portfolio.hu"
     },
     "forum.posit.co": {
       "url": "https://forum.posit.co/u/{}",
@@ -66461,7 +66553,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.vuurwerkcrew.nl"
+      "upstream_name": "forum.vuurwerkcrew.nl",
+      "missing_url": "forum.vuurwerkcrew.nl/members"
     },
     "forum.vvvv.org": {
       "url": "https://forum.vvvv.org/u/{}",
@@ -67083,7 +67176,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.xboxworld.nl"
+      "upstream_name": "forum.xboxworld.nl",
+      "missing_url": "forum.xboxworld.nl/members"
     },
     "forum.xcitium.com": {
       "url": "https://forum.xcitium.com/u/{}/summary",
@@ -67367,7 +67461,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "forum.yucts.com"
+      "upstream_name": "forum.yucts.com",
+      "missing_url": "forum.yucts.com/members"
     },
     "forum.yunohost.org": {
       "url": "https://forum.yunohost.org/u/{}",
@@ -69314,7 +69409,8 @@
         "science"
       ],
       "source": "maigret",
-      "upstream_name": "forums.futura-sciences.com"
+      "upstream_name": "forums.futura-sciences.com",
+      "missing_url": "forums.futura-sciences.com/member.php"
     },
     "forums.gamesalad.com": {
       "url": "https://forums.gamesalad.com/profile/{}",
@@ -74755,7 +74851,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "gamepvps.com"
+      "upstream_name": "gamepvps.com",
+      "missing_url": "gamepvps.com/members"
     },
     "gamereactor.eu": {
       "url": "https://www.gamereactor.eu/profile/{}/",
@@ -74993,7 +75090,8 @@
         "vn"
       ],
       "source": "maigret",
-      "upstream_name": "garatructuyen.com"
+      "upstream_name": "garatructuyen.com",
+      "missing_url": "garatructuyen.com/forums/members"
     },
     "garden": {
       "url": "https://garden.org/users/profile/{}/",
@@ -76282,7 +76380,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.adelielinux.org"
+      "upstream_name": "git.adelielinux.org",
+      "missing_url": "git.adelielinux.org/users/sign_in"
     },
     "git.admiralackbar.de": {
       "url": "https://git.admiralackbar.de/{}",
@@ -76427,7 +76526,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.appkode.ru"
+      "upstream_name": "git.appkode.ru",
+      "missing_url": "git.appkode.ru/users/sign_in"
     },
     "git.apuscorp.com": {
       "url": "https://git.apuscorp.com/{}",
@@ -76441,7 +76541,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "git.apuscorp.com"
+      "upstream_name": "git.apuscorp.com",
+      "missing_url": "git.apuscorp.com/users/sign_in"
     },
     "git.aquila-consortium.org": {
       "url": "https://git.aquila-consortium.org/{}",
@@ -76715,7 +76816,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.bts.id"
+      "upstream_name": "git.bts.id",
+      "missing_url": "git.bts.id/users/sign_in"
     },
     "git.buny.computer": {
       "url": "https://git.buny.computer/{}",
@@ -76756,7 +76858,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.cardiff.ac.uk"
+      "upstream_name": "git.cardiff.ac.uk",
+      "missing_url": "git.cardiff.ac.uk/users/sign_in"
     },
     "git.cashu.dev": {
       "url": "https://git.cashu.dev/{}",
@@ -76820,7 +76923,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.chalmers.se"
+      "upstream_name": "git.chalmers.se",
+      "missing_url": "git.chalmers.se/users/sign_in"
     },
     "git.cheetah.cat": {
       "url": "https://git.cheetah.cat/{}",
@@ -76895,7 +76999,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.circleton.com"
+      "upstream_name": "git.circleton.com",
+      "missing_url": "git.circleton.com/users/sign_in"
     },
     "git.cle.ar.it": {
       "url": "https://git.cle.ar.it/{}",
@@ -76910,7 +77015,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.cle.ar.it"
+      "upstream_name": "git.cle.ar.it",
+      "missing_url": "git.cle.ar.it/users/sign_in"
     },
     "git.coco.study": {
       "url": "https://git.coco.study/{}",
@@ -76924,7 +77030,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.coco.study"
+      "upstream_name": "git.coco.study",
+      "missing_url": "git.coco.study/users/sign_in"
     },
     "git.codemonkeysoftware.net": {
       "url": "https://git.codemonkeysoftware.net/{}",
@@ -76988,7 +77095,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.compilenix.org"
+      "upstream_name": "git.compilenix.org",
+      "missing_url": "git.compilenix.org/users/sign_in"
     },
     "git.computecastle.com": {
       "url": "https://git.computecastle.com/{}",
@@ -77070,7 +77178,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.coop"
+      "upstream_name": "git.coop",
+      "missing_url": "git.coop/users/sign_in"
     },
     "git.coopgo.io": {
       "url": "https://git.coopgo.io/{}",
@@ -77152,7 +77261,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.cs.kau.se"
+      "upstream_name": "git.cs.kau.se",
+      "missing_url": "git.cs.kau.se/users/sign_in"
     },
     "git.cs.nycu.edu.tw": {
       "url": "https://git.cs.nycu.edu.tw/{}",
@@ -77166,7 +77276,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.cs.nycu.edu.tw"
+      "upstream_name": "git.cs.nycu.edu.tw",
+      "missing_url": "git.cs.nycu.edu.tw/users/sign_in"
     },
     "git.csic.es": {
       "url": "https://git.csic.es/{}",
@@ -77181,7 +77292,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.csic.es"
+      "upstream_name": "git.csic.es",
+      "missing_url": "git.csic.es/users/sign_in"
     },
     "git.cyberia.club": {
       "url": "https://git.cyberia.club/{}",
@@ -77296,7 +77408,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.dclouds.ru"
+      "upstream_name": "git.dclouds.ru",
+      "missing_url": "git.dclouds.ru/users/sign_in"
     },
     "git.ddd.rip": {
       "url": "https://git.ddd.rip/{}",
@@ -77444,7 +77557,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.dkfz.de"
+      "upstream_name": "git.dkfz.de",
+      "missing_url": "git.dkfz.de/users/sign_in"
     },
     "git.doit.wisc.edu": {
       "url": "https://git.doit.wisc.edu/{}",
@@ -77458,7 +77572,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.doit.wisc.edu"
+      "upstream_name": "git.doit.wisc.edu",
+      "missing_url": "git.doit.wisc.edu/users/sign_in"
     },
     "git.dolansoft.org": {
       "url": "https://git.dolansoft.org/{}",
@@ -77472,7 +77587,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.dolansoft.org"
+      "upstream_name": "git.dolansoft.org",
+      "missing_url": "git.dolansoft.org/users/sign_in"
     },
     "git.donsz.nl": {
       "url": "https://git.donsz.nl/{}",
@@ -77700,7 +77816,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.esi-bru.be"
+      "upstream_name": "git.esi-bru.be",
+      "missing_url": "git.esi-bru.be/users/sign_in"
     },
     "git.eu07.pl": {
       "url": "https://git.eu07.pl/{}",
@@ -77825,7 +77942,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.felinn.org"
+      "upstream_name": "git.felinn.org",
+      "missing_url": "git.felinn.org/users/sign_in"
     },
     "git.fmrib.ox.ac.uk": {
       "url": "https://git.fmrib.ox.ac.uk/{}",
@@ -77916,7 +78034,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.fs.tum.de"
+      "upstream_name": "git.fs.tum.de",
+      "missing_url": "git.fs.tum.de/users/sign_in"
     },
     "git.fslab.de": {
       "url": "https://git.fslab.de/{}",
@@ -77931,7 +78050,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.fslab.de"
+      "upstream_name": "git.fslab.de",
+      "missing_url": "git.fslab.de/users/sign_in"
     },
     "git.fsmpi.rwth-aachen.de": {
       "url": "https://git.fsmpi.rwth-aachen.de/{}",
@@ -78034,7 +78154,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "git.goio.dev"
+      "upstream_name": "git.goio.dev",
+      "missing_url": "git.goio.dev/users/sign_in"
     },
     "git.golem.linux.it": {
       "url": "https://git.golem.linux.it/{}",
@@ -78076,7 +78197,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.gsi.de"
+      "upstream_name": "git.gsi.de",
+      "missing_url": "git.gsi.de/users/sign_in"
     },
     "git.gulenok.ru": {
       "url": "https://git.gulenok.ru/{}",
@@ -78285,7 +78407,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.icam.fr"
+      "upstream_name": "git.icam.fr",
+      "missing_url": "git.icam.fr/users/sign_in"
     },
     "git.ichibi.eu": {
       "url": "https://git.ichibi.eu/{}",
@@ -78362,7 +78485,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.informatik.uni-rostock.de"
+      "upstream_name": "git.informatik.uni-rostock.de",
+      "missing_url": "git.informatik.uni-rostock.de/users/sign_in"
     },
     "git.inotfail.com": {
       "url": "https://git.inotfail.com/{}",
@@ -78391,7 +78515,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.insomnia247.nl"
+      "upstream_name": "git.insomnia247.nl",
+      "missing_url": "git.insomnia247.nl/users/sign_in"
     },
     "git.interlegis.leg.br": {
       "url": "https://git.interlegis.leg.br/{}",
@@ -78476,7 +78601,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.jdev.run"
+      "upstream_name": "git.jdev.run",
+      "missing_url": "git.jdev.run/users/sign_in"
     },
     "git.juro.cloud": {
       "url": "https://git.juro.cloud/{}",
@@ -78535,7 +78661,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "git.kanosolution.net"
+      "upstream_name": "git.kanosolution.net",
+      "missing_url": "git.kanosolution.net/users/sign_in"
     },
     "git.kantos.pl": {
       "url": "https://git.kantos.pl/{}",
@@ -78742,7 +78869,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.lacl.fr"
+      "upstream_name": "git.lacl.fr",
+      "missing_url": "git.lacl.fr/users/sign_in"
     },
     "git.lacontrevoie.fr": {
       "url": "https://git.lacontrevoie.fr/{}",
@@ -78768,7 +78896,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.laquadrature.net"
+      "upstream_name": "git.laquadrature.net",
+      "missing_url": "git.laquadrature.net/users/sign_in"
     },
     "git.lehtodigital.fi": {
       "url": "https://git.lehtodigital.fi/{}",
@@ -78819,7 +78948,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.linkot.cn"
+      "upstream_name": "git.linkot.cn",
+      "missing_url": "git.linkot.cn/users/sign_in"
     },
     "git.lmao.ch": {
       "url": "https://git.lmao.ch/{}",
@@ -78905,7 +79035,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.ludd.ltu.se"
+      "upstream_name": "git.ludd.ltu.se",
+      "missing_url": "git.ludd.ltu.se/users/sign_in"
     },
     "git.luj0ga.de": {
       "url": "https://git.luj0ga.de/{}",
@@ -78933,7 +79064,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.lysator.liu.se"
+      "upstream_name": "git.lysator.liu.se",
+      "missing_url": "git.lysator.liu.se/users/sign_in"
     },
     "git.ma-al.com": {
       "url": "https://git.ma-al.com/{}",
@@ -78996,7 +79128,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.magnax.ca"
+      "upstream_name": "git.magnax.ca",
+      "missing_url": "git.magnax.ca/users/sign_in"
     },
     "git.mbk-lab.ru": {
       "url": "https://git.mbk-lab.ru/{}",
@@ -79169,7 +79302,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "git.mtapi.io"
+      "upstream_name": "git.mtapi.io",
+      "missing_url": "git.mtapi.io/users/sign_in"
     },
     "git.nanocosmos.de": {
       "url": "https://git.nanocosmos.de/{}",
@@ -79184,7 +79318,8 @@
         "de"
       ],
       "source": "maigret",
-      "upstream_name": "git.nanocosmos.de"
+      "upstream_name": "git.nanocosmos.de",
+      "missing_url": "git.nanocosmos.de/users/sign_in"
     },
     "git.nap.sh": {
       "url": "https://git.nap.sh/{}",
@@ -79363,7 +79498,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.noc.ruhr-uni-bochum.de"
+      "upstream_name": "git.noc.ruhr-uni-bochum.de",
+      "missing_url": "git.noc.ruhr-uni-bochum.de/users/sign_in"
     },
     "git.noisruker.de": {
       "url": "https://git.noisruker.de/{}",
@@ -79524,7 +79660,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.opentalk.dev"
+      "upstream_name": "git.opentalk.dev",
+      "missing_url": "git.opentalk.dev/users/sign_in"
     },
     "git.oss.zone": {
       "url": "https://git.oss.zone/{}",
@@ -79675,7 +79812,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.ponos-tech.com"
+      "upstream_name": "git.ponos-tech.com",
+      "missing_url": "git.ponos-tech.com/users/sign_in"
     },
     "git.portale-stac.it": {
       "url": "https://git.portale-stac.it/{}",
@@ -79819,7 +79957,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.qvq.network"
+      "upstream_name": "git.qvq.network",
+      "missing_url": "git.qvq.network/users/sign_in"
     },
     "git.randomchars.net": {
       "url": "https://git.randomchars.net/{}",
@@ -79833,7 +79972,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.randomchars.net"
+      "upstream_name": "git.randomchars.net",
+      "missing_url": "git.randomchars.net/users/sign_in"
     },
     "git.resf.org": {
       "url": "https://git.resf.org/{}",
@@ -79896,7 +80036,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.rmutsv.app"
+      "upstream_name": "git.rmutsv.app",
+      "missing_url": "git.rmutsv.app/users/sign_in"
     },
     "git.rob.mx": {
       "url": "https://git.rob.mx/{}",
@@ -79991,7 +80132,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.sb"
+      "upstream_name": "git.sb",
+      "missing_url": "git.sb/users/sign_in"
     },
     "git.sch.bme.hu": {
       "url": "https://git.sch.bme.hu/{}",
@@ -80006,7 +80148,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.sch.bme.hu"
+      "upstream_name": "git.sch.bme.hu",
+      "missing_url": "git.sch.bme.hu/users/sign_in"
     },
     "git.sch9.ru": {
       "url": "https://git.sch9.ru/{}",
@@ -80048,7 +80191,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.science.uu.nl"
+      "upstream_name": "git.science.uu.nl",
+      "missing_url": "git.science.uu.nl/users/sign_in"
     },
     "git.sciprog.center": {
       "url": "https://git.sciprog.center/{}",
@@ -80143,7 +80287,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.sh.cvut.cz"
+      "upstream_name": "git.sh.cvut.cz",
+      "missing_url": "git.sh.cvut.cz/users/sign_in"
     },
     "git.sharegap.net": {
       "url": "https://git.sharegap.net/{}",
@@ -80180,7 +80325,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.siasunagv.cn"
+      "upstream_name": "git.siasunagv.cn",
+      "missing_url": "git.siasunagv.cn/users/sign_in"
     },
     "git.siiway.org": {
       "url": "https://git.siiway.org/{}",
@@ -80719,7 +80865,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.tsundere.moe"
+      "upstream_name": "git.tsundere.moe",
+      "missing_url": "git.tsundere.moe/users/sign_in"
     },
     "git.tswf.io": {
       "url": "https://git.tswf.io/{}",
@@ -80791,7 +80938,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.uclalemur.com"
+      "upstream_name": "git.uclalemur.com",
+      "missing_url": "git.uclalemur.com/users/sign_in"
     },
     "git.uibk.ac.at": {
       "url": "https://git.uibk.ac.at/{}",
@@ -80850,7 +80998,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.uni-paderborn.de"
+      "upstream_name": "git.uni-paderborn.de",
+      "missing_url": "git.uni-paderborn.de/users/sign_in"
     },
     "git.uni-wuppertal.de": {
       "url": "https://git.uni-wuppertal.de/{}",
@@ -80867,7 +81016,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.uni-wuppertal.de"
+      "upstream_name": "git.uni-wuppertal.de",
+      "missing_url": "git.uni-wuppertal.de/users/sign_in"
     },
     "git.unimore.it": {
       "url": "https://git.unimore.it/{}",
@@ -80882,7 +81032,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.unimore.it"
+      "upstream_name": "git.unimore.it",
+      "missing_url": "git.unimore.it/users/sign_in"
     },
     "git.unistra.fr": {
       "url": "https://git.unistra.fr/{}",
@@ -80897,7 +81048,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.unistra.fr"
+      "upstream_name": "git.unistra.fr",
+      "missing_url": "git.unistra.fr/users/sign_in"
     },
     "git.unl.edu": {
       "url": "https://git.unl.edu/{}",
@@ -80911,7 +81063,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.unl.edu"
+      "upstream_name": "git.unl.edu",
+      "missing_url": "git.unl.edu/users/sign_in"
     },
     "git.uozi.com": {
       "url": "https://git.uozi.com/{}",
@@ -81165,7 +81318,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "git.wur.nl"
+      "upstream_name": "git.wur.nl",
+      "missing_url": "git.wur.nl/users/sign_in"
     },
     "git.wut.ee": {
       "url": "https://git.wut.ee/{}",
@@ -81384,7 +81538,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitbio.ens-lyon.fr"
+      "upstream_name": "gitbio.ens-lyon.fr",
+      "missing_url": "gitbio.ens-lyon.fr/users/sign_in"
     },
     "gitbook": {
       "url": "https://{}.gitbook.io/",
@@ -82455,7 +82610,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab-ce.rrz.uni-hamburg.de"
+      "upstream_name": "gitlab-ce.rrz.uni-hamburg.de",
+      "missing_url": "gitlab-ce.rrz.uni-hamburg.de/users/sign_in"
     },
     "gitlab-inet.zkyouxi.com": {
       "url": "https://gitlab-inet.zkyouxi.com/{}",
@@ -82469,7 +82625,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab-inet.zkyouxi.com"
+      "upstream_name": "gitlab-inet.zkyouxi.com",
+      "missing_url": "gitlab-inet.zkyouxi.com/users/sign_in"
     },
     "gitlab.aachen.ccc.de": {
       "url": "https://gitlab.aachen.ccc.de/{}",
@@ -82485,7 +82642,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.aachen.ccc.de"
+      "upstream_name": "gitlab.aachen.ccc.de",
+      "missing_url": "gitlab.aachen.ccc.de/users/sign_in"
     },
     "gitlab.abinit.org": {
       "url": "https://gitlab.abinit.org/{}",
@@ -82518,7 +82676,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.aliradar.com"
+      "upstream_name": "gitlab.aliradar.com",
+      "missing_url": "gitlab.aliradar.com/users/sign_in"
     },
     "gitlab.analyticsvidhya.com": {
       "url": "https://gitlab.analyticsvidhya.com/{}",
@@ -82534,7 +82693,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.analyticsvidhya.com"
+      "upstream_name": "gitlab.analyticsvidhya.com",
+      "missing_url": "gitlab.analyticsvidhya.com/users/sign_in"
     },
     "gitlab.aos.rw": {
       "url": "https://gitlab.aos.rw/{}",
@@ -82550,7 +82710,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.aos.rw"
+      "upstream_name": "gitlab.aos.rw",
+      "missing_url": "gitlab.aos.rw/users/sign_in"
     },
     "gitlab.ascs.tech": {
       "url": "https://gitlab.ascs.tech/{}",
@@ -82564,7 +82725,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.ascs.tech"
+      "upstream_name": "gitlab.ascs.tech",
+      "missing_url": "gitlab.ascs.tech/users/sign_in"
     },
     "gitlab.atcatw.org": {
       "url": "https://gitlab.atcatw.org/{}",
@@ -82578,7 +82740,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.atcatw.org"
+      "upstream_name": "gitlab.atcatw.org",
+      "missing_url": "gitlab.atcatw.org/users/sign_in"
     },
     "gitlab.atp-fivt.org": {
       "url": "https://gitlab.atp-fivt.org/{}",
@@ -82592,7 +82755,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.atp-fivt.org"
+      "upstream_name": "gitlab.atp-fivt.org",
+      "missing_url": "gitlab.atp-fivt.org/users/sign_in"
     },
     "gitlab.au.dk": {
       "url": "https://gitlab.au.dk/{}",
@@ -82624,7 +82788,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.bht-berlin.de"
+      "upstream_name": "gitlab.bht-berlin.de",
+      "missing_url": "gitlab.bht-berlin.de/users/sign_in"
     },
     "gitlab.bluej.org": {
       "url": "https://gitlab.bluej.org/{}",
@@ -82640,7 +82805,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.bluej.org"
+      "upstream_name": "gitlab.bluej.org",
+      "missing_url": "gitlab.bluej.org/users/sign_in"
     },
     "gitlab.bordeaux-inp.fr": {
       "url": "https://gitlab.bordeaux-inp.fr/{}",
@@ -82671,7 +82837,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.buaanlsde.cn"
+      "upstream_name": "gitlab.buaanlsde.cn",
+      "missing_url": "gitlab.buaanlsde.cn/users/sign_in"
     },
     "gitlab.caida.org": {
       "url": "https://gitlab.caida.org/{}",
@@ -82687,7 +82854,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.caida.org"
+      "upstream_name": "gitlab.caida.org",
+      "missing_url": "gitlab.caida.org/users/sign_in"
     },
     "gitlab.caltech.edu": {
       "url": "https://gitlab.caltech.edu/{}",
@@ -82703,7 +82871,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.caltech.edu"
+      "upstream_name": "gitlab.caltech.edu",
+      "missing_url": "gitlab.caltech.edu/users/sign_in"
     },
     "gitlab.checkedout.kz": {
       "url": "https://gitlab.checkedout.kz/{}",
@@ -82718,7 +82887,8 @@
         "kz"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.checkedout.kz"
+      "upstream_name": "gitlab.checkedout.kz",
+      "missing_url": "gitlab.checkedout.kz/users/sign_in"
     },
     "gitlab.cofox.cloud": {
       "url": "https://gitlab.cofox.cloud/{}",
@@ -82732,7 +82902,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.cofox.cloud"
+      "upstream_name": "gitlab.cofox.cloud",
+      "missing_url": "gitlab.cofox.cloud/users/sign_in"
     },
     "gitlab.college-de-france.fr": {
       "url": "https://gitlab.college-de-france.fr/{}",
@@ -82764,7 +82935,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.computer.surgery"
+      "upstream_name": "gitlab.computer.surgery",
+      "missing_url": "gitlab.computer.surgery/users/sign_in"
     },
     "gitlab.courir.com": {
       "url": "https://gitlab.courir.com/{}",
@@ -82780,7 +82952,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.courir.com"
+      "upstream_name": "gitlab.courir.com",
+      "missing_url": "gitlab.courir.com/users/sign_in"
     },
     "gitlab.cs.ui.ac.id": {
       "url": "https://gitlab.cs.ui.ac.id/{}",
@@ -82795,7 +82968,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.cs.ui.ac.id"
+      "upstream_name": "gitlab.cs.ui.ac.id",
+      "missing_url": "gitlab.cs.ui.ac.id/users/sign_in"
     },
     "gitlab.cs.umd.edu": {
       "url": "https://gitlab.cs.umd.edu/{}",
@@ -82809,7 +82983,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.cs.umd.edu"
+      "upstream_name": "gitlab.cs.umd.edu",
+      "missing_url": "gitlab.cs.umd.edu/users/sign_in"
     },
     "gitlab.cs.unh.edu": {
       "url": "https://gitlab.cs.unh.edu/{}",
@@ -82840,7 +83015,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.cyxym.net"
+      "upstream_name": "gitlab.cyxym.net",
+      "missing_url": "gitlab.cyxym.net/users/sign_in"
     },
     "gitlab.datascience.ch": {
       "url": "https://gitlab.datascience.ch/{}",
@@ -82854,7 +83030,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.datascience.ch"
+      "upstream_name": "gitlab.datascience.ch",
+      "missing_url": "gitlab.datascience.ch/users/sign_in"
     },
     "gitlab.deakin.edu.au": {
       "url": "https://gitlab.deakin.edu.au/{}",
@@ -82870,7 +83047,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.deakin.edu.au"
+      "upstream_name": "gitlab.deakin.edu.au",
+      "missing_url": "gitlab.deakin.edu.au/users/sign_in"
     },
     "gitlab.digitalcourage.de": {
       "url": "https://gitlab.digitalcourage.de/{}",
@@ -82886,7 +83064,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.digitalcourage.de"
+      "upstream_name": "gitlab.digitalcourage.de",
+      "missing_url": "gitlab.digitalcourage.de/users/sign_in"
     },
     "gitlab.doc.ic.ac.uk": {
       "url": "https://gitlab.doc.ic.ac.uk/{}",
@@ -82901,7 +83080,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.doc.ic.ac.uk"
+      "upstream_name": "gitlab.doc.ic.ac.uk",
+      "missing_url": "gitlab.doc.ic.ac.uk/users/sign_in"
     },
     "gitlab.dxbx.ru": {
       "url": "https://gitlab.dxbx.ru/{}",
@@ -82917,7 +83097,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.dxbx.ru"
+      "upstream_name": "gitlab.dxbx.ru",
+      "missing_url": "gitlab.dxbx.ru/users/sign_in"
     },
     "gitlab.ebi.ac.uk": {
       "url": "https://gitlab.ebi.ac.uk/{}",
@@ -82933,7 +83114,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ebi.ac.uk"
+      "upstream_name": "gitlab.ebi.ac.uk",
+      "missing_url": "gitlab.ebi.ac.uk/users/sign_in"
     },
     "gitlab.ec-lyon.fr": {
       "url": "https://gitlab.ec-lyon.fr/{}",
@@ -82981,7 +83163,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.eduxiji.net"
+      "upstream_name": "gitlab.eduxiji.net",
+      "missing_url": "gitlab.eduxiji.net/users/sign_in"
     },
     "gitlab.eientei.org": {
       "url": "https://gitlab.eientei.org/{}",
@@ -82995,7 +83178,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.eientei.org"
+      "upstream_name": "gitlab.eientei.org",
+      "missing_url": "gitlab.eientei.org/users/sign_in"
     },
     "gitlab.eif.urjc.es": {
       "url": "https://gitlab.eif.urjc.es/{}",
@@ -83043,7 +83227,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.epfl.ch"
+      "upstream_name": "gitlab.epfl.ch",
+      "missing_url": "gitlab.epfl.ch/users/sign_in"
     },
     "gitlab.erudit.org": {
       "url": "https://gitlab.erudit.org/{}",
@@ -83059,7 +83244,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.erudit.org"
+      "upstream_name": "gitlab.erudit.org",
+      "missing_url": "gitlab.erudit.org/users/sign_in"
     },
     "gitlab.esiea.fr": {
       "url": "https://gitlab.esiea.fr/{}",
@@ -83090,7 +83276,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.espol.edu.ec"
+      "upstream_name": "gitlab.espol.edu.ec",
+      "missing_url": "gitlab.espol.edu.ec/users/sign_in"
     },
     "gitlab.etsit.urjc.es": {
       "url": "https://gitlab.etsit.urjc.es/{}",
@@ -83122,7 +83309,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.etu.umontpellier.fr"
+      "upstream_name": "gitlab.etu.umontpellier.fr",
+      "missing_url": "gitlab.etu.umontpellier.fr/users/sign_in"
     },
     "gitlab.eurecom.fr": {
       "url": "https://gitlab.eurecom.fr/{}",
@@ -83154,7 +83342,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.fancy.org.uk"
+      "upstream_name": "gitlab.fancy.org.uk",
+      "missing_url": "gitlab.fancy.org.uk/users/sign_in"
     },
     "gitlab.fatcat.tw": {
       "url": "https://gitlab.fatcat.tw/{}",
@@ -83183,7 +83372,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.fbk.eu"
+      "upstream_name": "gitlab.fbk.eu",
+      "missing_url": "gitlab.fbk.eu/users/sign_in"
     },
     "gitlab.fel.cvut.cz": {
       "url": "https://gitlab.fel.cvut.cz/{}",
@@ -83198,7 +83388,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.fel.cvut.cz"
+      "upstream_name": "gitlab.fel.cvut.cz",
+      "missing_url": "gitlab.fel.cvut.cz/users/sign_in"
     },
     "gitlab.fem-net.de": {
       "url": "https://gitlab.fem-net.de/{}",
@@ -83213,7 +83404,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.fem-net.de"
+      "upstream_name": "gitlab.fem-net.de",
+      "missing_url": "gitlab.fem-net.de/users/sign_in"
     },
     "gitlab.fhnw.ch": {
       "url": "https://gitlab.fhnw.ch/{}",
@@ -83244,7 +83436,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.fing.edu.uy"
+      "upstream_name": "gitlab.fing.edu.uy",
+      "missing_url": "gitlab.fing.edu.uy/users/sign_in"
     },
     "gitlab.fit.cvut.cz": {
       "url": "https://gitlab.fit.cvut.cz/{}",
@@ -83273,7 +83466,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.futo.org"
+      "upstream_name": "gitlab.futo.org",
+      "missing_url": "gitlab.futo.org/users/sign_in"
     },
     "gitlab.genealogy.net": {
       "url": "https://gitlab.genealogy.net/{}",
@@ -83289,7 +83483,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.genealogy.net"
+      "upstream_name": "gitlab.genealogy.net",
+      "missing_url": "gitlab.genealogy.net/users/sign_in"
     },
     "gitlab.git.nrw": {
       "url": "https://gitlab.git.nrw/{}",
@@ -83353,7 +83548,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.greenpeace.org"
+      "upstream_name": "gitlab.greenpeace.org",
+      "missing_url": "gitlab.greenpeace.org/users/sign_in"
     },
     "gitlab.grena.ge": {
       "url": "https://gitlab.grena.ge/{}",
@@ -83369,7 +83565,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.grena.ge"
+      "upstream_name": "gitlab.grena.ge",
+      "missing_url": "gitlab.grena.ge/users/sign_in"
     },
     "gitlab.grnet.gr": {
       "url": "https://gitlab.grnet.gr/{}",
@@ -83385,7 +83582,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.grnet.gr"
+      "upstream_name": "gitlab.grnet.gr",
+      "missing_url": "gitlab.grnet.gr/users/sign_in"
     },
     "gitlab.gurobot.cn": {
       "url": "https://gitlab.gurobot.cn/{}",
@@ -83400,7 +83598,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.gurobot.cn"
+      "upstream_name": "gitlab.gurobot.cn",
+      "missing_url": "gitlab.gurobot.cn/users/sign_in"
     },
     "gitlab.gwdg.de": {
       "url": "https://gitlab.gwdg.de/{}",
@@ -83416,7 +83615,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.gwdg.de"
+      "upstream_name": "gitlab.gwdg.de",
+      "missing_url": "gitlab.gwdg.de/users/sign_in"
     },
     "gitlab.hk": {
       "url": "https://gitlab.hk/{}",
@@ -83430,7 +83630,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.hk"
+      "upstream_name": "gitlab.hk",
+      "missing_url": "gitlab.hk/users/sign_in"
     },
     "gitlab.hoztnode.net": {
       "url": "https://gitlab.hoztnode.net/{}",
@@ -83446,7 +83647,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.hoztnode.net"
+      "upstream_name": "gitlab.hoztnode.net",
+      "missing_url": "gitlab.hoztnode.net/users/sign_in"
     },
     "gitlab.hpc.cineca.it": {
       "url": "https://gitlab.hpc.cineca.it/{}",
@@ -83476,7 +83678,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.hwdev.ru"
+      "upstream_name": "gitlab.hwdev.ru",
+      "missing_url": "gitlab.hwdev.ru/users/sign_in"
     },
     "gitlab.ice.ri.se": {
       "url": "https://gitlab.ice.ri.se/{}",
@@ -83491,7 +83694,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ice.ri.se"
+      "upstream_name": "gitlab.ice.ri.se",
+      "missing_url": "gitlab.ice.ri.se/users/sign_in"
     },
     "gitlab.ics.com": {
       "url": "https://gitlab.ics.com/{}",
@@ -83507,7 +83711,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ics.com"
+      "upstream_name": "gitlab.ics.com",
+      "missing_url": "gitlab.ics.com/users/sign_in"
     },
     "gitlab.ifi.uzh.ch": {
       "url": "https://gitlab.ifi.uzh.ch/{}",
@@ -83521,7 +83726,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ifi.uzh.ch"
+      "upstream_name": "gitlab.ifi.uzh.ch",
+      "missing_url": "gitlab.ifi.uzh.ch/users/sign_in"
     },
     "gitlab.iiasa.ac.at": {
       "url": "https://gitlab.iiasa.ac.at/{}",
@@ -83537,7 +83743,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.iiasa.ac.at"
+      "upstream_name": "gitlab.iiasa.ac.at",
+      "missing_url": "gitlab.iiasa.ac.at/users/sign_in"
     },
     "gitlab.ilabt.imec.be": {
       "url": "https://gitlab.ilabt.imec.be/{}",
@@ -83582,7 +83789,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.info.uqam.ca"
+      "upstream_name": "gitlab.info.uqam.ca",
+      "missing_url": "gitlab.info.uqam.ca/users/sign_in"
     },
     "gitlab.informatik.hu-berlin.de": {
       "url": "https://gitlab.informatik.hu-berlin.de/{}",
@@ -83647,7 +83855,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.isae-supaero.fr"
+      "upstream_name": "gitlab.isae-supaero.fr",
+      "missing_url": "gitlab.isae-supaero.fr/users/sign_in"
     },
     "gitlab.ispras.ru": {
       "url": "https://gitlab.ispras.ru/{}",
@@ -83679,7 +83888,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.jatengprov.go.id"
+      "upstream_name": "gitlab.jatengprov.go.id",
+      "missing_url": "gitlab.jatengprov.go.id/users/sign_in"
     },
     "gitlab.jiuzhilan.com": {
       "url": "https://gitlab.jiuzhilan.com/{}",
@@ -83693,7 +83903,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.jiuzhilan.com"
+      "upstream_name": "gitlab.jiuzhilan.com",
+      "missing_url": "gitlab.jiuzhilan.com/users/sign_in"
     },
     "gitlab.joymore.cn": {
       "url": "https://gitlab.joymore.cn/{}",
@@ -83708,7 +83919,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.joymore.cn"
+      "upstream_name": "gitlab.joymore.cn",
+      "missing_url": "gitlab.joymore.cn/users/sign_in"
     },
     "gitlab.jyu.fi": {
       "url": "https://gitlab.jyu.fi/{}",
@@ -83738,7 +83950,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.kit.edu"
+      "upstream_name": "gitlab.kit.edu",
+      "missing_url": "gitlab.kit.edu/users/sign_in"
     },
     "gitlab.kit.tj": {
       "url": "https://gitlab.kit.tj/{}",
@@ -83752,7 +83965,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.kit.tj"
+      "upstream_name": "gitlab.kit.tj",
+      "missing_url": "gitlab.kit.tj/users/sign_in"
     },
     "gitlab.kuleuven.be": {
       "url": "https://gitlab.kuleuven.be/{}",
@@ -83782,7 +83996,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.kuolie.fun"
+      "upstream_name": "gitlab.kuolie.fun",
+      "missing_url": "gitlab.kuolie.fun/users/sign_in"
     },
     "gitlab.libraryofcode.org": {
       "url": "https://gitlab.libraryofcode.org/{}",
@@ -83796,7 +84011,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.libraryofcode.org"
+      "upstream_name": "gitlab.libraryofcode.org",
+      "missing_url": "gitlab.libraryofcode.org/users/sign_in"
     },
     "gitlab.liris.cnrs.fr": {
       "url": "https://gitlab.liris.cnrs.fr/{}",
@@ -83828,7 +84044,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.lis-lab.fr"
+      "upstream_name": "gitlab.lis-lab.fr",
+      "missing_url": "gitlab.lis-lab.fr/users/sign_in"
     },
     "gitlab.lre.epita.fr": {
       "url": "https://gitlab.lre.epita.fr/{}",
@@ -83875,7 +84092,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.mapcard.pro"
+      "upstream_name": "gitlab.mapcard.pro",
+      "missing_url": "gitlab.mapcard.pro/users/sign_in"
     },
     "gitlab.masip.cat": {
       "url": "https://gitlab.masip.cat/{}",
@@ -83904,7 +84122,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.memleak.pl"
+      "upstream_name": "gitlab.memleak.pl",
+      "missing_url": "gitlab.memleak.pl/users/sign_in"
     },
     "gitlab.metager.de": {
       "url": "https://gitlab.metager.de/{}",
@@ -83920,7 +84139,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.metager.de"
+      "upstream_name": "gitlab.metager.de",
+      "missing_url": "gitlab.metager.de/users/sign_in"
     },
     "gitlab.metropolia.fi": {
       "url": "https://gitlab.metropolia.fi/{}",
@@ -83936,7 +84156,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.metropolia.fi"
+      "upstream_name": "gitlab.metropolia.fi",
+      "missing_url": "gitlab.metropolia.fi/users/sign_in"
     },
     "gitlab.mi.hdm-stuttgart.de": {
       "url": "https://gitlab.mi.hdm-stuttgart.de/{}",
@@ -83951,7 +84172,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.mi.hdm-stuttgart.de"
+      "upstream_name": "gitlab.mi.hdm-stuttgart.de",
+      "missing_url": "gitlab.mi.hdm-stuttgart.de/users/sign_in"
     },
     "gitlab.miaoyun.net.cn": {
       "url": "https://gitlab.miaoyun.net.cn/{}",
@@ -83966,7 +84188,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.miaoyun.net.cn"
+      "upstream_name": "gitlab.miaoyun.net.cn",
+      "missing_url": "gitlab.miaoyun.net.cn/users/sign_in"
     },
     "gitlab.mister-muffin.de": {
       "url": "https://gitlab.mister-muffin.de/{}",
@@ -83994,7 +84217,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.moxitech.ru"
+      "upstream_name": "gitlab.moxitech.ru",
+      "missing_url": "gitlab.moxitech.ru/users/sign_in"
     },
     "gitlab.mpi-sws.org": {
       "url": "https://gitlab.mpi-sws.org/{}",
@@ -84010,7 +84234,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.mpi-sws.org"
+      "upstream_name": "gitlab.mpi-sws.org",
+      "missing_url": "gitlab.mpi-sws.org/users/sign_in"
     },
     "gitlab.mur.at": {
       "url": "https://gitlab.mur.at/{}",
@@ -84026,7 +84251,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.mur.at"
+      "upstream_name": "gitlab.mur.at",
+      "missing_url": "gitlab.mur.at/users/sign_in"
     },
     "gitlab.musictribe.com": {
       "url": "https://gitlab.musictribe.com/{}",
@@ -84042,7 +84268,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.musictribe.com"
+      "upstream_name": "gitlab.musictribe.com",
+      "missing_url": "gitlab.musictribe.com/users/sign_in"
     },
     "gitlab.neaweb.ch": {
       "url": "https://gitlab.neaweb.ch/{}",
@@ -84056,7 +84283,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.neaweb.ch"
+      "upstream_name": "gitlab.neaweb.ch",
+      "missing_url": "gitlab.neaweb.ch/users/sign_in"
     },
     "gitlab.nrp-nautilus.io": {
       "url": "https://gitlab.nrp-nautilus.io/{}",
@@ -84070,7 +84298,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.nrp-nautilus.io"
+      "upstream_name": "gitlab.nrp-nautilus.io",
+      "missing_url": "gitlab.nrp-nautilus.io/users/sign_in"
     },
     "gitlab.nublado.org": {
       "url": "https://gitlab.nublado.org/{}",
@@ -84084,7 +84313,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.nublado.org"
+      "upstream_name": "gitlab.nublado.org",
+      "missing_url": "gitlab.nublado.org/users/sign_in"
     },
     "gitlab.olimex.com": {
       "url": "https://gitlab.olimex.com/{}",
@@ -84100,7 +84330,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.olimex.com"
+      "upstream_name": "gitlab.olimex.com",
+      "missing_url": "gitlab.olimex.com/users/sign_in"
     },
     "gitlab.ontotext.com": {
       "url": "https://gitlab.ontotext.com/{}",
@@ -84114,7 +84345,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ontotext.com"
+      "upstream_name": "gitlab.ontotext.com",
+      "missing_url": "gitlab.ontotext.com/users/sign_in"
     },
     "gitlab.ost.ch": {
       "url": "https://gitlab.ost.ch/{}",
@@ -84160,7 +84392,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.pepper.com"
+      "upstream_name": "gitlab.pepper.com",
+      "missing_url": "gitlab.pepper.com/users/sign_in"
     },
     "gitlab.performax.cz": {
       "url": "https://gitlab.performax.cz/{}",
@@ -84176,7 +84409,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.performax.cz"
+      "upstream_name": "gitlab.performax.cz",
+      "missing_url": "gitlab.performax.cz/users/sign_in"
     },
     "gitlab.pik-potsdam.de": {
       "url": "https://gitlab.pik-potsdam.de/{}",
@@ -84192,7 +84426,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.pik-potsdam.de"
+      "upstream_name": "gitlab.pik-potsdam.de",
+      "missing_url": "gitlab.pik-potsdam.de/users/sign_in"
     },
     "gitlab.polito.it": {
       "url": "https://gitlab.polito.it/{}",
@@ -84208,7 +84443,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.polito.it"
+      "upstream_name": "gitlab.polito.it",
+      "missing_url": "gitlab.polito.it/users/sign_in"
     },
     "gitlab.pyicu.org": {
       "url": "https://gitlab.pyicu.org/{}",
@@ -84224,7 +84460,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.pyicu.org"
+      "upstream_name": "gitlab.pyicu.org",
+      "missing_url": "gitlab.pyicu.org/users/sign_in"
     },
     "gitlab.quartsoft.com": {
       "url": "https://gitlab.quartsoft.com/{}",
@@ -84240,7 +84477,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.quartsoft.com"
+      "upstream_name": "gitlab.quartsoft.com",
+      "missing_url": "gitlab.quartsoft.com/users/sign_in"
     },
     "gitlab.rarus.ru": {
       "url": "https://gitlab.rarus.ru/{}",
@@ -84256,7 +84494,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.rarus.ru"
+      "upstream_name": "gitlab.rarus.ru",
+      "missing_url": "gitlab.rarus.ru/users/sign_in"
     },
     "gitlab.redpill-linpro.com": {
       "url": "https://gitlab.redpill-linpro.com/{}",
@@ -84270,7 +84509,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.redpill-linpro.com"
+      "upstream_name": "gitlab.redpill-linpro.com",
+      "missing_url": "gitlab.redpill-linpro.com/users/sign_in"
     },
     "gitlab.reutlingen-university.de": {
       "url": "https://gitlab.reutlingen-university.de/{}",
@@ -84301,7 +84541,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ri.se"
+      "upstream_name": "gitlab.ri.se",
+      "missing_url": "gitlab.ri.se/users/sign_in"
     },
     "gitlab.rightcomtech.com": {
       "url": "https://gitlab.rightcomtech.com/{}",
@@ -84330,7 +84571,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.riscosopen.org"
+      "upstream_name": "gitlab.riscosopen.org",
+      "missing_url": "gitlab.riscosopen.org/users/sign_in"
     },
     "gitlab.ritsec.cloud": {
       "url": "https://gitlab.ritsec.cloud/{}",
@@ -84344,7 +84586,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ritsec.cloud"
+      "upstream_name": "gitlab.ritsec.cloud",
+      "missing_url": "gitlab.ritsec.cloud/users/sign_in"
     },
     "gitlab.rrz.uni-hamburg.de": {
       "url": "https://gitlab.rrz.uni-hamburg.de/{}",
@@ -84359,7 +84602,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.rrz.uni-hamburg.de"
+      "upstream_name": "gitlab.rrz.uni-hamburg.de",
+      "missing_url": "gitlab.rrz.uni-hamburg.de/users/sign_in"
     },
     "gitlab.rub.de": {
       "url": "https://gitlab.rub.de/{}",
@@ -84375,7 +84619,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.rub.de"
+      "upstream_name": "gitlab.rub.de",
+      "missing_url": "gitlab.rub.de/users/sign_in"
     },
     "gitlab.ruhr-uni-bochum.de": {
       "url": "https://gitlab.ruhr-uni-bochum.de/{}",
@@ -84391,7 +84636,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ruhr-uni-bochum.de"
+      "upstream_name": "gitlab.ruhr-uni-bochum.de",
+      "missing_url": "gitlab.ruhr-uni-bochum.de/users/sign_in"
     },
     "gitlab.scd31.com": {
       "url": "https://gitlab.scd31.com/{}",
@@ -84407,7 +84653,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.scd31.com"
+      "upstream_name": "gitlab.scd31.com",
+      "missing_url": "gitlab.scd31.com/users/sign_in"
     },
     "gitlab.science.ru.nl": {
       "url": "https://gitlab.science.ru.nl/{}",
@@ -84423,7 +84670,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.science.ru.nl"
+      "upstream_name": "gitlab.science.ru.nl",
+      "missing_url": "gitlab.science.ru.nl/users/sign_in"
     },
     "gitlab.sdv.fr": {
       "url": "https://gitlab.sdv.fr/{}",
@@ -84439,7 +84687,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.sdv.fr"
+      "upstream_name": "gitlab.sdv.fr",
+      "missing_url": "gitlab.sdv.fr/users/sign_in"
     },
     "gitlab.servus.at": {
       "url": "https://gitlab.servus.at/{}",
@@ -84453,7 +84702,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.servus.at"
+      "upstream_name": "gitlab.servus.at",
+      "missing_url": "gitlab.servus.at/users/sign_in"
     },
     "gitlab.sh.ch": {
       "url": "https://gitlab.sh.ch/{}",
@@ -84469,7 +84719,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.sh.ch"
+      "upstream_name": "gitlab.sh.ch",
+      "missing_url": "gitlab.sh.ch/users/sign_in"
     },
     "gitlab.shinice.net": {
       "url": "https://gitlab.shinice.net/{}",
@@ -84500,7 +84751,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.singzer.cn"
+      "upstream_name": "gitlab.singzer.cn",
+      "missing_url": "gitlab.singzer.cn/users/sign_in"
     },
     "gitlab.sintef.no": {
       "url": "https://gitlab.sintef.no/{}",
@@ -84516,7 +84768,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.sintef.no"
+      "upstream_name": "gitlab.sintef.no",
+      "missing_url": "gitlab.sintef.no/users/sign_in"
     },
     "gitlab.skillbox.ru": {
       "url": "https://gitlab.skillbox.ru/{}",
@@ -84532,7 +84785,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.skillbox.ru"
+      "upstream_name": "gitlab.skillbox.ru",
+      "missing_url": "gitlab.skillbox.ru/users/sign_in"
     },
     "gitlab.sky-group.cn": {
       "url": "https://gitlab.sky-group.cn/{}",
@@ -84547,7 +84801,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.sky-group.cn"
+      "upstream_name": "gitlab.sky-group.cn",
+      "missing_url": "gitlab.sky-group.cn/users/sign_in"
     },
     "gitlab.slu.cz": {
       "url": "https://gitlab.slu.cz/{}",
@@ -84579,7 +84834,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.snt.utwente.nl"
+      "upstream_name": "gitlab.snt.utwente.nl",
+      "missing_url": "gitlab.snt.utwente.nl/users/sign_in"
     },
     "gitlab.softpark.kz": {
       "url": "https://gitlab.softpark.kz/{}",
@@ -84594,7 +84850,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.softpark.kz"
+      "upstream_name": "gitlab.softpark.kz",
+      "missing_url": "gitlab.softpark.kz/users/sign_in"
     },
     "gitlab.softwareheritage.org": {
       "url": "https://gitlab.softwareheritage.org/{}",
@@ -84610,7 +84867,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.softwareheritage.org"
+      "upstream_name": "gitlab.softwareheritage.org",
+      "missing_url": "gitlab.softwareheritage.org/users/sign_in"
     },
     "gitlab.sonono.ch": {
       "url": "https://gitlab.sonono.ch/{}",
@@ -84624,7 +84882,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.sonono.ch"
+      "upstream_name": "gitlab.sonono.ch",
+      "missing_url": "gitlab.sonono.ch/users/sign_in"
     },
     "gitlab.special-circumstanc.es": {
       "url": "https://gitlab.special-circumstanc.es/{}",
@@ -84640,7 +84899,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.special-circumstanc.es"
+      "upstream_name": "gitlab.special-circumstanc.es",
+      "missing_url": "gitlab.special-circumstanc.es/users/sign_in"
     },
     "gitlab.synchro.net": {
       "url": "https://gitlab.synchro.net/{}",
@@ -84656,7 +84916,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.synchro.net"
+      "upstream_name": "gitlab.synchro.net",
+      "missing_url": "gitlab.synchro.net/users/sign_in"
     },
     "gitlab.telecom-paris.fr": {
       "url": "https://gitlab.telecom-paris.fr/{}",
@@ -84672,7 +84933,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.telecom-paris.fr"
+      "upstream_name": "gitlab.telecom-paris.fr",
+      "missing_url": "gitlab.telecom-paris.fr/users/sign_in"
     },
     "gitlab.themerex.net": {
       "url": "https://gitlab.themerex.net/{}",
@@ -84688,7 +84950,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.themerex.net"
+      "upstream_name": "gitlab.themerex.net",
+      "missing_url": "gitlab.themerex.net/users/sign_in"
     },
     "gitlab.thinkcares.com": {
       "url": "https://gitlab.thinkcares.com/{}",
@@ -84702,7 +84965,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.thinkcares.com"
+      "upstream_name": "gitlab.thinkcares.com",
+      "missing_url": "gitlab.thinkcares.com/users/sign_in"
     },
     "gitlab.thuvienphapluat.vn": {
       "url": "https://gitlab.thuvienphapluat.vn/{}",
@@ -84718,7 +84982,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.thuvienphapluat.vn"
+      "upstream_name": "gitlab.thuvienphapluat.vn",
+      "missing_url": "gitlab.thuvienphapluat.vn/users/sign_in"
     },
     "gitlab.trevenque.es": {
       "url": "https://gitlab.trevenque.es/{}",
@@ -84766,7 +85031,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.tu-clausthal.de"
+      "upstream_name": "gitlab.tu-clausthal.de",
+      "missing_url": "gitlab.tu-clausthal.de/users/sign_in"
     },
     "gitlab.tudelft.nl": {
       "url": "https://gitlab.tudelft.nl/{}",
@@ -84799,7 +85065,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.tue.nl"
+      "upstream_name": "gitlab.tue.nl",
+      "missing_url": "gitlab.tue.nl/users/sign_in"
     },
     "gitlab.tugraz.at": {
       "url": "https://gitlab.tugraz.at/{}",
@@ -84832,7 +85099,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.tulane.edu"
+      "upstream_name": "gitlab.tulane.edu",
+      "missing_url": "gitlab.tulane.edu/users/sign_in"
     },
     "gitlab.tuwien.ac.at": {
       "url": "https://gitlab.tuwien.ac.at/{}",
@@ -84848,7 +85116,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.tuwien.ac.at"
+      "upstream_name": "gitlab.tuwien.ac.at",
+      "missing_url": "gitlab.tuwien.ac.at/users/sign_in"
     },
     "gitlab.u-strasbg.fr": {
       "url": "https://gitlab.u-strasbg.fr/{}",
@@ -84864,7 +85133,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.u-strasbg.fr"
+      "upstream_name": "gitlab.u-strasbg.fr",
+      "missing_url": "gitlab.u-strasbg.fr/users/sign_in"
     },
     "gitlab.uema.br": {
       "url": "https://gitlab.uema.br/{}",
@@ -84897,7 +85167,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ulb.be"
+      "upstream_name": "gitlab.ulb.be",
+      "missing_url": "gitlab.ulb.be/users/sign_in"
     },
     "gitlab.ulb.tu-darmstadt.de": {
       "url": "https://gitlab.ulb.tu-darmstadt.de/{}",
@@ -84929,7 +85200,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.unamur.be"
+      "upstream_name": "gitlab.unamur.be",
+      "missing_url": "gitlab.unamur.be/users/sign_in"
     },
     "gitlab.une.edu.au": {
       "url": "https://gitlab.une.edu.au/{}",
@@ -84945,7 +85217,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.une.edu.au"
+      "upstream_name": "gitlab.une.edu.au",
+      "missing_url": "gitlab.une.edu.au/users/sign_in"
     },
     "gitlab.uni-bonn.de": {
       "url": "https://gitlab.uni-bonn.de/{}",
@@ -84978,7 +85251,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uni-freiburg.de"
+      "upstream_name": "gitlab.uni-freiburg.de",
+      "missing_url": "gitlab.uni-freiburg.de/users/sign_in"
     },
     "gitlab.uni-hannover.de": {
       "url": "https://gitlab.uni-hannover.de/{}",
@@ -85010,7 +85284,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uni-kassel.de"
+      "upstream_name": "gitlab.uni-kassel.de",
+      "missing_url": "gitlab.uni-kassel.de/users/sign_in"
     },
     "gitlab.uni-marburg.de": {
       "url": "https://gitlab.uni-marburg.de/{}",
@@ -85026,7 +85301,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uni-marburg.de"
+      "upstream_name": "gitlab.uni-marburg.de",
+      "missing_url": "gitlab.uni-marburg.de/users/sign_in"
     },
     "gitlab.uni-osnabrueck.de": {
       "url": "https://gitlab.uni-osnabrueck.de/{}",
@@ -85059,7 +85335,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uni-rostock.de"
+      "upstream_name": "gitlab.uni-rostock.de",
+      "missing_url": "gitlab.uni-rostock.de/users/sign_in"
     },
     "gitlab.uni-trier.de": {
       "url": "https://gitlab.uni-trier.de/{}",
@@ -85092,7 +85369,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uni-ulm.de"
+      "upstream_name": "gitlab.uni-ulm.de",
+      "missing_url": "gitlab.uni-ulm.de/users/sign_in"
     },
     "gitlab.uni-weimar.de": {
       "url": "https://gitlab.uni-weimar.de/{}",
@@ -85125,7 +85403,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.unimelb.edu.au"
+      "upstream_name": "gitlab.unimelb.edu.au",
+      "missing_url": "gitlab.unimelb.edu.au/users/sign_in"
     },
     "gitlab.unistra.fr": {
       "url": "https://gitlab.unistra.fr/{}",
@@ -85141,7 +85420,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.unistra.fr"
+      "upstream_name": "gitlab.unistra.fr",
+      "missing_url": "gitlab.unistra.fr/users/sign_in"
     },
     "gitlab.univ-lorraine.fr": {
       "url": "https://gitlab.univ-lorraine.fr/{}",
@@ -85189,7 +85469,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.unstable.life"
+      "upstream_name": "gitlab.unstable.life",
+      "missing_url": "gitlab.unstable.life/users/sign_in"
     },
     "gitlab.up.pt": {
       "url": "https://gitlab.up.pt/{}",
@@ -85205,7 +85486,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.up.pt"
+      "upstream_name": "gitlab.up.pt",
+      "missing_url": "gitlab.up.pt/users/sign_in"
     },
     "gitlab.upt.ro": {
       "url": "https://gitlab.upt.ro/{}",
@@ -85221,7 +85503,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.upt.ro"
+      "upstream_name": "gitlab.upt.ro",
+      "missing_url": "gitlab.upt.ro/users/sign_in"
     },
     "gitlab.ut.ee": {
       "url": "https://gitlab.ut.ee/{}",
@@ -85237,7 +85520,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.ut.ee"
+      "upstream_name": "gitlab.ut.ee",
+      "missing_url": "gitlab.ut.ee/users/sign_in"
     },
     "gitlab.utu.fi": {
       "url": "https://gitlab.utu.fi/{}",
@@ -85269,7 +85553,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uvm.edu"
+      "upstream_name": "gitlab.uvm.edu",
+      "missing_url": "gitlab.uvm.edu/users/sign_in"
     },
     "gitlab.uw.edu.pl": {
       "url": "https://gitlab.uw.edu.pl/{}",
@@ -85285,7 +85570,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uw.edu.pl"
+      "upstream_name": "gitlab.uw.edu.pl",
+      "missing_url": "gitlab.uw.edu.pl/users/sign_in"
     },
     "gitlab.uwe.ac.uk": {
       "url": "https://gitlab.uwe.ac.uk/{}",
@@ -85301,7 +85587,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.uwe.ac.uk"
+      "upstream_name": "gitlab.uwe.ac.uk",
+      "missing_url": "gitlab.uwe.ac.uk/users/sign_in"
     },
     "gitlab.veryark.cn": {
       "url": "https://gitlab.veryark.cn/{}",
@@ -85333,7 +85620,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.vsb.cz"
+      "upstream_name": "gitlab.vsb.cz",
+      "missing_url": "gitlab.vsb.cz/users/sign_in"
     },
     "gitlab.websupport.sk": {
       "url": "https://gitlab.websupport.sk/{}",
@@ -85349,7 +85637,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.websupport.sk"
+      "upstream_name": "gitlab.websupport.sk",
+      "missing_url": "gitlab.websupport.sk/users/sign_in"
     },
     "gitlab.wikimedia.org": {
       "url": "https://gitlab.wikimedia.org/{}",
@@ -85377,7 +85666,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "gitlab.xinghuolive.com"
+      "upstream_name": "gitlab.xinghuolive.com",
+      "missing_url": "gitlab.xinghuolive.com/users/sign_in"
     },
     "gitlab.zhdk.ch": {
       "url": "https://gitlab.zhdk.ch/{}",
@@ -85393,7 +85683,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitlab.zhdk.ch"
+      "upstream_name": "gitlab.zhdk.ch",
+      "missing_url": "gitlab.zhdk.ch/users/sign_in"
     },
     "gitli.stratum0.org": {
       "url": "https://gitli.stratum0.org/{}",
@@ -85407,7 +85698,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "gitli.stratum0.org"
+      "upstream_name": "gitli.stratum0.org",
+      "missing_url": "gitli.stratum0.org/users/sign_in"
     },
     "gitloft.org": {
       "url": "https://gitloft.org/{}",
@@ -88124,7 +88416,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "hadeaninterstellar.com"
+      "upstream_name": "hadeaninterstellar.com",
+      "missing_url": "hadeaninterstellar.com/forums/members"
     },
     "hai.z0ne.social": {
       "url": "https://hai.z0ne.social/@{}",
@@ -89575,7 +89868,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "histomil.com"
+      "upstream_name": "histomil.com",
+      "missing_url": "histomil.com/members"
     },
     "histroom.my1.ru": {
       "url": "http://histroom.my1.ru/index/8-0-{}",
@@ -91242,7 +91536,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "ibf.lv"
+      "upstream_name": "ibf.lv",
+      "missing_url": "ibf.lv/members"
     },
     "ibm video": {
       "url": "https://video.ibm.com/{}",
@@ -91839,7 +92134,8 @@
         "hobby"
       ],
       "source": "maigret",
-      "upstream_name": "Iknifecollector"
+      "upstream_name": "Iknifecollector",
+      "missing_url": "iknifecollector.com/main/authorization/signup"
     },
     "ikorovka.ucoz.net": {
       "url": "http://ikorovka.ucoz.net/index/8-0-{}",
@@ -92149,7 +92445,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "immobilio.it"
+      "upstream_name": "immobilio.it",
+      "missing_url": "immobilio.it/members"
     },
     "imood": {
       "url": "https://www.imood.com/users/{}",
@@ -92550,7 +92847,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "infobeto.com"
+      "upstream_name": "infobeto.com",
+      "missing_url": "infobeto.com/members"
     },
     "infopps.moy.su": {
       "url": "http://infopps.moy.su/index/8-0-{}",
@@ -92763,7 +93061,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Inkbunny"
+      "upstream_name": "Inkbunny",
+      "missing_url": "inkbunny.net/error.php"
     },
     "inkedin": {
       "url": "https://inkedin.com/{}",
@@ -94682,7 +94981,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Justforfans"
+      "upstream_name": "Justforfans",
+      "missing_url": "justfor.fans/explore.php"
     },
     "justlanded": {
       "url": "https://community.justlanded.com/en/profile/{}",
@@ -95407,7 +95707,8 @@
         "gambling"
       ],
       "source": "maigret",
-      "upstream_name": "kasinoforum.com"
+      "upstream_name": "kasinoforum.com",
+      "missing_url": "kasinoforum.com"
     },
     "kaskus": {
       "url": "https://www.kaskus.co.id/@{}",
@@ -96081,7 +96382,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "khatmenbuwat.org"
+      "upstream_name": "khatmenbuwat.org",
+      "missing_url": "khatmenbuwat.org/members"
     },
     "khuxwiki.com": {
       "url": "https://khuxwiki.com/wiki/User:{}",
@@ -97805,7 +98107,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "lab.allmende.io"
+      "upstream_name": "lab.allmende.io",
+      "missing_url": "lab.allmende.io/users/sign_in"
     },
     "lab.frogg.it": {
       "url": "https://lab.frogg.it/{}",
@@ -97821,7 +98124,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "lab.frogg.it"
+      "upstream_name": "lab.frogg.it",
+      "missing_url": "lab.frogg.it/users/sign_in"
     },
     "lab.nexedi.com": {
       "url": "https://lab.nexedi.com/{}",
@@ -97835,7 +98139,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "lab.nexedi.com"
+      "upstream_name": "lab.nexedi.com",
+      "missing_url": "lab.nexedi.com/users/sign_in"
     },
     "lab.tog.co.id": {
       "url": "https://lab.tog.co.id/{}",
@@ -97850,7 +98155,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "lab.tog.co.id"
+      "upstream_name": "lab.tog.co.id",
+      "missing_url": "lab.tog.co.id/users/sign_in"
     },
     "labautomation.io": {
       "url": "https://labautomation.io/u/{}",
@@ -98026,7 +98332,8 @@
         "gb"
       ],
       "source": "maigret",
-      "upstream_name": "ladsoc.co.uk/forum"
+      "upstream_name": "ladsoc.co.uk/forum",
+      "missing_url": "ladsoc.co.uk/forum/members"
     },
     "laequitacion.com": {
       "url": "https://laequitacion.com/members/?username={}",
@@ -98060,7 +98367,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "laequitacion.com"
+      "upstream_name": "laequitacion.com",
+      "missing_url": "laequitacion.com/members"
     },
     "lagbt.wiwiland.net": {
       "url": "https://lagbt.wiwiland.net/index.php?title=User:{}",
@@ -100896,7 +101204,8 @@
         "music"
       ],
       "source": "maigret",
-      "upstream_name": "Listal"
+      "upstream_name": "Listal",
+      "missing_url": "listal.com"
     },
     "listed.to": {
       "url": "https://listed.to/@{}",
@@ -101134,7 +101443,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "LiveInternet"
+      "upstream_name": "LiveInternet",
+      "missing_url": "liveinternet.ru/top/blogs"
     },
     "livejasmin": {
       "url": "https://www.livejasmin.com/{}",
@@ -102873,24 +103183,6 @@
       "source": "maigret",
       "upstream_name": "MaidenFans"
     },
-    "maigret:discuss.elastic.co:a35f5461": {
-      "url": "https://discuss.elastic.co/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "discussion",
-        "forum",
-        "tech"
-      ],
-      "source": "maigret",
-      "upstream_name": "discuss.elastic.co",
-      "aliases": [
-        "discuss.elastic.co"
-      ],
-      "also_in": [
-        "aliens-eye"
-      ]
-    },
     "mail.clbcaravan.com": {
       "url": "https://mail.clbcaravan.com/members/?username={}",
       "check_type": "message",
@@ -102923,7 +103215,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "mail.clbcaravan.com"
+      "upstream_name": "mail.clbcaravan.com",
+      "missing_url": "mail.clbcaravan.com/members"
     },
     "mail.degreeinfo.com": {
       "url": "https://mail.degreeinfo.com/members/?username={}",
@@ -104859,7 +105152,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "mckingdom.net/forum"
+      "upstream_name": "mckingdom.net/forum",
+      "missing_url": "mckingdom.net/profile/&error=not_exist"
     },
     "mcuuid": {
       "url": "https://playerdb.co/api/player/minecraft/{}",
@@ -106533,7 +106827,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "milanworld.net"
+      "upstream_name": "milanworld.net",
+      "missing_url": "milanworld.net/members"
     },
     "militaryimages.net": {
       "url": "https://militaryimages.net/members/?username={}",
@@ -107500,7 +107795,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "mka.git.syseleven.de"
+      "upstream_name": "mka.git.syseleven.de",
+      "missing_url": "mka.git.syseleven.de/users/sign_in"
     },
     "mkr-rodniki.ru": {
       "url": "http://mkr-rodniki.ru/index/8-0-{}",
@@ -107898,7 +108194,8 @@
         "it"
       ],
       "source": "maigret",
-      "upstream_name": "modellismo.net"
+      "upstream_name": "modellismo.net",
+      "missing_url": "modellismo.net/forum/member.php"
     },
     "modernnations.com": {
       "url": "https://modernnations.com/members/?username={}",
@@ -108811,7 +109108,8 @@
         "review"
       ],
       "source": "maigret",
-      "upstream_name": "Mouthshut"
+      "upstream_name": "Mouthshut",
+      "missing_url": "mouthshut.com/error.php"
     },
     "mover.uz": {
       "url": "https://mover.uz/channel/{}",
@@ -109130,7 +109428,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "ms-version.soofun.online"
+      "upstream_name": "ms-version.soofun.online",
+      "missing_url": "ms-version.soofun.online/users/sign_in"
     },
     "msk.ilnk.info": {
       "url": "https://msk.ilnk.info/@{}",
@@ -111729,7 +112028,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "newf319.com"
+      "upstream_name": "newf319.com",
+      "missing_url": "newf319.com/members"
     },
     "newgrounds": {
       "url": "https://{}.newgrounds.com",
@@ -111823,7 +112123,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "news2.ru"
+      "upstream_name": "news2.ru",
+      "missing_url": "news2.ru"
     },
     "newyorkinfrench.net": {
       "url": "https://newyorkinfrench.net/u/{}",
@@ -111977,7 +112278,8 @@
         "vn"
       ],
       "source": "maigret",
-      "upstream_name": "NhacCuaTui"
+      "upstream_name": "NhacCuaTui",
+      "missing_url": "nhaccuatui.com"
     },
     "nhatkythuthuat.com": {
       "url": "https://nhatkythuthuat.com/members/?username={}",
@@ -114476,7 +114778,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "oldskoolreunion.com"
+      "upstream_name": "oldskoolreunion.com",
+      "missing_url": "oldskoolreunion.com/forum/members"
     },
     "olforum.uplandsoftware.com": {
       "url": "https://olforum.uplandsoftware.com/u/{}/summary",
@@ -115280,7 +115583,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "opel-forum.nl"
+      "upstream_name": "opel-forum.nl",
+      "missing_url": "opel-forum.nl/members"
     },
     "opelclub": {
       "url": "http://www.opelclub.ru/forum/search.html?keywords=&terms=all&author={}",
@@ -116765,7 +117069,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "oyunlabi.com"
+      "upstream_name": "oyunlabi.com",
+      "missing_url": "oyunlabi.com/members"
     },
     "ozcardtrader.com.au": {
       "url": "http://www.ozcardtrader.com.au/community//members/?username={}",
@@ -116936,7 +117241,8 @@
       "upstream_name": "Packagist",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "packagist.org/search"
     },
     "packetstormsecurity": {
       "url": "https://packetstormsecurity.com/files/authors/{}/",
@@ -117110,7 +117416,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "palungjit.org"
+      "upstream_name": "palungjit.org",
+      "missing_url": "palungjit.org/members"
     },
     "pandia": {
       "url": "https://pandia.ru/user/profile/{}",
@@ -117670,7 +117977,8 @@
       ],
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "patientslikeme.com/users/sign_in"
     },
     "patreon": {
       "url": "https://www.patreon.com/{}",
@@ -119793,7 +120101,8 @@
         "video"
       ],
       "source": "maigret",
-      "upstream_name": "Play.md"
+      "upstream_name": "Play.md",
+      "missing_url": "play.md"
     },
     "playlist-iptv.ucoz.ru": {
       "url": "http://playlist-iptv.ucoz.ru/index/8-0-{}",
@@ -120618,7 +120927,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "Politforums"
+      "upstream_name": "Politforums",
+      "missing_url": "politforums.net"
     },
     "politikforum": {
       "url": "http://www.politikforum.ru//member.php?username={}",
@@ -121524,7 +121834,8 @@
         "us"
       ],
       "source": "maigret",
-      "upstream_name": "Pregame"
+      "upstream_name": "Pregame",
+      "missing_url": "pregame.com/login"
     },
     "preguntas.diamantecontador.com": {
       "url": "https://preguntas.diamantecontador.com/u/{}/summary",
@@ -121962,7 +122273,8 @@
       ],
       "follow_redirects": true,
       "source": "maigret",
-      "upstream_name": "profe.social"
+      "upstream_name": "profe.social",
+      "missing_url": "profe.social"
     },
     "professionali": {
       "url": "https://professionali.ru/~{}",
@@ -122254,7 +122566,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "projects.cispa.saarland"
+      "upstream_name": "projects.cispa.saarland",
+      "missing_url": "projects.cispa.saarland/users/sign_in"
     },
     "projektstarwars.de": {
       "url": "https://projektstarwars.de/members/?username={}",
@@ -123422,7 +123735,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "qna.center"
+      "upstream_name": "qna.center",
+      "missing_url": "qna.center"
     },
     "qna.tax": {
       "url": "https://qna.tax/u/{}/summary",
@@ -125437,7 +125751,8 @@
         "tech"
       ],
       "source": "maigret",
-      "upstream_name": "rellek.org"
+      "upstream_name": "rellek.org",
+      "missing_url": "rellek.org/board/members"
     },
     "rembetiko.gr": {
       "url": "https://rembetiko.gr/u/{}",
@@ -125708,7 +126023,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "repo.blockfint.com"
+      "upstream_name": "repo.blockfint.com",
+      "missing_url": "repo.blockfint.com/users/sign_in"
     },
     "repo.cse.taylor.edu": {
       "url": "https://repo.cse.taylor.edu/{}",
@@ -125767,7 +126083,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "repo.renu.ac.ug"
+      "upstream_name": "repo.renu.ac.ug",
+      "missing_url": "repo.renu.ac.ug/users/sign_in"
     },
     "repos.xiaochuanai.com": {
       "url": "https://repos.xiaochuanai.com/{}",
@@ -125781,7 +126098,8 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "repos.xiaochuanai.com"
+      "upstream_name": "repos.xiaochuanai.com",
+      "missing_url": "repos.xiaochuanai.com/users/sign_in"
     },
     "repository.lenntc.com": {
       "url": "https://repository.lenntc.com/{}",
@@ -127034,7 +127352,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "rpgmenace.com.br"
+      "upstream_name": "rpgmenace.com.br",
+      "missing_url": "rpgmenace.com.br/members"
     },
     "rpgrussia": {
       "url": "https://rpgrussia.com/members/?username={}",
@@ -128265,7 +128584,8 @@
         "pl"
       ],
       "source": "maigret",
-      "upstream_name": "Salon24.pl"
+      "upstream_name": "Salon24.pl",
+      "missing_url": "salon24.pl"
     },
     "salsaforums.com": {
       "url": "https://salsaforums.com/members/?username={}",
@@ -131770,7 +132090,8 @@
       ],
       "follow_redirects": true,
       "source": "maigret",
-      "upstream_name": "simplesurvival.gg"
+      "upstream_name": "simplesurvival.gg",
+      "missing_url": "simplesurvival.gg/profile/&error=not_exist"
     },
     "simpsonswiki.com": {
       "url": "https://simpsonswiki.com/wiki/User:{}",
@@ -134071,7 +134392,8 @@
         "music"
       ],
       "source": "maigret",
-      "upstream_name": "Soundgym"
+      "upstream_name": "Soundgym",
+      "missing_url": "soundgym.co/site/index"
     },
     "soundmain.ru": {
       "url": "https://soundmain.ru/members/?username={}",
@@ -134123,7 +134445,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Soup"
+      "upstream_name": "Soup",
+      "missing_url": "soup.io"
     },
     "source.dodis.ch": {
       "url": "https://source.dodis.ch/{}",
@@ -134137,7 +134460,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "source.dodis.ch"
+      "upstream_name": "source.dodis.ch",
+      "missing_url": "source.dodis.ch/users/sign_in"
     },
     "source.gleipnir.technology": {
       "url": "https://source.gleipnir.technology/{}",
@@ -134263,7 +134587,8 @@
         "hobby"
       ],
       "source": "maigret",
-      "upstream_name": "southernpaddler.com"
+      "upstream_name": "southernpaddler.com",
+      "missing_url": "southernpaddler.com/community/members"
     },
     "southklad": {
       "url": "https://southklad.ru/forum/search.php?keywords=&terms=all&author={}",
@@ -135411,7 +135736,8 @@
       ],
       "engine": "GitLab",
       "source": "maigret",
-      "upstream_name": "src.dyne.link"
+      "upstream_name": "src.dyne.link",
+      "missing_url": "src.dyne.link/users/sign_in"
     },
     "src.koda.cnrs.fr": {
       "url": "https://src.koda.cnrs.fr/{}",
@@ -135763,7 +136089,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "stararmy.com"
+      "upstream_name": "stararmy.com",
+      "missing_url": "stararmy.com/roleplay-forum/members"
     },
     "starbounder.org": {
       "url": "https://starbounder.org/User:{}",
@@ -136337,7 +136664,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "stendustriforum.com"
+      "upstream_name": "stendustriforum.com",
+      "missing_url": "stendustriforum.com/members"
     },
     "stepmodifications.org": {
       "url": "https://stepmodifications.org/wiki/User:{}",
@@ -139716,7 +140044,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "techbiz.vn"
+      "upstream_name": "techbiz.vn",
+      "missing_url": "techbiz.vn/members"
     },
     "techchat-apps-in-toss.toss.im": {
       "url": "https://techchat-apps-in-toss.toss.im/u/{}/summary",
@@ -141481,7 +141810,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "TheSimsResource"
+      "upstream_name": "TheSimsResource",
+      "missing_url": "thesimsresource.com"
     },
     "thesouthpacific.org": {
       "url": "https://thesouthpacific.org/u/{}",
@@ -142155,7 +142485,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "timxenhanh.autodaily.vn"
+      "upstream_name": "timxenhanh.autodaily.vn",
+      "missing_url": "timxenhanh.autodaily.vn/members"
     },
     "tinder": {
       "url": "https://www.tinder.com/@{}",
@@ -144563,7 +144894,8 @@
         "photo"
       ],
       "source": "maigret",
-      "upstream_name": "Tuchong"
+      "upstream_name": "Tuchong",
+      "missing_url": "tuchong.com"
     },
     "tuckerman.org": {
       "url": "https://tuckerman.org/forums/users/{}/",
@@ -144721,7 +145053,8 @@
         "ru"
       ],
       "source": "maigret",
-      "upstream_name": "tunnel.ru"
+      "upstream_name": "tunnel.ru",
+      "missing_url": "tunnel.ru"
     },
     "tuoitreit.vn": {
       "url": "https://tuoitreit.vn/members/?username={}",
@@ -145108,7 +145441,8 @@
         "streaming"
       ],
       "source": "maigret",
-      "upstream_name": "Twitcasting"
+      "upstream_name": "Twitcasting",
+      "missing_url": "twitcasting.tv"
     },
     "twitch": {
       "url": "https://twitchtracker.com/{}",
@@ -145127,7 +145461,8 @@
       "url": "https://www.twitch.tv/team/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "twitch.team"
+      "upstream_name": "twitch.team",
+      "disabled": true
     },
     "twitter": {
       "url": "https://twitter.com/{}",
@@ -145897,7 +146232,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "unibot.net"
+      "upstream_name": "unibot.net",
+      "missing_url": "unibot.net/members"
     },
     "unicyclist.com": {
       "url": "https://unicyclist.com/u/{}",
@@ -148033,7 +148369,8 @@
       ],
       "follow_redirects": true,
       "source": "maigret",
-      "upstream_name": "vidlii.com"
+      "upstream_name": "vidlii.com",
+      "missing_url": "vidlii.com"
     },
     "viethoagame.com": {
       "url": "https://viethoagame.com/members/?username={}",
@@ -148087,7 +148424,8 @@
       "upstream_name": "vietpetgo.com",
       "aliases": [
         "vietpetgo.com/vietpet"
-      ]
+      ],
+      "missing_url": "vietpetgo.com/vietpet/members"
     },
     "viewbug": {
       "url": "https://www.viewbug.com/member/{}",
@@ -149028,7 +149366,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "volkswagen.lviv.ua"
+      "upstream_name": "volkswagen.lviv.ua",
+      "missing_url": "volkswagen.lviv.ua/members"
     },
     "voltzwiki.com": {
       "url": "https://voltzwiki.com/wiki/User:{}",
@@ -149177,7 +149516,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "vozer.net"
+      "upstream_name": "vozer.net",
+      "missing_url": "vozer.net/members"
     },
     "vporn": {
       "url": "https://www.vporn.com/users/{}",
@@ -150560,7 +150900,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "weblogistics.vn"
+      "upstream_name": "weblogistics.vn",
+      "missing_url": "weblogistics.vn/members"
     },
     "webmedia.ucoz.ru": {
       "url": "http://webmedia.ucoz.ru/index/8-0-{}",
@@ -150964,7 +151305,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "whackahack.com/foro"
+      "upstream_name": "whackahack.com/foro",
+      "missing_url": "whackahack.com/foro/members"
     },
     "whatsapp": {
       "url": "https://wa.me/{}",
@@ -159533,7 +159875,8 @@
       "upstream_name": "WordPress",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "missing_url": "wordpress.com/typo"
     },
     "wordpressorg": {
       "url": "https://profiles.wordpress.org/{}/",
@@ -160652,7 +160995,8 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "www.ffxiah.com"
+      "upstream_name": "www.ffxiah.com",
+      "missing_url": "ffxiah.com"
     },
     "www.fiatclub.co.il": {
       "url": "https://www.fiatclub.co.il/forum/member.php?username={}",
@@ -162166,7 +162510,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "xosothantai.com"
+      "upstream_name": "xosothantai.com",
+      "missing_url": "xosothantai.com/members"
     },
     "xpeeps": {
       "url": "https://xpeeps.com/{}",
@@ -163867,7 +164212,8 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "zix.vn"
+      "upstream_name": "zix.vn",
+      "missing_url": "zix.vn/members"
     },
     "zmarsa.com": {
       "url": "https://zmarsa.com/uzytkownik/{}/glowna/",
@@ -163885,7 +164231,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Zmarsa.com"
+      "upstream_name": "Zmarsa.com",
+      "missing_url": "zmarsa.com"
     },
     "zmey": {
       "url": "https://zmey.ru/user/@{}",

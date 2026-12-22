@@ -20,6 +20,7 @@ _REASONS = {
     "username_not_confirmed": "The public API response did not explicitly identify the requested username.",
     "conflicting_markers": "Both presence and absence markers matched; account existence is inconclusive.",
     "http_unavailable": "The response cannot establish account existence.",
+    "sign_in_required": "The site shows profiles only to signed-in visitors.",
     "site_error": "The response matched a site-specific error marker.",
     "no_rule_evidence": "The expected site-specific evidence was not observed.",
 }

@@ -91,3 +91,36 @@ def test_false_positives_are_disabled_at_once_but_failures_need_a_recheck(verify
     assert set(verify.broken_sites(first, None)) == {"fp"}
     recheck = {"gone": {"verdict": "misses_known_user"}, "flaky": {"verdict": "working"}}
     assert set(verify.broken_sites(first, recheck)) == {"fp", "gone"}
+
+
+def page(url, final_url, username, status=200, content="<title>x</title>", **headers):
+    from types import SimpleNamespace
+
+    return SimpleNamespace(url=url, final_url=final_url, username=username, status=status, content=content,
+                           headers=headers, error=None)
+
+
+def test_a_missing_page_is_learned_only_when_the_real_account_landed_elsewhere(verify):
+    from aliens_eye.core.sites import SiteDefinition
+
+    site = SiteDefinition.from_dict("git", {"url": "https://git.example/{}", "check_type": "message", "presence": ["card"]})
+    sign_in = "https://git.example/users/sign_in"
+    real = page("https://git.example/alice", "https://git.example/alice", "alice")
+    fake = page("https://git.example/zq1", sign_in, "zq1")
+    assert verify.missing_landing(site, real, fake) == "git.example/users/sign_in"
+    closed = page("https://git.example/alice", sign_in, "alice")
+    assert verify.missing_landing(site, closed, fake) is None
+    own_page = page("https://git.example/zq1", "https://git.example/zq1", "zq1")
+    assert verify.missing_landing(site, real, own_page) is None
+    challenge = page("https://git.example/zq1", sign_in, "zq1", content="<title>Just a moment...</title>")
+    assert verify.missing_landing(site, real, challenge) is None
+
+
+def test_the_benchmark_lists_every_changed_verdict():
+    spec = importlib.util.spec_from_file_location("bench_corpus", SCRIPT.with_name("bench_corpus.py"))
+    bench = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bench)
+    before = {"a": {"known": {"status": "Maybe"}, "made_up": {"status": "Maybe"}}, "b": {"known": {"status": "Found"}}}
+    after = {"a": {"known": {"status": "Found"}, "made_up": {"status": "Maybe"}}, "b": {"known": {"status": "Found"}}}
+    assert bench.compare(before, after) == {"known": {"Maybe -> Found": ["a"]}, "made_up": {}}
+    assert bench.summarise(after)["known"] == {"Found": 2}

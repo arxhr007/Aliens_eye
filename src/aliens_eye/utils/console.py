@@ -59,6 +59,7 @@ class ScanView:
         self.console = console or get_console()
         self._progress: Progress | None = None
         self._task_id = None
+        self._found = 0
 
     def start(self, username: str, total: int) -> None:
         self._progress = Progress(
@@ -77,9 +78,11 @@ class ScanView:
             f"Scanning [bold yellow]{username}[/bold yellow]", total=total, found=0
         )
 
-    def advance(self, found_count: int) -> None:
+    def advance(self, status: str) -> None:
+        """Count one finished site and its verdict."""
+        self._found += status == "Found"
         if self._progress is not None and self._task_id is not None:
-            self._progress.update(self._task_id, advance=1, found=found_count)
+            self._progress.update(self._task_id, advance=1, found=self._found)
 
     def stop(self) -> None:
         if self._progress is not None:
@@ -87,20 +90,30 @@ class ScanView:
             self._progress = None
             self._task_id = None
 
-    def render_results(self, results: list[dict[str, Any]], max_rows: int = 0) -> None:
-        interesting = [r for r in results if r["status"] in {"Found", "Maybe"}]
+    def render_results(self, results: list[dict[str, Any]], show_maybe: bool = False) -> None:
+        """The Found rows as a table, and how many sites gave no clear answer.
+
+        A full scan leaves a thousand or more sites on Maybe, nearly all of them
+        sites that block or answer everyone alike; listed, they bury the hits.
+        """
+        maybe = sum(1 for r in results if r["status"] == "Maybe")
+        shown = {"Found", "Maybe"} if show_maybe else {"Found"}
+        interesting = [r for r in results if r["status"] in shown]
         interesting.sort(
             key=lambda r: (
                 0 if r["status"] == "Found" else 1,
                 -r.get("confidence", 0),
             )
         )
-        if max_rows:
-            interesting = interesting[:max_rows]
-        if not interesting:
+        if interesting:
+            self.console.print(build_results_table(interesting))
+        else:
             self.console.print("[dim]No profiles found.[/dim]")
-            return
-        self.console.print(build_results_table(interesting))
+        if maybe and not show_maybe:
+            self.console.print(
+                f"[yellow]{maybe:,} more site(s) gave no clear answer (Maybe).[/yellow] "
+                "[dim]They are in the saved report; --show-maybe lists them here.[/dim]"
+            )
 
     def render_summary(self, results: list[dict[str, Any]], elapsed: float) -> None:
         found = sum(1 for r in results if r["status"] == "Found")

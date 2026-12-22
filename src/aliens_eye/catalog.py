@@ -185,11 +185,20 @@ def import_catalog(
                 continue
             key = site.name
             if key in definitions:
-                key = f"{source}:{key}:{hashlib.sha256(identity.encode()).hexdigest()[:8]}"
-                site = replace(site, name=key)
+                former = f"{source}:{key}:{hashlib.sha256(identity.encode()).hexdigest()[:8]}"
+                key = free_name(key, definitions)
+                site = replace(site, name=key, aliases=tuple(sorted({*site.aliases, former})))
             identities[identity] = key
             definitions[key] = site
     return SiteCatalog(definitions, sources, issues, duplicates)
+
+
+def free_name(name: str, taken) -> str:
+    """``name #2``, ``name #3``...: the first one free, for another page of a site already listed."""
+    number = 2
+    while f"{name} #{number}" in taken:
+        number += 1
+    return f"{name} #{number}"
 
 
 def merge_catalogs(*catalogs: SiteCatalog) -> SiteCatalog:
@@ -219,7 +228,13 @@ def merge_catalogs(*catalogs: SiteCatalog) -> SiteCatalog:
                 )
                 duplicates += 1
                 continue
-            key = name if name not in definitions else f"{site.source}:{name}:{hashlib.sha256(identity.encode()).hexdigest()[:8]}"
+            if name in definitions:
+                # The name this site had before 2.14, so that --site, a checkpoint
+                # or a saved report naming it can still be matched.
+                former = f"{site.source}:{name}:{hashlib.sha256(identity.encode()).hexdigest()[:8]}"
+                site = replace(site, aliases=tuple(sorted({*site.aliases, former})))
+                name = free_name(name, definitions)
+            key = name
             definitions[key] = replace(site, name=key)
             identities[identity] = key
     if len(definitions) > MAX_SITES:

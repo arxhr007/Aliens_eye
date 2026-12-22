@@ -343,6 +343,78 @@ def apply(args, log) -> None:
         log.info("Dry run; pass --write to change the packaged catalogs")
 
 
+def missing_landing(site, known, fake) -> str | None:
+    """Where ``site`` sends names it does not have, if the recorded pair shows it.
+
+    The real account has to have stayed on a page of its own while the made-up
+    name was sent to a fixed address. A site that sends everyone to its sign-in
+    page shows nothing, and neither does a challenge page.
+    """
+    from urllib.parse import unquote
+
+    from aliens_eye.core.analyzer import FeatureExtractor
+    from aliens_eye.core.scanner import _looks_like_bot_wall
+    from aliens_eye.core.site_rules import landed_at, rule_evidence
+
+    if site.probe_url or known.error or fake.error or not 200 <= known.status < 300 or not 200 <= fake.status < 400:
+        return None
+    ours, theirs = landed_at(known), landed_at(fake)
+    if not theirs or ours == theirs:
+        return None
+    if known.username.casefold() not in unquote(known.final_url).casefold() or fake.username.casefold() in theirs:
+        return None
+    if rule_evidence(replace(site, missing_url=None), fake)["verdict"] == "Not Found":
+        return None         # already told apart by a marker
+    for page in (known, fake):
+        signals = FeatureExtractor().extract(
+            page.content, page.final_url, page.username, site.name, page.status, 0.0, page.headers, 0,
+        ).signals
+        if _looks_like_bot_wall(signals):
+            return None
+    return theirs
+
+
+def landings(args, log) -> None:
+    """Record ``missing_url`` in the packaged catalogs from a recorded corpus."""
+    from types import SimpleNamespace
+
+    from aliens_eye.core.scanner import load_sites_data
+    from aliens_eye.core.sites import canonical_template
+    from aliens_eye.corpus.replay import ReplayFetcher
+
+    catalog = load_sites_data(catalog="extended")
+    replay = ReplayFetcher(Path(args.corpus), strict=False, cache_bodies=False)
+    pairs: dict[str, dict] = {}
+    names = {alias: name for name, site in catalog.definitions.items() for alias in site.aliases}
+    names.update({name: name for name in catalog})
+    for record in replay.records.values():
+        if record.label is not None and record.site in names:
+            pairs.setdefault(names[record.site], {})[int(record.label)] = record
+    learned = {}
+    for name, pair in sorted(pairs.items()):
+        if len(pair) == 2 and name in catalog:
+            known, fake = (SimpleNamespace(**{**vars(pair[i]), "content": "" if pair[i].error else replay._body(pair[i])})
+                           for i in (1, 0))
+            found = missing_landing(catalog.definitions[name], known, fake)
+            if found:
+                learned[canonical_template(catalog.definitions[name].url)] = found
+    data = Path(__file__).resolve().parents[1] / "src" / "aliens_eye" / "data"
+    changes = Counter()
+    for name in ("extended_sites.json", "community_sites.json"):
+        path = data / name
+        packaged = json.loads(path.read_text("utf-8"))
+        for site in packaged["sites"].values():
+            value = learned.get(canonical_template(site["url"]))
+            if value and not site.get("disabled") and site.get("missing_url") != value:
+                site["missing_url"] = value
+                changes[name] += 1
+        if args.write and changes[name]:
+            path.write_text(json.dumps(packaged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({"sites": len(learned), "changed": dict(changes), "written": bool(args.write)}, indent=2))
+    if args.verbose:
+        print(json.dumps(learned, indent=1, ensure_ascii=False))
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="stage", required=True)
@@ -363,10 +435,17 @@ def main(argv: list[str] | None = None) -> None:
     fix.add_argument("--recheck", help="Report directory from a second pass over the failures")
     fix.add_argument("--write", action="store_true", help="Change the packaged catalogs (default: dry run)")
     fix.add_argument("-v", "--verbose", action="store_true")
+    land = sub.add_parser("landings", help="Learn where each site sends names it does not have")
+    land.add_argument("--corpus", required=True)
+    land.add_argument("--write", action="store_true", help="Change the packaged catalogs (default: dry run)")
+    land.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
     log = _log(args.verbose)
     if args.stage == "apply":
         apply(args, log)
+        return
+    if args.stage == "landings":
+        landings(args, log)
         return
     asyncio.run(record(args, log) if args.stage == "record" else report(args, log))
 

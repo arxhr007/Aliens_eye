@@ -152,3 +152,38 @@ async def test_running_out_of_file_descriptors_names_the_fix(logger):
 def test_a_ordinary_error_is_reported_verbatim():
     assert describe_error(aiohttp.ClientError("boom")) == "boom"
     assert describe_error(ConnectionResetError("peer reset")) == "peer reset"
+
+
+async def attempts(monkeypatch, logger, failure, retries=3):
+    from aliens_eye.core import netguard
+    from aliens_eye.core.sites import SiteRequest
+
+    calls = []
+
+    async def guarded(*args, **kwargs):
+        calls.append(1)
+        raise failure
+
+    monkeypatch.setattr(netguard, "guarded_get", guarded)
+    url = "https://slow.example/alice"
+    config = ScannerConfig(request=SiteRequest(url), retries=retries, backoff_base=0, jitter=0, rate_limit_delay=0)
+    result = await fetch_url(None, url, config, DomainRateLimiter(), logger)
+    assert result.error
+    return len(calls), result
+
+
+async def test_a_site_that_keeps_timing_out_is_asked_twice(monkeypatch, logger):
+    count, result = await attempts(monkeypatch, logger, asyncio.TimeoutError())
+    assert count == 2 and result.status == 408
+
+
+async def test_a_refused_address_is_not_asked_again(monkeypatch, logger):
+    from aliens_eye.core.netguard import GuardError
+
+    count, _ = await attempts(monkeypatch, logger, GuardError("host does not resolve"))
+    assert count == 1
+
+
+async def test_other_connection_errors_are_still_retried(monkeypatch, logger):
+    count, _ = await attempts(monkeypatch, logger, aiohttp.ServerDisconnectedError())
+    assert count == 4

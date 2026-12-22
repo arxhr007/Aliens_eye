@@ -78,7 +78,7 @@ def test_scan_profile_quick():
     config = ScannerConfig()
     args = parse(["user"])
     apply_scan_profile(config, "quick", args)
-    assert config.concurrent == 25
+    assert config.concurrent == 100
     assert config.use_playwright is False
 
 

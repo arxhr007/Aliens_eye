@@ -4425,7 +4425,8 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "Codechef"
+      "upstream_name": "Codechef",
+      "missing_url": "codechef.com"
     },
     "codeforces": {
       "url": "https://codeforces.com/profile/{}",
@@ -4512,7 +4513,8 @@
       "follow_redirects": false,
       "username_regex": "^[a-zA-Z][a-zA-Z0-9_-]*$",
       "source": "sherlock",
-      "upstream_name": "Contently"
+      "upstream_name": "Contently",
+      "missing_url": "contently.com"
     },
     "coroflot": {
       "url": "https://www.coroflot.com/{}",
@@ -4543,7 +4545,8 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "Cracked"
+      "upstream_name": "Cracked",
+      "missing_url": "cracked.com"
     },
     "cracked forum": {
       "url": "https://cracked.ax/{}",
@@ -4580,7 +4583,8 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "CryptoHack"
+      "upstream_name": "CryptoHack",
+      "missing_url": "cryptohack.org"
     },
     "cryptomator forum": {
       "url": "https://community.cryptomator.org/u/{}",
@@ -4705,7 +4709,8 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "devRant"
+      "upstream_name": "devRant",
+      "missing_url": "devrant.com"
     },
     "digitalspy": {
       "url": "https://forums.digitalspy.com/profile/{}",
@@ -5246,7 +5251,8 @@
       "follow_redirects": true,
       "username_regex": "^[\\w-]{,34}$",
       "source": "sherlock",
-      "upstream_name": "HackenProof (Hackers)"
+      "upstream_name": "HackenProof (Hackers)",
+      "missing_url": "hackenproof.com/error"
     },
     "hackerearth": {
       "url": "https://hackerearth.com/@{}",
@@ -6282,7 +6288,8 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "Packagist"
+      "upstream_name": "Packagist",
+      "missing_url": "packagist.org/search"
     },
     "pastebin": {
       "url": "https://pastebin.com/u/{}",
@@ -6592,7 +6599,8 @@
       "check_type": "status_code",
       "follow_redirects": true,
       "source": "sherlock",
-      "upstream_name": "Rarible"
+      "upstream_name": "Rarible",
+      "missing_url": "rarible.com/404"
     },
     "rate your music": {
       "url": "https://rateyourmusic.com/~{}",
@@ -7563,7 +7571,8 @@
       "follow_redirects": false,
       "username_regex": "^[a-zA-Z][a-zA-Z0-9_-]*$",
       "source": "sherlock",
-      "upstream_name": "WordPress"
+      "upstream_name": "WordPress",
+      "missing_url": "wordpress.com/typo"
     },
     "wordpressorg": {
       "url": "https://profiles.wordpress.org/{}/",

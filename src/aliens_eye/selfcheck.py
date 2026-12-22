@@ -146,10 +146,10 @@ async def run_selfcheck(
 
         fetch_result = fetch
 
-        async def fetch_control(site: str) -> PageShape | None:
+        async def fetch_control(site: str, username: str) -> PageShape | None:
             """What ``site`` shows for a username that does not exist."""
             recorded = getattr(fetch_result, "control_for", None)
-            name, url = control_username(), None
+            name, url = control_username(username), None
             if recorded is not None:
                 name, url = recorded(site) or (name, None)
             if url is None:
@@ -197,7 +197,7 @@ async def run_selfcheck(
             if status == "Found" and not detector_only:
                 async def same_as_missing_user() -> bool:
                     if site not in controls:     # one fetch per site, shared by its rows
-                        controls[site] = asyncio.ensure_future(fetch_control(site))
+                        controls[site] = asyncio.ensure_future(fetch_control(site, username))
                     control = await controls[site]
                     return control is not None and same_page(
                         page_shape(fetch.content, fetch.final_url, username), control

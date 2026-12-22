@@ -210,6 +210,9 @@ _BOT_WALL_KEYWORDS = (
     "temporarily unavailable",
     "has been retired",
     "are you human",
+    "you're not a bot",
+    "browser verification",
+    "validating browser",
     "the request could not be",
     "invalid user",
 )
@@ -325,6 +328,8 @@ class UsernameScanner:
         # first time that site reports Found. None: it could not be fetched.
         self._controls: dict[str, PageShape | None] = {}
         self._defined_controls: dict[str, tuple] = {}
+        # Servers asked whether they show profiles to visitors at all.
+        self._closed_servers: dict[str, bool] = {}
 
         # One warning per scan for a browser fallback that will not start.
         # Hundreds of Maybes each fail the same way, and at debug level the
@@ -337,6 +342,7 @@ class UsernameScanner:
     def reset_cycle(self) -> None:
         self._controls.clear()
         self._defined_controls.clear()
+        self._closed_servers.clear()
         self._fallback_warned = False
 
     async def scan_with_variations(
@@ -432,7 +438,7 @@ class UsernameScanner:
             view.stop()
 
         total_time = time.monotonic() - start_time
-        view.render_results(results)
+        view.render_results(results, self.config.show_maybe)
         if self.config.explain:
             render_explanations(self.console, results)
         view.render_summary(results, total_time)
@@ -504,8 +510,7 @@ class UsernameScanner:
                         await outcome
                 except Exception as exc:  # noqa: BLE001 - a progress hook must never kill a scan
                     self.logger.debug("on_result hook failed for %s: %s", site, exc)
-            found = sum(1 for r in results if r["status"] == "Found")
-            view.advance(found)
+            view.advance(result["status"])
             queue.task_done()
 
     def _site_deadline(self) -> float:
@@ -546,7 +551,7 @@ class UsernameScanner:
             # A replayed corpus cannot be asked for a new username; it offers one
             # it recorded instead.
             recorded = getattr(self.fetch, "control_for", None)
-            name, url = control_username(), None
+            name, url = control_username(username), None
             if recorded is not None:
                 name, url = recorded(site_name) or (name, None)
             url = url or self._format_url(site_name, url_template, name)

@@ -5,11 +5,22 @@ import json
 import secrets
 import string
 from dataclasses import replace
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
-from .control import http_unavailable, page_shape, same_page
+from .control import GONE_CODES, control_username, http_unavailable, page_shape, same_page
 from .explain import build_explanation, detector_evidence
-from .sites import SiteDefinition
+from .sites import SiteDefinition, SiteRequest, landing
+
+
+def landed_at(response) -> str:
+    """The address a request ended at, or was sent to when redirects are not followed."""
+    target = response.final_url
+    if 300 <= response.status < 400:
+        location = next((v for k, v in response.headers.items() if k.lower() == "location"), "")
+        if not location:
+            return ""
+        target = urljoin(target, location)
+    return landing(target)
 
 
 def rule_evidence(site: SiteDefinition, response) -> dict:
@@ -26,6 +37,11 @@ def rule_evidence(site: SiteDefinition, response) -> dict:
         reason = "conflicting_markers"
     elif absence:
         verdict, reason, strength = "Not Found", "absence_marker", "explicit"
+    elif site.missing_url and landed_at(response) == site.missing_url:
+        if presence:
+            reason = "conflicting_markers"
+        else:
+            verdict, reason, strength = "Not Found", "missing_url", "explicit"
     elif not 200 <= response.status < 300:
         reason = "http_unavailable"
     elif presence:
@@ -119,6 +135,9 @@ def json_profile(content: str, username: str, url: str) -> dict | None:
 def negative_username(site: SiteDefinition, username: str, rng=None) -> str | None:
     lengths = list(dict.fromkeys((16, len(username), 12, 8, 5, 3)))
     choose = rng.choice if rng is not None else secrets.choice
+    alike = control_username(username, choose)
+    if alike.casefold() != username.casefold() and site.accepts(alike):
+        return alike
     for length in lengths:
         for alphabet in (string.ascii_lowercase + string.digits, string.ascii_lowercase, string.digits):
             candidate = "".join(choose(alphabet) for _ in range(length))
@@ -153,6 +172,40 @@ def _browser_enabled(scanner, site: SiteDefinition) -> bool:
     )
 
 
+#: GitLab's sign-in page, and a page it shows visitors exactly when it shows
+#: them profiles. A server closed to visitors sends both to the sign-in page.
+_GITLAB_SIGN_IN = "/users/sign_in"
+_GITLAB_PUBLIC_PAGE = "/explore"
+
+
+async def _hides_everyone(scanner, site: SiteDefinition, session, rate_limiter) -> bool:
+    """Whether a GitLab server now asks for a sign-in on every page.
+
+    Its redirect then says nothing about the username. Asked once per server and
+    scan. No answer leaves the redirect standing.
+    """
+    if not (site.missing_url or "").endswith(_GITLAB_SIGN_IN) or hasattr(scanner.fetch, "control_for"):
+        return False        # a replayed corpus holds no such page
+    known = scanner._closed_servers
+    if site.missing_url not in known:
+        url = urljoin(site.profile_url("a"), _GITLAB_PUBLIC_PAGE)
+        page = await scanner.fetch(
+            session, url, replace(scanner.config, request=SiteRequest(url)), rate_limiter, scanner.logger,
+        )
+        known[site.missing_url] = not page.error and landed_at(page) == site.missing_url
+    return known[site.missing_url]
+
+
+def _is_blank(response, username: str) -> bool:
+    """Whether the page shows a visitor nothing: no title, no description, no text."""
+    return not page_shape(response.content, response.final_url, username).tokens
+
+
+def _still_names(response, username: str) -> bool:
+    """Whether the address the site answered with still carries the username."""
+    return username.casefold() in unquote(response.final_url).casefold()
+
+
 def _challenge_page(response) -> bool:
     """A challenge or block page, judged from the status and the title alone."""
     from .impersonate import is_blocked
@@ -162,7 +215,8 @@ def _challenge_page(response) -> bool:
     title = response.content[:4096].lower()
     return any(marker in title for marker in (
         "<title>just a moment", "<title>attention required", "<title>access denied",
-        "<title>checking your browser", "cf-challenge", "challenge-platform",
+        "<title>checking your browser", "<title>making sure you", "<title>browser verification",
+        "<title>validating browser", "cf-challenge", "challenge-platform",
     ))
 
 
@@ -281,13 +335,15 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
             checks["bot_wall"]["outcome"] = "detected" if blocked else "clear"
             if blocked:
                 status, confidence, reason = "Maybe", 50, "bot_wall"
+            elif evidence["reason"] == "missing_url" and await _hides_everyone(scanner, site, session, rate_limiter):
+                status, confidence, reason = "Maybe", 50, "sign_in_required"
             elif evidence["verdict"] == "Not Found":
                 status, confidence = "Not Found", 90
                 reason = "http_gone" if response.status in (404, 410) else "rule_absence"
             elif evidence["verdict"] is None and site.check_type is not None:
                 if (
                     status == "Found" and not is_json and evidence["reason"] == "no_rule_evidence"
-                    and scanner.config.control_check
+                    and scanner.config.control_check and not _is_blank(response, username)
                 ):
                     # The rule's markers matched nothing (sites change their
                     # markup), but the page itself reads as a profile.
@@ -297,6 +353,15 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     status, confidence, reason = "Maybe", 50, evidence["reason"]
             elif status == "Not Found" and http_unavailable(response.status):
                 status, confidence, reason = "Maybe", min(confidence, 50), "http_unavailable"
+            elif (
+                status == "Maybe" and not is_json and scanner.config.control_check
+                and evidence["verdict"] == "Found" and _still_names(response, username)
+            ):
+                # The page alone is not convincing, but the site answered this
+                # address with success. Whether that means anything is up to the
+                # control: it does if a made-up name is refused.
+                status, confidence, strict_control = "Found", 65, True
+                analysis["method"] = f"{analysis['method']}-status"
 
             if status == "Found" and scanner.config.control_check:
                 key = site.fingerprint
@@ -305,7 +370,8 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     name = negative_username(site, username)
                     recorded = getattr(scanner.fetch, "control_for", None)
                     if recorded is not None:
-                        candidate = recorded(site.name)
+                        # A corpus knows a renamed site by the name it had then.
+                        candidate = next(filter(None, map(recorded, (site.name, *site.aliases))), None)
                         name = candidate[0] if candidate and site.accepts(candidate[0]) else None
                     control = None
                     if name:
@@ -328,7 +394,12 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         return "same" if equal else "different"
 
                     if control_evidence["verdict"] == "Not Found":
-                        outcome = compared()
+                        # 404 for a made-up name and success for this one is the
+                        # site's own answer, even when the text is the same: a
+                        # wiki shows both an account without a user page and an
+                        # unknown name the same "no such page" text.
+                        refused = control.status in GONE_CODES and 200 <= response.status < 300
+                        outcome = "different" if refused else compared()
                     elif control_evidence["verdict"] == "Found":
                         outcome = "same"
                     elif (

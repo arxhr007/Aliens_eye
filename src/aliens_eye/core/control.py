@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import secrets
+import string
 from collections import Counter
 from dataclasses import dataclass
 from urllib.parse import unquote, urlparse
@@ -51,9 +52,25 @@ _META_NAMES = ("description", "og:title", "og:description", "og:image", "og:url"
 _MAX_TOKENS = 6000
 
 
-def control_username() -> str:
-    """A handle that will not exist anywhere: 16 random lowercase characters."""
-    return "zq" + secrets.token_hex(7)
+# Shorter random names may belong to somebody.
+_MIN_CONTROL_LENGTH = 8
+
+
+def control_username(like: str = "", choose=secrets.choice) -> str:
+    """A handle that will not exist anywhere, shaped like ``like``.
+
+    Letters become random letters and digits random digits; dots, dashes and the
+    length stay. Sites refuse names they consider malformed: one answers 404 to
+    any name over 15 characters and 200 to every shorter one, so a control
+    longer than the searched name would "confirm" accounts that do not exist.
+    """
+    if not like:
+        return "zq" + secrets.token_hex(7)
+    name = "".join(
+        choose(string.digits) if ch.isdigit() else choose(string.ascii_lowercase) if ch.isalnum() else ch
+        for ch in like
+    )
+    return name + "".join(choose(string.ascii_lowercase) for _ in range(_MIN_CONTROL_LENGTH - len(name)))
 
 
 @dataclass(frozen=True)

@@ -302,7 +302,7 @@ def test_packaged_extended_catalog_has_provenance_and_unique_templates():
 
     standard = api.load_sites(catalog="standard")
     extended = api.load_sites(catalog="extended")
-    assert len(standard) == 788
+    assert len(standard) == 787
     assert len(extended) > 7500
     assert isinstance(extended, SiteCatalog)
     identities = [canonical_template(site.url) for site in extended.definitions.values()]
@@ -359,3 +359,36 @@ def test_scans_use_the_extended_catalog_unless_told_otherwise():
     default, extended = api.load_sites(), api.load_sites(catalog="extended")
     assert isinstance(default, SiteCatalog) and len(default) == len(extended) > 7500
     assert len(api.load_sites(catalog="standard")) < len(default)
+
+
+def test_a_second_page_of_a_site_gets_a_neutral_name_and_keeps_the_old_one():
+    from aliens_eye.core.scanner import filter_sites
+
+    def catalog(url, source):
+        return SiteCatalog({"photos": SiteDefinition.from_dict("photos", {"url": url, "source": source})})
+
+    merged = merge_catalogs(
+        catalog("https://photos.example/a/{}", "one"), catalog("https://photos.example/b/{}", "two"),
+        catalog("https://photos.example/c/{}", "three"),
+    )
+    assert sorted(merged) == ["photos", "photos #2", "photos #3"]
+    former = merged.definitions["photos #2"].aliases
+    assert len(former) == 1 and former[0].startswith("two:photos:")
+    assert list(filter_sites(merged, [former[0]])) == ["photos #2"]
+
+
+def test_packaged_site_names_do_not_carry_their_source():
+    from aliens_eye.core.scanner import load_sites_data
+
+    catalog = load_sites_data(catalog="extended")
+    foreign = {source for source in catalog.sources if source != "aliens-eye"}
+    assert [name for name in catalog.definitions if name.split(":")[0] in foreign] == []
+
+
+def test_the_landing_address_ignores_scheme_www_query_and_case():
+    from aliens_eye.core.sites import landing
+
+    assert landing("https://www.Git.example/users/Sign_In/?next=%2Fa") == "git.example/users/sign_in"
+    assert landing("http://[broken") == ""
+    with pytest.raises(CatalogError):
+        SiteDefinition.from_dict("x", {"url": "https://a.example/{}", "missing_url": 5})

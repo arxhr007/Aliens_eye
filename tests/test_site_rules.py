@@ -535,3 +535,132 @@ async def test_api_probes_and_disabled_browsers_are_never_rendered(tmp_path, log
     result = await scanner._scan_site(page.name, page.url, "alice", None, None)
     assert not scanner.browser_fallback.seen
     assert result["ai_analysis"]["explanation"]["checks"]["browser"]["outcome"] == "disabled"
+
+
+# --- where a site sends names it does not have -----------------------------------
+
+GITLAB = {
+    "url": "https://git.example/{}", "probe_url": None, "presence": ["profile-card"], "absence": [],
+    "engine": "GitLab", "missing_url": "git.example/users/sign_in",
+}
+
+
+def landed(url, final_url, body, status=200, **headers):
+    return FetchResult(url, final_url, status, body, 0.1, {"Content-Type": "text/html", **headers}, None, 1)
+
+
+def git_server(open_to_visitors):
+    """A server that sends unknown names to its sign-in page, and everybody once it is closed."""
+    def pages(url):
+        if open_to_visitors and url.endswith("/alice"):
+            return landed(url, url, PROFILE)
+        if open_to_visitors and url.endswith("/explore"):
+            return landed(url, url, html("<p>Projects</p>", "Explore"))
+        return landed(url, "https://git.example/users/sign_in", SIGN_IN)
+    return pages
+
+
+async def test_a_name_sent_to_the_sites_missing_page_is_not_found(tmp_path, logger):
+    site = definition(**GITLAB)
+    result, explanation = await verdict(site, tmp_path / "a", logger, git_server(True), "nobody")
+    assert result["status"] == "Not Found"
+    assert explanation["reason_codes"][0] == "rule_absence"
+    result, _ = await verdict(site, tmp_path / "b", logger, git_server(True))
+    assert result["status"] == "Found"
+
+
+async def test_a_server_closed_to_visitors_says_nothing_about_a_name(tmp_path, logger):
+    site = definition(**GITLAB)
+    result, explanation = await verdict(site, tmp_path, logger, git_server(False))
+    assert result["status"] == "Maybe"
+    assert "sign_in_required" in explanation["reason_codes"]
+
+
+def test_the_missing_page_is_read_from_an_unfollowed_redirect():
+    site = definition(probe_url=None, check_type="response_url", presence=[], absence=[],
+                      follow_redirects=False, missing_url="profiles.example/404")
+    url = "https://profiles.example/nobody"
+    assert rule_evidence(site, landed(url, url, "", 302, Location="/404"))["verdict"] == "Not Found"
+    assert rule_evidence(site, landed(url, url, "", 302, Location="/login"))["verdict"] is None
+    assert rule_evidence(site, landed(url, url, "", 302))["verdict"] is None
+
+
+def test_a_profile_marker_on_the_missing_page_is_inconclusive():
+    evidence = rule_evidence(definition(**GITLAB), landed("https://git.example/a", "https://git.example/users/sign_in", PROFILE))
+    assert evidence["verdict"] is None and evidence["reason"] == "conflicting_markers"
+
+
+# --- a made-up name answered with 404 --------------------------------------------
+
+WIKI_PAGE = {"probe_url": None, "check_type": "status_code", "presence": [], "absence": []}
+
+
+def wiki(control_status):
+    """The same text for everybody; only the status tells an account from an unknown name."""
+    def pages(url):
+        name = url.rsplit("/", 1)[-1]
+        body = html(f"<p>There is currently no text in this page. {name}</p>", f"User:{name}")
+        return landed(url, url, body, 200 if name == "alice" else control_status)
+    return pages
+
+
+async def test_the_status_tells_apart_pages_with_the_same_text(tmp_path, logger):
+    result, explanation = await verdict(definition(**WIKI_PAGE), tmp_path, logger, wiki(404))
+    assert result["status"] == "Found"
+    assert explanation["checks"]["control"]["outcome"] == "different"
+
+
+async def test_the_same_page_and_status_for_everybody_stays_maybe(tmp_path, logger):
+    result, _ = await verdict(definition(**WIKI_PAGE), tmp_path, logger, wiki(200))
+    assert result["status"] == "Maybe"
+
+
+async def test_an_address_that_no_longer_names_the_user_is_not_a_hit(tmp_path, logger):
+    def pages(url):
+        if url.endswith("/alice"):
+            return landed(url, "https://profiles.example/news", html("<p>News of the day</p>", "News"))
+        return landed(url, url, html("<p>No.</p>", "Not found"), 404)
+
+    result, _ = await verdict(definition(**WIKI_PAGE), tmp_path, logger, pages)
+    assert result["status"] == "Maybe"
+
+
+async def test_a_self_hosted_challenge_page_is_not_read_as_an_answer(tmp_path, logger):
+    page = html("<p>Loading</p>", "Making sure you&#39;re not a bot!")
+    result, explanation = await verdict(definition(**WIKI_PAGE), tmp_path, logger, lambda url: landed(url, url, page))
+    assert result["status"] == "Maybe"
+    assert "bot_wall" in explanation["reason_codes"]
+
+
+# --- a control that is a fair comparison -----------------------------------------
+
+def test_the_control_name_has_the_shape_of_the_searched_one():
+    from aliens_eye.core.control import control_username
+
+    name = control_username("John.doe_77")
+    assert len(name) == 11 and name[4] == "." and name[8] == "_" and name[9:].isdigit()
+    assert name[:4].isalpha() and name != "john.doe_77"
+    assert len(control_username("bob")) == 8
+    assert len(control_username()) == 16
+
+
+async def test_a_site_that_only_refuses_long_names_confirms_nobody(tmp_path, logger):
+    """It answers 200 to any name of up to 15 characters, whether or not it exists."""
+    def pages(url):
+        name = url.rsplit("/", 1)[-1]
+        fits = len(name) <= 15
+        return landed(url, url, RICH_PROFILE.replace("alice", name) if fits else html("<p>No such page</p>", "Oops"), 200 if fits else 404)
+
+    for index, rule in enumerate((WIKI_PAGE, {**WIKI_PAGE, "check_type": None}, STALE_RULE)):
+        result, _ = await verdict(definition(**rule), tmp_path / str(index), logger, pages)
+        assert result["status"] == "Maybe", rule
+
+
+async def test_a_blank_page_is_not_a_hit_for_being_different(tmp_path, logger):
+    def pages(url):
+        if url.endswith("/alice"):
+            return landed(url, url, "<html><head></head><body><script>go('/alice')</script></body></html>")
+        return landed(url, url, html('<p class="no-such-member">Nobody</p>', "Search"))
+
+    result, _ = await verdict(definition(**STALE_RULE), tmp_path, logger, pages)
+    assert result["status"] == "Maybe"
