@@ -222,11 +222,12 @@ Two judges then vote:
 
 The blended probability maps to **Found / Maybe / Not Found** with a confidence percentage. The loaded model supplies both the blend weight and the thresholds — the shipped model uses `0.9 * ml + 0.1 * heuristic`, Found above `0.620`, Not Found below `0.360`. If a model file is missing or invalid, the scanner silently falls back to heuristics with the defaults in `core/detector.py` (`0.4` ML weight, `0.6` / `0.35` thresholds). See [WORKING.md](WORKING.md) for the full table.
 
-A **Found** then has to survive three checks, because a page is scored on how profile-like it looks and error pages, challenge pages and empty JavaScript shells can look the part:
+A **Found** then has to survive these checks, because a page is scored on how profile-like it looks and error pages, challenge pages and empty JavaScript shells can look the part:
 
 - an HTTP `404`/`410` is reported as Not Found, and any other error code as Maybe at most;
 - a bot-check or error page is capped at Maybe;
 - the site is asked for a random control username, and if it answers with the same page, the result is capped at Maybe (`--no-control-check` skips this; it costs one extra request per Found);
+- where no site-specific rule decides, a second ML model compares the page with the control's and scores whether it differs the way an existing account's page does. It can turn a Found into Maybe, or a Maybe into Found, so on those sites a Maybe costs the extra request too;
 - a site that answers the control username with `404` and the searched one with success has told them apart, even where the text is the same;
 - on some 350 sites the catalog records where unknown names are sent (a sign-in page, a member list), and landing there is Not Found. A GitLab server that has since closed to visitors sends everybody there, so its public `/explore` page is checked first.
 

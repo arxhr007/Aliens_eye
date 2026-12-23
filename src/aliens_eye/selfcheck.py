@@ -24,12 +24,13 @@ from rich.table import Table
 from rich.text import Text
 
 from aliens_eye.core.analyzer import FeatureExtractor
+from aliens_eye.core.compare import Comparison, ControlPage, PageView, judge, read_control
 from aliens_eye.core.config import ScannerConfig
-from aliens_eye.core.control import PageShape, control_username, http_unavailable, page_shape, same_page
+from aliens_eye.core.control import control_username, http_unavailable, page_shape
 from aliens_eye.core.detector import Detector
 from aliens_eye.core.http import fetch_url
 from aliens_eye.core.rate_limit import DomainRateLimiter
-from aliens_eye.core.scanner import build_session, format_site_url, overrule_found
+from aliens_eye.core.scanner import build_session, confirm_maybe, format_site_url, overrule_found
 from aliens_eye.utils.console import get_console
 
 
@@ -146,7 +147,7 @@ async def run_selfcheck(
 
         fetch_result = fetch
 
-        async def fetch_control(site: str, username: str) -> PageShape | None:
+        async def fetch_control(site: str, username: str) -> ControlPage | None:
             """What ``site`` shows for a username that does not exist."""
             recorded = getattr(fetch_result, "control_for", None)
             name, url = control_username(username), None
@@ -159,9 +160,9 @@ async def run_selfcheck(
             try:
                 async with semaphore:
                     page = await fetch_result(session, url, config, rate_limiter, logger)
+                return None if page.error else read_control(extractor, detector, page, name, site)
             except Exception:  # noqa: BLE001 - no control means no second opinion
                 return None
-            return None if page.error else page_shape(page.content, page.final_url, name)
 
         async def check(site: str, url: str, username: str, label: int) -> None:
             if scanner is not None:
@@ -194,21 +195,28 @@ async def run_selfcheck(
             status, note = detection.status, detection.method
             if status == "Not Found" and not detector_only and http_unavailable(fetch.status):
                 status, note = "Maybe", f"{note}-http-unavailable"
-            if status == "Found" and not detector_only:
-                async def same_as_missing_user() -> bool:
-                    if site not in controls:     # one fetch per site, shared by its rows
-                        controls[site] = asyncio.ensure_future(fetch_control(site, username))
-                    control = await controls[site]
-                    return control is not None and same_page(
-                        page_shape(fetch.content, fetch.final_url, username), control
-                    )
 
+            async def compare() -> Comparison | None:
+                if site not in controls:     # one fetch per site, shared by its rows
+                    controls[site] = asyncio.ensure_future(fetch_control(site, username))
+                control = await controls[site]
+                if control is None:
+                    return None
+                page = PageView(bundle.features, page_shape(fetch.content, fetch.final_url, username))
+                return judge(detector.compare_model, page, control)
+
+            if status == "Found" and not detector_only:
                 overruled = await overrule_found(
-                    fetch.status, bundle.signals,
-                    same_as_missing_user if config.control_check else None,
+                    fetch.status, bundle.signals, compare if config.control_check else None,
                 )
                 if overruled is not None:
                     status, note = overruled[0], f"{note}-{overruled[1]}"
+            elif (
+                status == "Maybe" and not detector_only and config.control_check
+                and detector.compare_model is not None
+                and await confirm_maybe(fetch.status, bundle.signals, compare)
+            ):
+                status, note = "Found", f"{note}-comparison"
             rows.append({"site": site, "username": username, "label": label,
                          "status": status, "confidence": detection.confidence,
                          "predicted": 1 if status == "Found" else 0,

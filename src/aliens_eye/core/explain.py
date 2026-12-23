@@ -7,6 +7,8 @@ _REASONS = {
     "http_error": "An HTTP error cannot confirm that a profile exists.",
     "bot_wall": "The page contains challenge, blocking, or error-page signals.",
     "same_as_control": "The response resembles the site's response to a random control username.",
+    "unlike_an_account": "The page differs from a made-up user's page, but not in the way an existing account's does.",
+    "account_by_comparison": "The page differs from a made-up user's page the way an existing account's does.",
     "control_unavailable": "The control response was unavailable; it did not verify this result.",
     "control_disabled": "The control comparison was disabled.",
     "fetch_error": "The page could not be fetched; account existence is unknown.",

@@ -7,6 +7,7 @@ import string
 from dataclasses import replace
 from urllib.parse import unquote, urljoin
 
+from .compare import PageView, judge, read_control, shows_a_page
 from .control import GONE_CODES, control_username, http_unavailable, page_shape, same_page
 from .explain import build_explanation, detector_evidence
 from .sites import SiteDefinition, SiteRequest, landing
@@ -280,6 +281,8 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
     # A Found that rests on thin evidence is only kept when the site itself
     # says the control username does not exist; a merely different page is not enough.
     strict_control = False
+    # The confidence of a Maybe that only core.compare can lift to Found.
+    undecided = None
     status, confidence = "Skipped", 0
     if not site.accepts(username):
         reason = "invalid_site_username"
@@ -332,6 +335,13 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     else:
                         status, confidence = "Found", max(confidence, 75)
             blocked = _looks_like_bot_wall(signals)
+            # Where no rule decided, the comparison model may: on sites without
+            # one, and on those whose markers no longer match anything.
+            compares = (
+                evidence["verdict"] is None and evidence["reason"] == "no_rule_evidence" and not is_json
+                and scanner.config.control_check and scanner.detector.compare_model is not None
+                and shows_a_page(response.status, blocked)
+            )
             checks["bot_wall"]["outcome"] = "detected" if blocked else "clear"
             if blocked:
                 status, confidence, reason = "Maybe", 50, "bot_wall"
@@ -349,6 +359,10 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     # markup), but the page itself reads as a profile.
                     confidence, strict_control = min(confidence, 65), True
                     analysis["method"] = f"{analysis['method']}-stale-rule"
+                elif status == "Maybe" and compares and _still_names(response, username):
+                    # Less convincing on its own, so the page also has to differ
+                    # from the refusal the way an account's page does.
+                    undecided, strict_control, status = 50, True, "Found"
                 else:
                     status, confidence, reason = "Maybe", 50, evidence["reason"]
             elif status == "Not Found" and http_unavailable(response.status):
@@ -362,6 +376,9 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                 # control: it does if a made-up name is refused.
                 status, confidence, strict_control = "Found", 65, True
                 analysis["method"] = f"{analysis['method']}-status"
+
+            if status == "Maybe" and reason is None and compares:
+                undecided, status = confidence, "Found"
 
             if status == "Found" and scanner.config.control_check:
                 key = site.fingerprint
@@ -382,7 +399,7 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         )
                     scanner._defined_controls[key] = (name, control)
                 name, control = scanner._defined_controls[key]
-                outcome = "unavailable"
+                outcome, comparison = "unavailable", None
                 if control is not None:
                     control_evidence = rule_evidence(site, control)
 
@@ -414,7 +431,24 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         # all, the two pages are told apart by what they show.
                         outcome = compared()
                 checks["control"].update(outcome=outcome, cached=cached, source="http")
-                if outcome != "different":
+                if outcome == "different" and compares:
+                    comparison = judge(
+                        scanner.detector.compare_model,
+                        PageView(features, page_shape(response.content, response.final_url, username)),
+                        read_control(scanner.extractor, scanner.detector, control, name, site.name),
+                    )
+                    if comparison.probability is not None:
+                        checks["control"]["probability"] = round(comparison.probability, 4)
+                if undecided is not None:
+                    if comparison is not None and comparison.confirms:
+                        confidence, reason = 65, "account_by_comparison"
+                        analysis["method"] = f"{analysis['method']}-comparison"
+                    else:
+                        status, confidence = "Maybe", undecided
+                        reason = "same_as_control" if outcome == "same" else evidence["reason"] if site.check_type else None
+                elif site.check_type is None and comparison is not None and comparison.doubts:
+                    status, confidence, reason = "Maybe", min(confidence, 55), "unlike_an_account"
+                elif outcome != "different":
                     status, confidence = "Maybe", min(confidence, 55)
                     reason = "same_as_control" if outcome == "same" else "control_unavailable"
 

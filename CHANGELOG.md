@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- A second ML model compares a page with the one the site shows for a made-up username and
+  scores whether it differs the way an existing account's page does. It decides only where
+  no rule of the site does: on custom sites, on sites without a rule, and on sites whose
+  rule no longer matches. On holdout sites it finds 80 of 170 known accounts instead of 71;
+  made-up names reported Found go from 6 to 7 of 392. Most catalog sites have a rule, so a
+  default scan changes little.
+- `scripts/train_compare.py` trains and scores that model offline.
+
+### Changed
+- On those sites a Maybe now costs one more request, for the made-up username.
+
 ## 2.14.0 (2026-12-23)
 
 ### Added

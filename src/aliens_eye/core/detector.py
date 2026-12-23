@@ -40,6 +40,8 @@ class Detector:
 
     def __init__(self) -> None:
         self.model = None
+        # Judges a page against the site's page for a made-up user (core.compare).
+        self.compare_model = None
 
     def load_model(self, logger, model_path: Path | None = None) -> None:
         from aliens_eye.ml.inference import MLModel, ModelError
@@ -50,6 +52,14 @@ class Detector:
         except (FileNotFoundError, ModelError, OSError) as exc:
             self.model = None
             logger.debug("ML model unavailable, using heuristics only: %s", exc)
+
+        from .compare import CompareModel, CompareModelError
+
+        try:
+            self.compare_model = CompareModel.load()
+        except (CompareModelError, OSError) as exc:
+            self.compare_model = None
+            logger.debug("Comparison model unavailable, comparing pages by text only: %s", exc)
 
     def judges(self, features: dict[str, float]) -> tuple[float, float, float | None]:
         """Both judges, unblended: (heuristic_score, heuristic_prob, ml_prob).

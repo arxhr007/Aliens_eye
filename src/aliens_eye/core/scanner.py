@@ -13,8 +13,9 @@ from aliens_eye.utils.console import ScanView, get_console, render_explanations
 
 from .analyzer import FeatureExtractor
 from .browser import BrowserFallback
+from .compare import Comparison, ControlPage, PageView, judge, read_control, shows_a_page
 from .config import DEFAULT_HEADERS, MAX_HEADER_SIZE, ScannerConfig
-from .control import PageShape, control_username, http_overrule, http_unavailable, page_shape, same_page
+from .control import control_username, http_overrule, http_unavailable, page_shape
 from .detector import Detector
 from .explain import build_explanation, detector_evidence
 from .fingerprints import FingerprintStore, build_fingerprint
@@ -271,20 +272,36 @@ def build_session(
     )
 
 
-async def overrule_found(status_code: int, signals: dict[str, Any], same_as_missing_user=None):
+async def overrule_found(status_code: int, signals: dict[str, Any], compare=None):
     """Whether a page scored Found should be reported as something else.
 
     Returns ``(status, reason)`` or None. The checks run cheapest first, and
-    ``same_as_missing_user`` (an async callable, or None to skip it) is only
-    awaited when nothing else has settled the matter, since it costs a request.
+    ``compare`` (an async callable giving a ``Comparison`` or None, or None to
+    skip it) is only awaited when nothing else has settled the matter, since it
+    costs a request.
     Shared by the scanner and the self-check so that both report the same thing.
     """
     overruled = http_overrule(status_code)
     if overruled is None and _looks_like_bot_wall(signals):
         overruled = ("Maybe", "botwall-capped")
-    if overruled is None and same_as_missing_user is not None and await same_as_missing_user():
-        overruled = ("Maybe", "same-as-missing-user")
+    if overruled is None and compare is not None and (comparison := await compare()) is not None:
+        if comparison.same:
+            overruled = ("Maybe", "same-as-missing-user")
+        elif comparison.doubts:
+            overruled = ("Maybe", "unlike-an-account")
     return overruled
+
+
+async def confirm_maybe(status_code: int, signals: dict[str, Any], compare) -> bool:
+    """Whether a page scored Maybe is an account after all, going by the site's page for nobody.
+
+    Costs a request, so only a page that could be a profile is asked about.
+    Shared by the scanner and the self-check, like ``overrule_found``.
+    """
+    if not shows_a_page(status_code, _looks_like_bot_wall(signals)):
+        return False
+    comparison = await compare()
+    return comparison is not None and comparison.confirms
 
 
 class UsernameScanner:
@@ -325,8 +342,8 @@ class UsernameScanner:
         self.console = console or get_console()
 
         # What each site shows for a username that does not exist, fetched the
-        # first time that site reports Found. None: it could not be fetched.
-        self._controls: dict[str, PageShape | None] = {}
+        # first time a page has to be compared. None: it could not be fetched.
+        self._controls: dict[str, ControlPage | None] = {}
         self._defined_controls: dict[str, tuple] = {}
         # Servers asked whether they show profiles to visitors at all.
         self._closed_servers: dict[str, bool] = {}
@@ -524,12 +541,12 @@ class UsernameScanner:
         config = self.config
         budget = (config.retries + 1) * (config.timeout + config.backoff_cap + config.jitter)
         if config.control_check:
-            budget *= 2     # a Found is followed by one more request to the same site
+            budget *= 2     # a Found or Maybe can be followed by one more request to the same site
         if config.use_playwright and self.browser_fallback is not None:
             budget += 60.0
         return budget * 1.5 + 1.0
 
-    async def _same_as_missing_user(
+    async def _compare_with_missing_user(
         self,
         site_name: str,
         url_template: str,
@@ -538,16 +555,19 @@ class UsernameScanner:
         session: aiohttp.ClientSession,
         rate_limiter: DomainRateLimiter,
         observation: dict[str, Any] | None = None,
-    ) -> bool:
-        """Whether this page is what the site shows for a user who doesn't exist.
+        features: dict[str, float] | None = None,
+    ) -> Comparison | None:
+        """This page against the one the site shows for a user who doesn't exist.
 
         Sites that answer every profile address with the same page (a JavaScript
         shell, a soft "not found", a redirect to search) cannot be read for
-        existence from that page. See ``core.control``.
+        existence from that page. See ``core.control``. When the pages differ
+        and ``features`` describes this one, ``core.compare`` scores how. None
+        when there is nothing to compare with.
         """
         cached = site_name in self._controls
         if not cached:
-            shape = None
+            control_page = None
             # A replayed corpus cannot be asked for a new username; it offers one
             # it recorded instead.
             recorded = getattr(self.fetch, "control_for", None)
@@ -558,19 +578,24 @@ class UsernameScanner:
             try:
                 control = await self.fetch(session, url, self.config, rate_limiter, self.logger)
                 if not control.error:
-                    shape = page_shape(control.content, control.final_url, name)
+                    control_page = read_control(self.extractor, self.detector, control, name, site_name)
             except Exception as exc:  # noqa: BLE001 - no control means no second opinion, not a failed scan
                 self.logger.debug("Control fetch failed for %s: %s", site_name, exc)
-            self._controls[site_name] = shape
-        control_shape = self._controls[site_name]
-        if control_shape is None:
+            self._controls[site_name] = control_page
+        control_page = self._controls[site_name]
+        if control_page is None:
             if observation is not None:
                 observation.update(outcome="unavailable", cached=cached, source="http")
-            return False
-        same = same_page(page_shape(fetch.content, fetch.final_url, username), control_shape)
+            return None
+        comparison = judge(
+            self.detector.compare_model if features is not None else None,
+            PageView(features or {}, page_shape(fetch.content, fetch.final_url, username)), control_page,
+        )
         if observation is not None:
-            observation.update(outcome="same" if same else "different", cached=cached, source="http")
-        return same
+            observation.update(outcome="same" if comparison.same else "different", cached=cached, source="http")
+            if comparison.probability is not None:
+                observation["probability"] = round(comparison.probability, 4)
+        return comparison
 
     async def _scan_site(
         self,
@@ -682,19 +707,22 @@ class UsernameScanner:
                 status_text, confidence, reason = "Maybe", min(confidence, 50), "http_unavailable"
                 ai_analysis["method"] = f"{ai_analysis['method']}-http-unavailable"
 
+            # The comparison model reads the plain pages; a rendered one would
+            # differ from the control for having been rendered.
+            rendered = checks["browser"]["outcome"] == "selected"
+
+            async def compare() -> Comparison | None:
+                return await self._compare_with_missing_user(
+                    site_name, url_template, username, fetch, session, rate_limiter,
+                    checks["control"], None if rendered else bundle.features,
+                )
+
             # "Found" claims an account exists, and the score alone cannot carry
             # that: a page is scored on how profile-like it looks, and error
             # pages, challenge pages and empty JavaScript shells can look the part.
             if status_text == "Found":
-                async def same_as_missing_user() -> bool:
-                    return await self._same_as_missing_user(
-                        site_name, url_template, username, fetch, session, rate_limiter,
-                        checks["control"],
-                    )
-
                 overruled = await overrule_found(
-                    fetch.status, bundle.signals,
-                    same_as_missing_user if self.config.control_check else None,
+                    fetch.status, bundle.signals, compare if self.config.control_check else None,
                 )
                 if overruled is not None:
                     status_text, reason = overruled
@@ -703,7 +731,15 @@ class UsernameScanner:
                     reason = {
                         "http-gone": "http_gone", "http-error": "http_error",
                         "botwall-capped": "bot_wall", "same-as-missing-user": "same_as_control",
+                        "unlike-an-account": "unlike_an_account",
                     }[reason]
+            elif (
+                status_text == "Maybe" and self.config.control_check and not rendered
+                and self.detector.compare_model is not None
+                and await confirm_maybe(fetch.status, bundle.signals, compare)
+            ):
+                status_text, confidence, reason = "Found", 65, "account_by_comparison"
+                ai_analysis["method"] = f"{ai_analysis['method']}-comparison"
 
             if status_text in {"Found", "Not Found"} and confidence >= 85:
                 label = "found" if status_text == "Found" else "not_found"

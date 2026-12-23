@@ -39,12 +39,13 @@ flowchart TD
 - `src/aliens_eye/corpus/store.py`: on-disk corpus layout (records + content-addressed bodies)
 - `src/aliens_eye/corpus/record.py`: capture live responses into a corpus
 - `src/aliens_eye/corpus/replay.py`: serve a corpus back through the fetch interface
+- `src/aliens_eye/core/compare.py`: ML comparison of a page with the one the site shows for a made-up user
 - `src/aliens_eye/ml/inference.py`: pure-python model inference (no sklearn at runtime)
 - `src/aliens_eye/ml/collect.py`: labeled dataset builder from ground-truth accounts
 - `src/aliens_eye/ml/train.py`: sklearn training, exports coefficients to model.json
 - `src/aliens_eye/selfcheck.py`: accuracy validation against known accounts
 - `src/aliens_eye/utils/console.py`: rich-based progress, tables, panels
-- `src/aliens_eye/data/`: sites.json, model.json, selfcheck.json, nsfw_sites.json, seed_dataset.csv
+- `src/aliens_eye/data/`: sites.json, model.json, compare_model.json, selfcheck.json, nsfw_sites.json, seed_dataset.csv
 
 ## Feature extraction
 
@@ -86,6 +87,29 @@ Confidence is scaled by distance from the threshold. If the model file is
 missing or invalid, detection falls back to heuristics alone.
 `tests/test_detector.py` pins the shipped model's values against this table, so
 the two cannot drift apart silently.
+
+### Comparing with a made-up user's page
+
+The detector sees one page. `core/control.py` fetches a second one, for a made-up
+username, and settles the sites that show everybody the same thing. Where the two
+pages differ, `core/compare.py` scores *how*: 27 page features, their change from the
+made-up user's page, and five numbers about the text (words gained and lost,
+similarity). The model is 40 small boosted trees in `data/compare_model.json`, read by
+plain Python.
+
+It has a say only where no rule of the site decided:
+
+| Site | Detector says | Model can |
+|---|---|---|
+| No rule of its own, or a custom URL template | Maybe | lift it to Found |
+| No rule of its own, or a custom URL template | Found | lower it to Maybe |
+| Its rule matches nothing any more | Maybe | lift it to Found, if the site also refuses the made-up name |
+
+Blocked pages, challenge pages and blank pages are never scored. `--no-ml` and
+`--no-control-check` turn it off.
+
+`scripts/train_compare.py` trains it from a recorded corpus (`fit`) and scores it on the
+holdout sites, which training excludes by name and by domain (`score`).
 
 ### Frozen response corpus
 
