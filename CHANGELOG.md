@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.14.0 (2026-12-23)
 
 ### Added
 - `--show-maybe` (`"show_maybe"` in `config.json`) lists Maybe results in the terminal.
