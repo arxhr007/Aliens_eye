@@ -15,6 +15,7 @@ from .config import (
     POSITIVE_KEYWORDS,
     PROFILE_CLASS_HINTS,
 )
+from .profile import read_html_profile
 
 _JSON_LD_PERSON_RE = re.compile(r'"@type"\s*:\s*"Person"', re.IGNORECASE)
 _JSON_LD_STR_FIELD_RE = {
@@ -155,6 +156,9 @@ class FeatureExtractor:
         text_length = float(len(body_node.text(deep=True))) if body_node else 0.0
 
         profile = self._extract_profile(tree, url, site_name, title_text)
+        profile.update(read_html_profile(
+            tree, url, username, content_lower, self._meta_content(tree, 'meta[property="og:description"]'),
+        ))
 
         features = {
             "http_200": 1.0 if http_code == 200 else 0.0,

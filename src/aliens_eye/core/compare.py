@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 
@@ -75,6 +75,7 @@ class ControlPage:
 
     view: PageView
     usable: bool
+    profile: dict = field(default_factory=dict)     # what it says about its "owner"
 
 
 @dataclass(frozen=True)
@@ -106,6 +107,7 @@ def read_control(extractor, detector, response, username: str, site: str) -> Con
     return ControlPage(
         PageView(bundle.features, page_shape(response.content, response.final_url, username)),
         usable_control(response.status, _looks_like_bot_wall(bundle.signals)),
+        bundle.signals["profile"],
     )
 
 

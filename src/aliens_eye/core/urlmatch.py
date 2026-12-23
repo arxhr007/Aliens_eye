@@ -150,6 +150,14 @@ class ProfileUrlMatcher:
             site, len(path) + len(keys[0]), None, None, path.lower(), keys[0], fixed,
         ))
 
+    def knows_host(self, url: str) -> bool:
+        """Whether the URL is on a host of the catalogue."""
+        try:
+            host = _norm_host(urlparse((url or "").strip()).hostname or "")
+        except ValueError:
+            return False
+        return host in self._by_host or host in self._by_suffix
+
     def match(self, url: str) -> list[ProfileMatch]:
         """Every catalogue profile this URL could be, most specific first."""
         try:

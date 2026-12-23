@@ -19,6 +19,8 @@ from rich.progress import (
 from rich.table import Table
 from rich.text import Text
 
+from aliens_eye.core.profile import details_brief
+
 _console: Console | None = None
 
 STATUS_STYLES = {
@@ -130,6 +132,26 @@ class ScanView:
         self.console.print(Panel(body, title="Scan Summary", border_style="green"))
 
 
+def render_leads(console: Console, leads: list[dict[str, Any]], limit: int = 10) -> None:
+    """Usernames the found profiles lead to that this scan did not search."""
+    from aliens_eye.core.expand import describe_lead
+
+    own = [lead for lead in leads if lead["kind"] == "own"]
+    mentioned = [lead for lead in leads if lead["kind"] != "own"]
+    if own:
+        console.print("[bold blue]Also theirs, by their own links:[/bold blue]")
+    for lead in own[:limit]:
+        console.print(Text.assemble("  ", (lead["username"], "yellow"), f"  {describe_lead(lead)}"))
+    if own:
+        console.print("[dim]  --recurse-depth 1 searches these too.[/dim]")
+    if mentioned:
+        console.print("[blue]Mentioned in bios, maybe somebody else:[/blue]")
+        console.print(Text("  " + ", ".join(lead["username"] for lead in mentioned[:limit]), style="dim"))
+    left = max(0, len(own) - limit) + max(0, len(mentioned) - limit)
+    if left:
+        console.print(f"[dim]  {left} more in the saved report.[/dim]")
+
+
 def build_results_table(results: list[dict[str, Any]], title: str | None = None) -> Table:
     table = Table(title=title, header_style="bold blue", border_style="dim")
     table.add_column("Site", style="yellow", no_wrap=True)
@@ -140,17 +162,15 @@ def build_results_table(results: list[dict[str, Any]], title: str | None = None)
     table.add_column("Time", justify="right")
     for r in results:
         code = r.get("code", 0)
-        name = (
-            r.get("ai_analysis", {})
-            .get("signals", {})
-            .get("profile", {})
-            .get("name", "")
-        )
+        profile = ((r.get("ai_analysis") or {}).get("signals") or {}).get("profile") or {}
+        name, details = Text(str(profile.get("name", ""))[:24]), details_brief(profile)
+        if details:
+            name.append(f"\n{details}", style="dim")
         table.add_row(
             str(r.get("site", ""))[:30],
             status_text(r.get("status", "Unknown"), r.get("confidence", 0)),
             Text(str(code), style="green" if code == 200 else "red"),
-            str(name)[:24],
+            name,
             r.get("url", ""),
             f"{r.get('response_time', 0):.2f}s",
         )

@@ -174,7 +174,13 @@ def build_parser() -> ArgumentParser:
         "--recurse-depth",
         type=int,
         default=0,
-        help="Extract linked usernames from found profiles and re-scan, up to N hops",
+        help="Also search the accounts found profiles list as their own, up to N steps away",
+    )
+    parser.add_argument(
+        "--recurse-limit",
+        type=int,
+        default=None,
+        help="Most new usernames --recurse-depth searches (default 5)",
     )
     parser.add_argument("--sites-dir", type=str, help="Directory of extra *.json site maps to merge")
     parser.add_argument("--resume", type=str, help="Checkpoint file to resume an interrupted scan from")
@@ -843,6 +849,9 @@ async def run_scan(args) -> None:
                 await browser_fallback.close()
         return
 
+    from aliens_eye.core.expand import find_leads
+    from aliens_eye.utils.console import render_leads
+
     try:
         for username in usernames:
             if not username or len(username) < 2:
@@ -851,16 +860,17 @@ async def run_scan(args) -> None:
 
             all_results = await scanner.scan_with_variations(username, scan_level)
 
+            followed = None
             if args.recurse_depth and args.recurse_depth > 0:
-                await _recurse_scan(
-                    scanner, all_results, username, scan_level, args.recurse_depth, console
+                followed = await _follow_links(
+                    scanner, all_results, args.recurse_depth, args.recurse_limit, console
                 )
 
             correlation = None
             if args.correlate:
                 from aliens_eye.core.correlate import correlate_report
 
-                report = exporter.report_dict(username, scan_level, all_results)
+                report = exporter.report_dict(username, scan_level, all_results, followed)
                 correlation = await correlate_report(report, proxy=config.proxy, timeout=config.timeout)
                 _print_clusters(console, correlation)
 
@@ -873,20 +883,23 @@ async def run_scan(args) -> None:
 
             written = exporter.save_results(
                 username, scan_level, all_results, formats,
-                correlation=correlation, domains=domains,
+                correlation=correlation, domains=domains, followed=followed,
             )
 
             if config.json_stdout:
                 # One line per username (JSON Lines), so a single username is one JSON
                 # document for json.load or jq. ASCII-escaped, so a console in a
                 # legacy code page cannot choke on it. Everything else goes to stderr.
-                report = exporter.report_dict(username, scan_level, all_results)
+                report = exporter.report_dict(username, scan_level, all_results, followed)
                 if correlation is not None:
                     report["correlation"] = correlation
                 if domains is not None:
                     report["domains"] = domains
                 print(json.dumps(report, separators=(",", ":")), flush=True)
 
+            leads = find_leads(all_results)
+            if leads:
+                render_leads(console, leads)
             files_list = ", ".join(str(path) for path in written)
             console.print(f"\n[green]Results saved to:[/green] [blue]{files_list}[/blue]")
             total_found = sum(
@@ -905,29 +918,21 @@ async def run_scan(args) -> None:
             await browser_fallback.close()
 
 
-async def _recurse_scan(scanner, all_results, base_username, scan_level, depth, console) -> None:
-    """Extract linked usernames from found profiles and scan them, up to `depth` hops."""
-    from aliens_eye.core.expand import candidate_usernames_from_results
+async def _follow_links(scanner, all_results, depth, limit, console) -> list[dict]:
+    """Search the accounts found profiles list as their own, saying where each came from."""
+    from aliens_eye.core.expand import DEFAULT_LIMIT, describe_lead, follow_links
 
-    seen = {base_username.lower()}
-    frontier = candidate_usernames_from_results(all_results, exclude=seen)
-    for hop in range(depth):
-        frontier = [u for u in frontier if u.lower() not in seen]
-        if not frontier:
-            break
-        console.print(
-            f"[blue]Recursion hop {hop + 1}:[/blue] {len(frontier)} linked username(s): "
-            f"[dim]{', '.join(frontier[:8])}{'...' if len(frontier) > 8 else ''}[/dim]"
-        )
-        next_frontier: list[str] = []
-        for uname in frontier:
-            seen.add(uname.lower())
-            sub = await scanner.scan_all_sites(uname)
-            all_results[uname] = sub
-            next_frontier.extend(
-                candidate_usernames_from_results({uname: sub}, exclude=seen)
-            )
-        frontier = list(dict.fromkeys(next_frontier))
+    def announce(hop: int, leads: list[dict]) -> None:
+        console.print(f"[blue]Step {hop}: searching {len(leads)} linked username(s)[/blue]")
+        for lead in leads:
+            console.print(Text(f"  {lead['username']}: {describe_lead(lead)}", style="dim"))
+
+    followed = await follow_links(
+        scanner, all_results, depth, DEFAULT_LIMIT if limit is None else max(0, limit), announce,
+    )
+    if not followed:
+        console.print("[dim]No found profile leads to another username of its owner.[/dim]")
+    return followed
 
 
 def _print_clusters(console, correlation: dict) -> None:

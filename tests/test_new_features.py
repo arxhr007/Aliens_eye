@@ -13,7 +13,7 @@ from aliens_eye.core.correlate import (
     profiles_from_report,
 )
 from aliens_eye.core.domains import domain_label
-from aliens_eye.core.expand import candidate_usernames_from_results
+from aliens_eye.core.expand import find_leads
 from aliens_eye.core.exporter import ResultsExporter
 from aliens_eye.ml.collect import write_rows
 from aliens_eye.selfcheck import _metrics
@@ -187,10 +187,8 @@ def test_candidate_usernames_from_bio():
             )
         ]
     }
-    candidates = candidate_usernames_from_results(results, exclude={"alice"})
-    assert "bob_dev" in candidates
-    assert "charlie" in candidates
-    assert "alice" not in [c.lower() for c in candidates]
+    leads = {lead["username"]: lead["kind"] for lead in find_leads(results)}
+    assert leads == {"bob_dev": "mention", "charlie": "mention"}
 
 
 # --- domains --------------------------------------------------------------

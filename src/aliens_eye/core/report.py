@@ -14,6 +14,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from .profile import DETAIL_FIELDS
+
 
 class ReportError(ValueError):
     """Raised when a file is not a recognizable Aliens Eye report."""
@@ -42,6 +44,9 @@ def validate_report(data: Any) -> None:
     if "variations" not in root:
         raise ReportError("Unrecognized results file: missing variations.")
     mapping(root.get("scan_summary", {}))
+    leads = root.get("leads", [])
+    if not isinstance(leads, list) or any(not isinstance(mapping(lead).get("username"), str) for lead in leads):
+        raise ReportError("Invalid leads.")
     for block in mapping(root["variations"]).values():
         mapping(block)
         mapping(block.get("scan_info", {}))
@@ -67,6 +72,12 @@ def validate_report(data: Any) -> None:
             if "name_from_profile" in profile and type(profile["name_from_profile"]) is not bool:
                 raise ReportError("Invalid profile name provenance.")
             mapping(profile.get("field_sources", {}))
+            for field, value in mapping(profile.get("details", {})).items():
+                if field not in DETAIL_FIELDS or type(value) not in (str, int):
+                    raise ReportError(f"Invalid profile detail: {field}.")
+            links = profile.get("links", [])
+            if not isinstance(links, list) or any(not isinstance(mapping(link).get("url"), str) for link in links):
+                raise ReportError("Invalid profile links.")
             if "explanation" in analysis:
                 explanation = mapping(analysis["explanation"])
                 checks = mapping(explanation.get("checks", {}))
@@ -103,14 +114,21 @@ def summarize_report(report: dict[str, Any], limit: int = 200, include_maybe: bo
                 row["name"] = profile["name"]
             if profile.get("bio"):
                 row["bio"] = profile["bio"][:200]
+            row.update(profile.get("details") or {})
+            own = [link["url"] for link in profile.get("links") or [] if link.get("own")]
+            if own:
+                row["own_links"] = own
             rows.append(row)
     rows.sort(key=lambda row: (row["status"] != "Found", -row["confidence"], row["site"]))
     limit = max(0, limit)
     summary = report.get("scan_summary", {})
-    return {
+    result = {
         "username": summary.get("base_username", ""), "level": summary.get("scan_level", ""),
         "counts": counts, "profiles": rows[:limit], "not_listed": max(0, len(rows) - limit),
     }
+    if report.get("leads"):
+        result["leads"] = report["leads"][:20]
+    return result
 
 
 def found_keys(report: dict[str, Any]) -> set[str]:

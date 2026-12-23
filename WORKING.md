@@ -39,6 +39,8 @@ flowchart TD
 - `src/aliens_eye/corpus/store.py`: on-disk corpus layout (records + content-addressed bodies)
 - `src/aliens_eye/corpus/record.py`: capture live responses into a corpus
 - `src/aliens_eye/corpus/replay.py`: serve a corpus back through the fetch interface
+- `src/aliens_eye/core/profile.py`: profile details (join date, location, counts) and the owner's own links
+- `src/aliens_eye/core/expand.py`: usernames a found profile leads to, and following them
 - `src/aliens_eye/core/compare.py`: ML comparison of a page with the one the site shows for a made-up user
 - `src/aliens_eye/ml/inference.py`: pure-python model inference (no sklearn at runtime)
 - `src/aliens_eye/ml/collect.py`: labeled dataset builder from ground-truth accounts

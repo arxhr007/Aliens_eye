@@ -2,7 +2,9 @@
 
 Signals used per profile: avatar perceptual hash (dhash, requires Pillow via the
 ``[correlate]`` extra), normalized display name, tokenized bio, and external links
-found in the bio. Profiles are linked by a union-find over pairwise similarity and
+found in the bio or listed by the owner (website, verified links). An owner's link to
+another profile in the report ties the two directly, and a name too common to mean
+anything alone counts when the location matches as well. Profiles are linked by a union-find over pairwise similarity and
 grouped into clusters ("likely the same person").
 
 Avatar hashing is best-effort: if Pillow is missing or an image fails to download,
@@ -15,11 +17,14 @@ import asyncio
 import re
 from dataclasses import dataclass, field
 from typing import Any
+from urllib.parse import urlsplit
 
 import aiohttp
 
 from . import netguard
 from .config import DEFAULT_HEADERS, ScannerConfig
+from .expand import is_catalogue_host
+from .profile import link_key
 from .scanner import build_connector
 
 _URL_RE = re.compile(r"https?://[^\s\"'<>)]+", re.IGNORECASE)
@@ -44,6 +49,8 @@ class Profile:
     avatar_hash: int | None = None
     links: set[str] = field(default_factory=set)
     handles: set[str] = field(default_factory=set)
+    own_links: set[str] = field(default_factory=set)     # listed by the owner, not merely in the bio
+    location: str = ""
 
     def __post_init__(self) -> None:
         # Derive links/handles from the bio when not supplied explicitly.
@@ -51,6 +58,9 @@ class Profile:
             self.links = set(_URL_RE.findall(self.bio or ""))
         if not self.handles:
             self.handles = {h.lower() for h in _HANDLE_RE.findall(self.bio or "")}
+        self.link_keys = {link_key(url) for url in self.links | self.own_links if _identifies(url)}
+        self.own_keys = {link_key(url) for url in self.own_links}
+        self.url_key = link_key(self.url) if self.url else ""
 
     @property
     def key(self) -> str:
@@ -65,8 +75,21 @@ class Profile:
             "avatar": self.avatar,
             "url": self.url,
             "status": self.status,
+            "location": self.location,
+            "own_links": sorted(self.own_links),
             "avatar_hash": format(self.avatar_hash, "016x") if self.avatar_hash is not None else None,
         }
+
+
+def _identifies(url: str) -> bool:
+    """Whether two profiles sharing ``url`` have something in common.
+
+    The front page of a site everybody uses, ``https://twitter.com``, says nothing.
+    """
+    parts = urlsplit(url)
+    if parts.path.strip("/") or parts.query:
+        return True
+    return not is_catalogue_host(url)
 
 
 def _norm_name(name: str) -> str:
@@ -113,6 +136,8 @@ def profiles_from_report(
                 status=info.get("status", ""),
                 links=set(_URL_RE.findall(bio)),
                 handles={h.lower() for h in _HANDLE_RE.findall(bio)},
+                own_links={link["url"] for link in prof.get("links") or [] if link.get("own")},
+                location=str((prof.get("details") or {}).get("location", "")),
             )
             profiles.append(p)
     return profiles
@@ -288,16 +313,19 @@ def _pair_reason(
         and _hamming(a.avatar_hash, b.avatar_hash) <= AVATAR_MAX_HAMMING
     ):
         return "avatar"
-    if a.links & b.links:
+    if a.url_key in b.own_keys or b.url_key in a.own_keys:
+        return "own-link"
+    if a.link_keys & b.link_keys:
         return "shared-link"
     if _handle_link(a, b):
         return "handle"
     na, nb = _norm_name(a.name), _norm_name(b.name)
-    if (
-        na and na == nb and len(na) > 3 and na not in common_names
-        and not _is_brand(na, a.site) and not _is_brand(nb, b.site)
-    ):
-        return "name"
+    if na and na == nb and len(na) > 3 and not _is_brand(na, a.site) and not _is_brand(nb, b.site):
+        if na not in common_names:
+            return "name"
+        place = _norm_name(a.location)
+        if len(place) > 3 and place == _norm_name(b.location):
+            return "name+location"
     if _jaccard(_tokens(a.bio), _tokens(b.bio)) >= BIO_MIN_JACCARD:
         return "bio"
     return None

@@ -85,12 +85,17 @@ async def scan(
     on_result: ResultHook | None = None,
     quiet: bool = True,
     catalog: str | None = None,
+    recurse_depth: int = 0,
+    recurse_limit: int = 5,
 ) -> dict[str, Any]:
     """Scan ``username`` across ``sites`` and return the structured report.
 
     The return value has the same shape as the JSON report the CLI writes, so it
     can be passed straight to :func:`correlate`. ``sites`` defaults to the full
     catalogue. ``quiet`` (the default) suppresses all terminal output.
+    ``recurse_depth`` also searches the accounts that found profiles list as their
+    owner's, up to that many steps away and ``recurse_limit`` usernames in all; the
+    report's ``leads`` say where each came from and which others were only seen.
     """
     if not isinstance(username, str) or len(username.strip()) < 2:
         raise ValueError("username must be at least 2 characters")
@@ -100,6 +105,7 @@ async def scan(
     from aliens_eye.core.analyzer import FeatureExtractor
     from aliens_eye.core.config import ScannerConfig
     from aliens_eye.core.detector import Detector
+    from aliens_eye.core.expand import follow_links
     from aliens_eye.core.exporter import ResultsExporter
     from aliens_eye.core.fingerprints import FingerprintStore
     from aliens_eye.core.scanner import UsernameScanner
@@ -136,9 +142,10 @@ async def scan(
     )
     try:
         all_results = await scanner.scan_with_variations(username.strip(), level)
+        followed = await follow_links(scanner, all_results, recurse_depth, recurse_limit)
     finally:
         fingerprints.save()
-    return ResultsExporter(config.output_dir).report_dict(username.strip(), level, all_results)
+    return ResultsExporter(config.output_dir).report_dict(username.strip(), level, all_results, followed)
 
 
 async def correlate(

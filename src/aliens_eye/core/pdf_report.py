@@ -24,6 +24,9 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from .expand import describe_lead
+from .profile import details_line
+
 _MAX_AVATARS = 40
 
 
@@ -82,7 +85,10 @@ def write_pdf(path: str | Path, results_data: dict[str, Any]) -> None:
                         img_cell = ""
             name = profile.get("name", "")
             bio = (profile.get("bio", "") or "")[:120]
-            name_bio = Paragraph(f"<b>{_x(name)}</b><br/>{_x(bio)}", styles["BodyText"])
+            details = details_line(profile)
+            name_bio = Paragraph(
+                f"<b>{_x(name)}</b><br/>{_x(bio)}" + (f"<br/><i>{_x(details)}</i>" if details else ""), styles["BodyText"],
+            )
             url = Paragraph(_x(info.get("url", "")), styles["BodyText"])
             data.append([
                 img_cell, site, info.get("status", ""),
@@ -108,6 +114,13 @@ def write_pdf(path: str | Path, results_data: dict[str, Any]) -> None:
             sites = ", ".join(m["site"] for m in cluster["members"])
             reasons = ", ".join(cluster.get("reasons", []))
             story.append(Paragraph(f"<b>Cluster {i}</b> ({reasons}): {_x(sites)}", styles["BodyText"]))
+
+    leads = results_data.get("leads", [])
+    if leads:
+        story.append(Paragraph("Other usernames these profiles lead to", styles["Heading2"]))
+        for lead in leads:
+            searched = " (searched)" if lead.get("searched") else ""
+            story.append(Paragraph(f"<b>{_x(lead['username'])}</b>: {_x(describe_lead(lead))}{searched}", styles["BodyText"]))
 
     doc.build(story)
 

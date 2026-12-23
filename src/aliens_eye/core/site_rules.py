@@ -10,6 +10,7 @@ from urllib.parse import unquote, urljoin
 from .compare import PageView, judge, read_control, shows_a_page
 from .control import GONE_CODES, control_username, http_unavailable, page_shape, same_page
 from .explain import build_explanation, detector_evidence
+from .profile import confirm_links, read_json_profile
 from .sites import SiteDefinition, SiteRequest, landing
 
 
@@ -110,27 +111,26 @@ def json_names_another_user(content: str, username: str) -> bool:
 
 
 def json_profile(content: str, username: str, url: str) -> dict | None:
+    """The user ``username`` as a JSON answer describes them, or None if it names nobody so called."""
     wanted = _handle(username)
-    for item in _json_records(content):
-        identifiers = (item.get(k) for k in (*HANDLE_KEYS, *LOOSE_HANDLE_KEYS))
-        if not any(isinstance(v, str) and _handle(v) == wanted for v in identifiers):
-            continue
 
-        def text(*keys, record=item):
-            return next((record[k].strip() for k in keys if isinstance(record.get(k), str) and record[k].strip()), "")
+    def named(record: dict, keys) -> bool:
+        return any(isinstance(record.get(key), str) and _handle(record[key]) == wanted for key in keys)
 
-        name = text("display_name", "displayName", "name")
-        bio = text("bio", "description", "note")
-        avatar = text("avatar_url", "avatar", "profile_image_url_https", "profile_image_url")
-        return {
-            "name": name[:200], "bio": bio[:500], "avatar": urljoin(url, avatar) if avatar else "",
-            "name_from_profile": bool(name),
-            "field_sources": {
-                key: "site_api" if value else "missing"
-                for key, value in (("name", name), ("bio", bio), ("avatar", avatar))
-            },
-        }
-    return None
+    records = list(_json_records(content))
+    # An object found by its handle is the user. One found by a name may be
+    # anything so called (a badge, a group), so only the first of those counts.
+    matches = (
+        [record for record in records if named(record, HANDLE_KEYS)]
+        or [record for record in records if named(record, LOOSE_HANDLE_KEYS)][:1]
+    )
+    if not matches:
+        return None
+    profile = read_json_profile(matches, url)
+    return {
+        **profile, "name_from_profile": bool(profile["name"]),
+        "field_sources": {key: "site_api" if profile[key] else "missing" for key in ("name", "bio", "avatar")},
+    }
 
 
 def negative_username(site: SiteDefinition, username: str, rng=None) -> str | None:
@@ -431,11 +431,16 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         # all, the two pages are told apart by what they show.
                         outcome = compared()
                 checks["control"].update(outcome=outcome, cached=cached, source="http")
-                if outcome == "different" and compares:
+                profile = signals.get("profile") or {}
+                control_page = None
+                if outcome == "different" and (compares or not is_json and (profile.get("links") or profile.get("details"))):
+                    control_page = read_control(scanner.extractor, scanner.detector, control, name, site.name)
+                    if not is_json:
+                        confirm_links(profile, control_page.profile)
+                if control_page is not None and compares:
                     comparison = judge(
                         scanner.detector.compare_model,
-                        PageView(features, page_shape(response.content, response.final_url, username)),
-                        read_control(scanner.extractor, scanner.detector, control, name, site.name),
+                        PageView(features, page_shape(response.content, response.final_url, username)), control_page,
                     )
                     if comparison.probability is not None:
                         checks["control"]["probability"] = round(comparison.probability, 4)

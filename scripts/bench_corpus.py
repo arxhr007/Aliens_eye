@@ -28,6 +28,9 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
+# The code beside this script, not whichever copy happens to be installed.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 LABELS = {1: "known", 0: "made_up"}
 
 

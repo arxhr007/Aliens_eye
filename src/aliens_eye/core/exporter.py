@@ -10,7 +10,9 @@ from rich.panel import Panel
 from rich.prompt import Prompt
 from rich.text import Text
 
+from aliens_eye.core.expand import describe_lead, report_leads
 from aliens_eye.core.explain import explanation_lines
+from aliens_eye.core.profile import DETAIL_FIELDS, details_line
 from aliens_eye.core.report import ReportError, load_report
 from aliens_eye.utils.console import ScanView, build_results_table, get_console, render_explanations
 
@@ -31,6 +33,18 @@ def safe_stem(text: str) -> str:
 def _md_cell(value: Any) -> str:
     """Sanitize a value for use inside a Markdown table cell."""
     return str(value or "").replace("|", "\\|").replace("\n", " ").replace("\r", " ").strip()
+
+
+def _csv_cell(value: Any) -> Any:
+    """A value written by a profile's owner, kept from running as a spreadsheet formula."""
+    return f"'{value}" if isinstance(value, str) and value[:1] in {"=", "+", "-", "@", "\t", "\r"} else value
+
+
+def _profile(info: dict[str, Any]) -> dict[str, Any]:
+    """The profile fields of a hit; {} for any other result."""
+    if info.get("status") not in _REPORTED_STATUSES:
+        return {}
+    return ((info.get("ai_analysis") or {}).get("signals") or {}).get("profile") or {}
 
 
 _REPORTED_STATUSES = {"Found", "Maybe"}
@@ -64,10 +78,11 @@ class ResultsExporter:
         formats: list[str],
         correlation: dict[str, Any] | None = None,
         domains: dict[str, Any] | None = None,
+        followed: list[dict[str, Any]] | None = None,
     ) -> list[Path]:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         results_data = self._build_results_data(
-            base_username, level, all_results, timestamp
+            base_username, level, all_results, timestamp, followed
         )
         if correlation is not None:
             results_data["correlation"] = correlation
@@ -123,10 +138,14 @@ class ResultsExporter:
         base_username: str,
         level: str,
         all_results: dict[str, list[dict[str, Any]]],
+        followed: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        """Public accessor for the structured report (used for --json-stdout)."""
+        """Public accessor for the structured report (used for --json-stdout).
+
+        ``followed`` is what ``core.expand.follow_links`` returned.
+        """
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        return self._build_results_data(base_username, level, all_results, timestamp)
+        return self._build_results_data(base_username, level, all_results, timestamp, followed)
 
     def _build_results_data(
         self,
@@ -134,6 +153,7 @@ class ResultsExporter:
         level: str,
         all_results: dict[str, list[dict[str, Any]]],
         timestamp: str,
+        followed: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         variations_data: dict[str, Any] = {}
         scan_summary = {
@@ -194,7 +214,14 @@ class ResultsExporter:
             found_counts.items(), key=lambda x: x[1], reverse=True
         )[:5]
 
-        return {"scan_summary": scan_summary, "variations": variations_data}
+        for lead in followed or []:
+            if lead["username"] in variations_data:
+                variations_data[lead["username"]]["scan_info"]["linked_from"] = describe_lead(lead)
+        report = {"scan_summary": scan_summary, "variations": variations_data}
+        leads = report_leads(all_results, followed)
+        if leads:
+            report["leads"] = leads
+        return report
 
     def _write_csv(
         self,
@@ -213,6 +240,8 @@ class ResultsExporter:
             "url",
             "final_url",
             "response_time",
+            *DETAIL_FIELDS,
+            "own_links",
         ]
         with path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -221,6 +250,8 @@ class ResultsExporter:
                 for item in results:
                     if self.only_found and item["status"] not in _REPORTED_STATUSES:
                         continue
+                    profile = _profile(item)
+                    details = profile.get("details") or {}
                     writer.writerow(
                         {
                             "base_username": base_username,
@@ -232,6 +263,8 @@ class ResultsExporter:
                             "url": item.get("url", ""),
                             "final_url": item.get("final_url", ""),
                             "response_time": item.get("response_time", 0),
+                            **{field: _csv_cell(details.get(field, "")) for field in DETAIL_FIELDS},
+                            "own_links": " ".join(link["url"] for link in profile.get("links") or [] if link.get("own")),
                         }
                     )
 
@@ -260,7 +293,7 @@ class ResultsExporter:
                     f"<td>{_esc(str(info.get('confidence',0)))}</td>"
                     f"<td>{_esc(str(info.get('code',0)))}</td>"
                     f"<td><a href='{_esc(url, quote=True)}'>{_esc(url)}</a></td>"
-                    f"<td>{avatar_cell}</td><td>{name}</td><td>{bio}</td>"
+                    f"<td>{avatar_cell}</td><td>{name}</td><td>{bio}</td><td>{self._html_details(info)}</td>"
                     f"<td><details><summary>Evidence</summary>{explanation}</details></td></tr>"
                 )
 
@@ -300,6 +333,7 @@ th {{ background-color: #f2f2f2; text-align: left; }}
 <th>Avatar</th>
 <th>Name</th>
 <th>Bio</th>
+<th>Details</th>
 <th>Evidence</th>
 </tr>
 </thead>
@@ -307,11 +341,37 @@ th {{ background-color: #f2f2f2; text-align: left; }}
 {''.join(rows)}
 </tbody>
 </table>
+{self._html_leads(results_data)}
 </body>
 </html>
 """
         with path.open("w", encoding="utf-8") as handle:
             handle.write(html)
+
+    @staticmethod
+    def _html_details(info: dict[str, Any]) -> str:
+        profile = _profile(info)
+        parts = [_esc(details_line(profile, "\n")).replace("\n", "<br>")]
+        parts += [
+            f"<a href='{_esc(link['url'], quote=True)}'>{_esc(link['url'])}</a>"
+            for link in profile.get("links") or [] if link.get("own") and link.get("source") != "website"
+        ]
+        return "<br>".join(filter(None, parts))
+
+    @staticmethod
+    def _html_leads(results_data: dict[str, Any]) -> str:
+        leads = results_data.get("leads")
+        if not leads:
+            return ""
+        rows = "".join(
+            f"<tr><td>{_esc(lead['username'])}</td><td>{_esc(describe_lead(lead))}</td>"
+            f"<td>{_esc(lead.get('url', ''))}</td><td>{'yes' if lead.get('searched') else 'no'}</td></tr>"
+            for lead in leads
+        )
+        return (
+            "<h2>Other usernames these profiles lead to</h2>\n<table>\n<thead><tr><th>Username</th><th>Why</th>"
+            f"<th>Address</th><th>Searched</th></tr></thead>\n<tbody>{rows}</tbody>\n</table>"
+        )
 
     def _write_markdown(self, path: Path, results_data: dict[str, Any]) -> None:
         summary = results_data.get("scan_summary", {})
@@ -339,8 +399,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                     f"Found: {info.get('found', 0)} | Maybe: {info.get('maybe', 0)} | "
                     f"Not Found: {info.get('not_found', 0)} | Errors: {info.get('errors', 0)}",
                     "",
-                    "| Site | Status | Confidence | HTTP | Name | Bio | URL |",
-                    "| --- | --- | --- | --- | --- | --- | --- |",
+                    "| Site | Status | Confidence | HTTP | Name | Bio | Details | URL |",
+                    "| --- | --- | --- | --- | --- | --- | --- | --- |",
                 ]
             )
             sites = sorted(
@@ -361,15 +421,28 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 )
                 name = _md_cell(profile.get("name", ""))
                 bio = _md_cell(profile.get("bio", ""))
+                details = _md_cell(details_line(profile, "; "))
                 lines.append(
                     f"| {site} | {status} | {site_info.get('confidence', 0)}% | "
-                    f"{site_info.get('code', 0)} | {name} | {bio} | {site_info.get('url', '')} |"
+                    f"{site_info.get('code', 0)} | {name} | {bio} | {details} | {site_info.get('url', '')} |"
                 )
             lines.append("")
             lines.extend(["### Recorded evidence", ""])
             for site, site_info in sites:
                 lines.append(f"- {_md_cell(_esc(site))} ({_md_cell(_esc(site_info.get('status', 'Unknown')))}):")
                 lines.extend(f"  - {_md_cell(_esc(line))}" for line in explanation_lines(site_info))
+            lines.append("")
+
+        if results_data.get("leads"):
+            lines.extend([
+                "## Other usernames these profiles lead to", "",
+                "| Username | Why | Address | Searched |", "| --- | --- | --- | --- |",
+            ])
+            lines.extend(
+                f"| {_md_cell(lead['username'])} | {_md_cell(describe_lead(lead))} | {_md_cell(lead.get('url'))} | "
+                f"{'yes' if lead.get('searched') else 'no'} |"
+                for lead in results_data["leads"]
+            )
             lines.append("")
 
         path.write_text("\n".join(lines), encoding="utf-8")
@@ -401,6 +474,14 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 for j in range(i + 1, len(members)):
                     if members[i] in nodes and members[j] in nodes:
                         edges.append({"source": members[i], "target": members[j], "label": reason})
+        for lead in results_data.get("leads", []):
+            if lead.get("kind") != "own":
+                continue            # a mention may be about anybody
+            for origin in lead.get("via", []):
+                source = f"{origin['username']}:{origin['site']}"
+                if source in nodes:
+                    nodes.setdefault(lead["username"], {"label": lead["username"], "type": "username", "url": ""})
+                    edges.append({"source": source, "target": lead["username"], "label": "links-to"})
         return {"nodes": nodes, "edges": edges}
 
     def _write_gexf(self, path: Path, results_data: dict[str, Any]) -> None:

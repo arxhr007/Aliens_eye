@@ -20,6 +20,7 @@ from .detector import Detector
 from .explain import build_explanation, detector_evidence
 from .fingerprints import FingerprintStore, build_fingerprint
 from .http import KEEPALIVE_SECONDS, describe_error, fetch_url
+from .profile import confirm_links
 from .rate_limit import DomainRateLimiter
 from .sites import SiteCatalog, catalog_from_dict, read_json
 from .variations import generate_username_variations, scan_cost
@@ -740,6 +741,10 @@ class UsernameScanner:
             ):
                 status_text, confidence, reason = "Found", 65, "account_by_comparison"
                 ai_analysis["method"] = f"{ai_analysis['method']}-comparison"
+
+            control_page = self._controls.get(site_name)
+            if status_text == "Found" and control_page is not None and not rendered:
+                confirm_links(ai_analysis["signals"]["profile"], control_page.profile)
 
             if status_text in {"Found", "Not Found"} and confidence >= 85:
                 label = "found" if status_text == "Found" else "not_found"

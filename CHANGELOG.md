@@ -8,10 +8,26 @@
   no rule of the site does: on custom sites, on sites without a rule, and on sites whose
   rule no longer matches. On holdout sites it finds 80 of 170 known accounts instead of 71;
   made-up names reported Found go from 6 to 7 of 392. Most catalog sites have a rule, so a
-  default scan changes little.
+  default scan changes little: 6 more known accounts in the recorded catalog, made-up names
+  unchanged.
 - `scripts/train_compare.py` trains and scores that model offline.
+- Found profiles carry more details: join date, last seen, location, website, followers,
+  following, posts, and the links their owner lists as their own. They come from responses a
+  scan already fetches and appear in the terminal, every report format and the MCP server.
+- Reports have `leads`: other usernames the found profiles lead to, and why each is listed.
+- `--recurse-limit` caps how many new usernames `--recurse-depth` searches (default 5).
+  `api.scan` takes `recurse_depth` and `recurse_limit`.
+- `--correlate` links profiles when one lists the other as its own, and when a common name and
+  the location both match.
 
 ### Changed
+- `scripts/bench_corpus.py` always judges with the code beside it. It used the installed copy,
+  so running it from a second checkout measured the wrong code.
+- `--recurse-depth` searches only accounts that a Found profile lists as its owner's. It used to
+  search every `@name` in a bio, including those of Maybe results, up to 25 at each step; names
+  that are only mentioned are now suggestions.
+- Many more bios and pictures are read from site APIs. A forum's generated letter picture is not
+  taken for the user's.
 - On those sites a Maybe now costs one more request, for the made-up username.
 
 ## 2.14.0 (2026-12-23)

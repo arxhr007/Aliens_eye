@@ -54,7 +54,8 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **ML + heuristic detection** — a trained model blended with 30 structural signals (HTTP status, DOM shape, keywords, fingerprints) instead of naive status-code checks
 - **Profile extraction** — display name, bio, and avatar pulled from each hit (OpenGraph / JSON-LD / per-site CSS)
 - **Cross-site correlation** — cluster profiles that look like the same person by avatar hash, bio, shared links, and name (`--correlate`)
-- **Recursive expansion** — follow linked usernames out of bios and re-scan them (`--recurse-depth N`)
+- **Profile details** — join date, last seen, location, website, followers and the owner's own links, read from the pages a scan already fetches
+- **Follow linked accounts** — search the other accounts an owner lists as theirs (`--recurse-depth N`); names only mentioned in a bio are suggested, not searched
 - **Domain check** — is `<username>.{com,io,net,…}` registered and live? (`--domains`)
 - **Watch mode** — re-scan on an interval and alert on changes, optionally to a webhook (`--watch 6h --notify <url>`)
 - **Resumable scans** — checkpoint progress and continue after an interruption (`--resume file.jsonl`)
@@ -168,8 +169,9 @@ aliens_eye -r results/username_advanced_20260611_120000.json
 # Correlate hits into "likely same person" clusters + check domains
 aliens_eye username --correlate --domains
 
-# Follow linked usernames out of found bios and re-scan them
-aliens_eye username --recurse-depth 1
+# Also search the accounts that found profiles list as their own (website field,
+# verified rel="me" links, structured data); at most 5 new usernames by default
+aliens_eye username --recurse-depth 1 --recurse-limit 5
 
 # Export a graph of the results (import into Gephi / Maltego / Mermaid)
 aliens_eye username --correlate --format gexf,mermaid,maltego
