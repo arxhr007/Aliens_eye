@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "aliens-eye"
 version = "2.14.0"
-description = "AI-powered OSINT username scanner across 7,700+ social media and web platforms"
+description = "AI-powered OSINT username scanner across 7,600+ social media and web platforms"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

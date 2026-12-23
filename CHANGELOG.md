@@ -21,6 +21,11 @@
   the location both match.
 
 ### Changed
+- 60 catalog entries that listed an account twice (`/u/name` and `/u/name/summary`, an address
+  and its redirect) are merged, so one account is one hit. The catalog now has 7,649 enabled
+  sites. The old names still work with `--site`.
+- Twitch no longer reports made-up names as Found about half the time. It sends its "nobody
+  here" page with either kind of quotes, and the site's rule knew one; rules now match both.
 - `scripts/bench_corpus.py` always judges with the code beside it. It used the installed copy,
   so running it from a second checkout measured the wrong code.
 - `--recurse-depth` searches only accounts that a Found profile lists as its owner's. It used to

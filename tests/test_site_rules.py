@@ -664,3 +664,15 @@ async def test_a_blank_page_is_not_a_hit_for_being_different(tmp_path, logger):
 
     result, _ = await verdict(definition(**STALE_RULE), tmp_path, logger, pages)
     assert result["status"] == "Maybe"
+
+
+@pytest.mark.parametrize("page, verdict_", [
+    ("<meta content='The world&#39;s videos'>", "Not Found"),
+    ('<meta content="The world&#39;s videos"/>', "Not Found"),
+    ('<meta content="The world\'s videos">', "Not Found"),
+    ('<meta content="alice streams the world">', "Found"),
+])
+def test_a_marker_matches_whichever_quotes_the_page_uses(page, verdict_):
+    site = definition(probe_url=None, check_type="message", presence=[], absence=["content='The world&#39;s videos'"])
+    url = "https://example.org/alice"
+    assert rule_evidence(site, landed(url, url, page))["verdict"] == verdict_

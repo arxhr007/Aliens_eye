@@ -4233,13 +4233,6 @@
       "source": "sherlock",
       "upstream_name": "Caddy Community"
     },
-    "car talk community": {
-      "url": "https://community.cartalk.com/u/{}/summary",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Car Talk Community"
-    },
     "carbonmade": {
       "url": "https://{}.carbonmade.com",
       "check_type": "response_url",
@@ -4273,13 +4266,6 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "CashApp"
-    },
-    "cfx.re forum": {
-      "url": "https://forum.cfx.re/u/{}/summary",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Cfx.re Forum"
     },
     "cgtrader": {
       "url": "https://www.cgtrader.com/{}",
@@ -4338,13 +4324,6 @@
       "username_regex": "^[a-zA-Z0-9_]{3,25}$",
       "source": "sherlock",
       "upstream_name": "Chess"
-    },
-    "choice community": {
-      "url": "https://choice.community/u/{}/summary",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Choice Community"
     },
     "chollometro": {
       "url": "https://www.chollometro.com/profile/{}",
@@ -4740,20 +4719,6 @@
       "source": "sherlock",
       "upstream_name": "Discord.bio"
     },
-    "discuss.elastic.co": {
-      "url": "https://discuss.elastic.co/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Discuss.Elastic.co"
-    },
-    "disqus": {
-      "url": "https://disqus.com/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Disqus"
-    },
     "dmoj": {
       "url": "https://dmoj.ca/user/{}",
       "check_type": "message",
@@ -4913,13 +4878,6 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "fl"
-    },
-    "flickr": {
-      "url": "https://www.flickr.com/people/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Flickr"
     },
     "flightradar24": {
       "url": "https://my.flightradar24.com/{}",
@@ -5282,17 +5240,6 @@
       "source": "sherlock",
       "upstream_name": "HackerOne"
     },
-    "hackerrank": {
-      "url": "https://hackerrank.com/{}",
-      "check_type": "message",
-      "absence": [
-        "Something went wrong"
-      ],
-      "follow_redirects": true,
-      "username_regex": "^[^.]*?$",
-      "source": "sherlock",
-      "upstream_name": "HackerRank"
-    },
     "hackersploit": {
       "url": "https://forum.hackersploit.org/u/{}",
       "check_type": "status_code",
@@ -5415,13 +5362,6 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "hunting"
-    },
-    "icons8 community": {
-      "url": "https://community.icons8.com/u/{}/summary",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Icons8 Community"
     },
     "ifttt": {
       "url": "https://www.ifttt.com/p/{}",
@@ -5586,14 +5526,6 @@
       "source": "sherlock",
       "upstream_name": "Jellyfin Weblate"
     },
-    "jeuxvideo": {
-      "url": "https://www.jeuxvideo.com/profil/{}",
-      "probe_url": "https://www.jeuxvideo.com/profil/{}?mode=infos",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "jeuxvideo"
-    },
     "jimdo": {
       "url": "https://{}.jimdosite.com",
       "check_type": "status_code",
@@ -5608,16 +5540,6 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "Joplin Forum"
-    },
-    "jupyter community forum": {
-      "url": "https://discourse.jupyter.org/u/{}/summary",
-      "check_type": "message",
-      "absence": [
-        "Oops! That page doesn’t exist or is private."
-      ],
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Jupyter Community Forum"
     },
     "kaggle": {
       "url": "https://www.kaggle.com/{}",
@@ -5708,13 +5630,6 @@
       "source": "sherlock",
       "upstream_name": "Launchpad"
     },
-    "leasehackr": {
-      "url": "https://forum.leasehackr.com/u/{}/summary/",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "leasehackr"
-    },
     "leetcode": {
       "url": "https://leetcode.com/{}",
       "check_type": "status_code",
@@ -5737,7 +5652,15 @@
       "check_type": "response_url",
       "follow_redirects": false,
       "source": "sherlock",
-      "upstream_name": "LessWrong"
+      "upstream_name": "LessWrong",
+      "aliases": [
+        "lesswrong #2"
+      ],
+      "tags": [
+        "blog",
+        "discussion",
+        "education"
+      ]
     },
     "letterboxd": {
       "url": "https://letterboxd.com/{}",
@@ -6490,14 +6413,6 @@
       "upstream_name": "Pornhub",
       "disabled": true
     },
-    "pr0gramm": {
-      "url": "https://pr0gramm.com/user/{}",
-      "probe_url": "https://pr0gramm.com/api/profile/info?name={}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "pr0gramm"
-    },
     "preisjaeger": {
       "url": "https://www.preisjaeger.at/profile/{}",
       "check_type": "status_code",
@@ -6576,16 +6491,6 @@
       "upstream_name": "PyPi",
       "disabled": true
     },
-    "python.org discussions": {
-      "url": "https://discuss.python.org/u/{}/summary",
-      "check_type": "message",
-      "absence": [
-        "Oops! That page doesn’t exist or is private."
-      ],
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Python.org Discussions"
-    },
     "rajce.net": {
       "url": "https://{}.rajce.idnes.cz/",
       "check_type": "status_code",
@@ -6600,7 +6505,14 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "Rarible",
-      "missing_url": "rarible.com/404"
+      "missing_url": "rarible.com/404",
+      "aliases": [
+        "rarible #2"
+      ],
+      "tags": [
+        "crypto",
+        "nft"
+      ]
     },
     "rate your music": {
       "url": "https://rateyourmusic.com/~{}",
@@ -6705,16 +6617,6 @@
       "source": "sherlock",
       "upstream_name": "RoyalCams"
     },
-    "ruby forums": {
-      "url": "https://ruby-forum.com/u/{}/summary",
-      "check_type": "message",
-      "absence": [
-        "Oops! That page doesn’t exist or is private."
-      ],
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "Ruby Forums"
-    },
     "rubygems": {
       "url": "https://rubygems.org/profiles/{}",
       "check_type": "status_code",
@@ -6740,7 +6642,13 @@
       "follow_redirects": true,
       "username_regex": "^(?! )[\\w -]{1,12}(?<! )$",
       "source": "sherlock",
-      "upstream_name": "RuneScape"
+      "upstream_name": "RuneScape",
+      "aliases": [
+        "runescape #2"
+      ],
+      "tags": [
+        "gaming"
+      ]
     },
     "satsisru": {
       "url": "https://satsis.info/user/{}",
@@ -6912,13 +6820,6 @@
       "source": "sherlock",
       "upstream_name": "SoundCloud"
     },
-    "sourceforge": {
-      "url": "https://sourceforge.net/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "SourceForge"
-    },
     "soylentnews": {
       "url": "https://soylentnews.org/~{}",
       "check_type": "message",
@@ -7060,13 +6961,6 @@
       "source": "sherlock",
       "upstream_name": "Strava"
     },
-    "sublimeforum": {
-      "url": "https://forum.sublimetext.com/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "SublimeForum"
-    },
     "substack": {
       "url": "https://{}.substack.com/",
       "check_type": "status_code",
@@ -7126,17 +7020,6 @@
       "follow_redirects": true,
       "source": "sherlock",
       "upstream_name": "Terraria Forums"
-    },
-    "tetr.io": {
-      "url": "https://ch.tetr.io/u/{}",
-      "probe_url": "https://ch.tetr.io/api/users/{}",
-      "check_type": "message",
-      "absence": [
-        "No such user!"
-      ],
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "TETR.IO"
     },
     "themeforest": {
       "url": "https://themeforest.net/user/{}",
@@ -7282,13 +7165,6 @@
       "username_regex": "^[a-zA-Z0-9.]{1,16}$",
       "source": "sherlock",
       "upstream_name": "TryHackMe"
-    },
-    "tumblr": {
-      "url": "https://{}.tumblr.com/",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "source": "sherlock",
-      "upstream_name": "tumblr"
     },
     "tuna": {
       "url": "https://tuna.voicemod.net/user/{}",

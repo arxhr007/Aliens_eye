@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import secrets
 import string
 from dataclasses import replace
@@ -25,10 +26,28 @@ def landed_at(response) -> str:
     return landing(target)
 
 
+_QUOTE_RE = re.compile(r"""&(?:quot|apos|#0*3[49]|#x0*2[27]);|'""", re.IGNORECASE)
+
+
+def _markers_in(markers, content: str) -> list[str]:
+    """The markers found in a page, whichever quotes the page is written with.
+
+    One site sends the same page as ``content='...'`` and as ``content="..."``
+    from one request to the next. A marker that knows only one of them would let
+    every second made-up name through.
+    """
+    found = [marker for marker in markers if marker in content]
+    quoted = [marker for marker in markers if marker not in found and ('"' in marker or _QUOTE_RE.search(marker))]
+    if quoted:
+        page = _QUOTE_RE.sub('"', content)
+        found += [marker for marker in quoted if _QUOTE_RE.sub('"', marker) in page]
+    return found
+
+
 def rule_evidence(site: SiteDefinition, response) -> dict:
     verdict, reason, strength = None, "no_rule_evidence", "none"
-    presence = [s for s in site.presence if s in response.content]
-    absence = [s for s in site.absence if s in response.content]
+    presence = _markers_in(site.presence, response.content)
+    absence = _markers_in(site.absence, response.content)
     if response.error or http_unavailable(response.status):
         reason = "http_unavailable"
     elif response.status in (404, 410):
@@ -388,7 +407,9 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                     recorded = getattr(scanner.fetch, "control_for", None)
                     if recorded is not None:
                         # A corpus knows a renamed site by the name it had then.
-                        candidate = next(filter(None, map(recorded, (site.name, *site.aliases))), None)
+                        # An entry merged from two has a recording of each address.
+                        known = list(filter(None, map(recorded, (site.name, *site.aliases))))
+                        candidate = next((c for c in known if site.accepts(c[0]) and site.request(c[0]).url == c[1]), known[0] if known else None)
                         name = candidate[0] if candidate and site.accepts(candidate[0]) else None
                     control = None
                     if name:

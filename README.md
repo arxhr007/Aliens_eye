@@ -9,7 +9,7 @@
 <h1 align="center">AI-OSINT Username Scanner</h1>
 
 <h3 align="center">Advanced AI-Powered Social Media Username Finder</h3>
-<h4 align="center">Scan 7,700+ platforms with ML-blended detection</h4>
+<h4 align="center">Scan 7,600+ platforms with ML-blended detection</h4>
 
 <p align="center">
 <a href="https://pypi.org/project/aliens-eye/"><img alt="PyPI" src="https://img.shields.io/pypi/v/aliens-eye?style=for-the-badge&color=blue"></a>
@@ -50,7 +50,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 
 ## Highlights
 
-- **7,700+ platforms** scanned asynchronously by default (`--catalog standard` for the quicker 780+ original list)
+- **7,600+ platforms** scanned asynchronously by default (`--catalog standard` for the quicker 780+ original list)
 - **ML + heuristic detection** — a trained model blended with 30 structural signals (HTTP status, DOM shape, keywords, fingerprints) instead of naive status-code checks
 - **Profile extraction** — display name, bio, and avatar pulled from each hit (OpenGraph / JSON-LD / per-site CSS)
 - **Cross-site correlation** — cluster profiles that look like the same person by avatar hash, bio, shared links, and name (`--correlate`)

@@ -3127,12 +3127,6 @@
       "upstream_name": "codementor",
       "disabled": true
     },
-    "aliens-eye:creativemarket": {
-      "url": "https://creativemarket.com/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "creativemarket"
-    },
     "aliens-eye:ctftime": {
       "url": "https://ctftime.org/user/{}",
       "follow_redirects": true,
@@ -3149,7 +3143,14 @@
       "url": "https://www.deviantart.com/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "deviantart"
+      "upstream_name": "deviantart",
+      "aliases": [
+        "deviantart"
+      ],
+      "tags": [
+        "art",
+        "photo"
+      ]
     },
     "aliens-eye:dreamwidth": {
       "url": "https://{}.dreamwidth.org/",
@@ -3187,13 +3188,28 @@
       "url": "https://www.geocaching.com/p/default.aspx?u={}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "geocaching"
+      "upstream_name": "geocaching",
+      "aliases": [
+        "geocaching"
+      ],
+      "tags": [
+        "hobby"
+      ]
     },
     "aliens-eye:giphy": {
       "url": "https://giphy.com/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "giphy"
+      "upstream_name": "giphy",
+      "aliases": [
+        "giphy"
+      ],
+      "tags": [
+        "art",
+        "sharing",
+        "social",
+        "video"
+      ]
     },
     "aliens-eye:gitea": {
       "url": "https://gitea.io/{}",
@@ -3207,12 +3223,6 @@
       "source": "aliens-eye",
       "upstream_name": "goodreads",
       "disabled": true
-    },
-    "aliens-eye:hackerrank": {
-      "url": "https://www.hackerrank.com/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "hackerrank"
     },
     "aliens-eye:icq": {
       "url": "https://icq.im/{}/en",
@@ -3251,13 +3261,15 @@
       "url": "https://ourdjtalk.com/members?username={}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "ourdjtalk"
-    },
-    "aliens-eye:pexels": {
-      "url": "https://www.pexels.com/@{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "pexels"
+      "upstream_name": "ourdjtalk",
+      "aliases": [
+        "ourdjtalk"
+      ],
+      "tags": [
+        "discussion",
+        "forum",
+        "music"
+      ]
     },
     "aliens-eye:pluralsight": {
       "url": "https://app.pluralsight.com/profile/{}",
@@ -3265,12 +3277,6 @@
       "source": "aliens-eye",
       "upstream_name": "pluralsight",
       "disabled": true
-    },
-    "aliens-eye:pr0gramm": {
-      "url": "https://pr0gramm.com/user/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "pr0gramm"
     },
     "aliens-eye:redtube": {
       "url": "https://www.redtube.com/users/{}",
@@ -3286,18 +3292,6 @@
       "source": "aliens-eye",
       "upstream_name": "runescape"
     },
-    "aliens-eye:sourceforge": {
-      "url": "https://sourceforge.net/u/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "sourceforge"
-    },
-    "aliens-eye:speedrun.com": {
-      "url": "https://speedrun.com/user/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "speedrun.com"
-    },
     "aliens-eye:substack": {
       "url": "https://{}.substack.com/",
       "follow_redirects": true,
@@ -3309,12 +3303,6 @@
       "follow_redirects": true,
       "source": "aliens-eye",
       "upstream_name": "tagged"
-    },
-    "aliens-eye:tetr.io": {
-      "url": "https://ch.tetr.io/u/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "tetr.io"
     },
     "aliens-eye:topcoder": {
       "url": "https://www.topcoder.com/members/{}",
@@ -3338,12 +3326,6 @@
       "follow_redirects": true,
       "source": "aliens-eye",
       "upstream_name": "travellerspoint"
-    },
-    "aliens-eye:tumblr": {
-      "url": "https://{}.tumblr.com",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "tumblr"
     },
     "aliens-eye:twitch": {
       "url": "https://www.twitch.tv/{}",
@@ -3374,13 +3356,15 @@
       "url": "https://en.wikipedia.org/wiki/Special:CentralAuth/{}?uselang=qqx",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "wikipedia"
-    },
-    "aliens-eye:xanga": {
-      "url": "https://xanga.com/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "xanga"
+      "upstream_name": "wikipedia",
+      "aliases": [
+        "wikipedia"
+      ],
+      "tags": [
+        "education",
+        "sharing",
+        "wiki"
+      ]
     },
     "aliens-eye:xda": {
       "url": "https://forum.xda-developers.com/m/{}",
@@ -3407,13 +3391,15 @@
       "url": "https://www.youtube.com/@{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "youtube"
-    },
-    "aliens-eye:zhihu": {
-      "url": "https://www.zhihu.com/people/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "zhihu"
+      "upstream_name": "youtube",
+      "aliases": [
+        "youtube"
+      ],
+      "tags": [
+        "social",
+        "streaming",
+        "video"
+      ]
     },
     "aliensoup.com": {
       "url": "https://aliensoup.com/members/?username={}",
@@ -10568,13 +10554,10 @@
       "upstream_name": "Behance",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "behance.projects"
       ]
-    },
-    "behance.projects": {
-      "url": "https://www.behance.net/{}/projects",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "behance.projects"
     },
     "belfry.rip": {
       "url": "https://belfry.rip/u/{}",
@@ -13951,18 +13934,14 @@
       "url": "https://caddy.community/u/{}/summary",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "caddy community"
-    },
-    "caddy.community": {
-      "url": "https://caddy.community/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
+      "upstream_name": "caddy community",
+      "aliases": [
+        "caddy.community"
+      ],
       "tags": [
         "forum",
         "tech"
-      ],
-      "source": "maigret",
-      "upstream_name": "caddy.community"
+      ]
     },
     "caduser": {
       "url": "https://www.caduser.ru/forum/userlist.php?username={}",
@@ -14292,12 +14271,6 @@
       "source": "maigret",
       "upstream_name": "capivarinha.club"
     },
-    "car talk community": {
-      "url": "https://community.cartalk.com/u/{}/summary",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "car talk community"
-    },
     "car72.ru": {
       "url": "https://www.car72.ru/forum/search.php?author={}",
       "check_type": "message",
@@ -14600,12 +14573,6 @@
         "aliens-eye"
       ]
     },
-    "cash": {
-      "url": "https://cash.me/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "cash"
-    },
     "cash.app": {
       "url": "https://cash.app/${}",
       "check_type": "message",
@@ -14638,7 +14605,10 @@
         "fintech"
       ],
       "source": "maigret",
-      "upstream_name": "CashMe"
+      "upstream_name": "CashMe",
+      "aliases": [
+        "cash"
+      ]
     },
     "cashtalk.ir": {
       "url": "https://cashtalk.ir/forum/member.php?username={}",
@@ -16192,12 +16162,6 @@
       "upstream_name": "chodilinh.com",
       "disabled": true
     },
-    "choice community": {
-      "url": "https://choice.community/u/{}/summary",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "choice community"
-    },
     "choice.community": {
       "url": "https://choice.community/u/{}",
       "check_type": "status_code",
@@ -16208,7 +16172,10 @@
         "forum"
       ],
       "source": "maigret",
-      "upstream_name": "choice.community"
+      "upstream_name": "choice.community",
+      "aliases": [
+        "choice community"
+      ]
     },
     "chollometro": {
       "url": "https://www.chollometro.com/profile/{}",
@@ -20187,7 +20154,10 @@
         "us"
       ],
       "source": "maigret",
-      "upstream_name": "community.cartalk.com"
+      "upstream_name": "community.cartalk.com",
+      "aliases": [
+        "car talk community"
+      ]
     },
     "community.cedrus.com": {
       "url": "https://community.cedrus.com/u/{}/summary",
@@ -22249,7 +22219,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "community.icons8.com"
+      "upstream_name": "community.icons8.com",
+      "aliases": [
+        "icons8 community"
+      ]
     },
     "community.infiniteflight.com": {
       "url": "https://community.infiniteflight.com/u/{}",
@@ -28228,7 +28201,10 @@
         "stock"
       ],
       "source": "maigret",
-      "upstream_name": "CreativeMarket"
+      "upstream_name": "CreativeMarket",
+      "aliases": [
+        "aliens-eye:creativemarket"
+      ]
     },
     "creatorsforum.live2d.com": {
       "url": "https://creatorsforum.live2d.com/u/{}",
@@ -31674,18 +31650,6 @@
       "upstream_name": "devianart",
       "disabled": true
     },
-    "deviantart": {
-      "url": "https://{}.deviantart.com",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "username_regex": "^[a-zA-Z][a-zA-Z0-9_-]*$",
-      "tags": [
-        "art",
-        "photo"
-      ],
-      "source": "maigret",
-      "upstream_name": "DeviantART"
-    },
     "device-forum.com": {
       "url": "https://device-forum.com/members/?username={}",
       "check_type": "status_code",
@@ -33354,7 +33318,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "discourse.jupyter.org"
+      "upstream_name": "discourse.jupyter.org",
+      "aliases": [
+        "jupyter community forum"
+      ]
     },
     "discourse.kitware.com": {
       "url": "https://discourse.kitware.com/u/{}/summary",
@@ -34951,25 +34918,9 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "Discuss.Elastic.co"
-    },
-    "discuss.elastic.co #2": {
-      "url": "https://discuss.elastic.co/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "discussion",
-        "forum",
-        "tech"
-      ],
-      "source": "maigret",
-      "upstream_name": "discuss.elastic.co",
+      "upstream_name": "Discuss.Elastic.co",
       "aliases": [
-        "discuss.elastic.co",
-        "maigret:discuss.elastic.co:a35f5461"
-      ],
-      "also_in": [
-        "aliens-eye"
+        "discuss.elastic.co #2"
       ]
     },
     "discuss.ens.domains": {
@@ -36492,7 +36443,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "DiscussPython"
+      "upstream_name": "DiscussPython",
+      "aliases": [
+        "python.org discussions"
+      ]
     },
     "diskutuj.digital": {
       "url": "https://diskutuj.digital/u/{}",
@@ -36511,7 +36465,10 @@
       "url": "https://disqus.com/by/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "disqus"
+      "upstream_name": "disqus",
+      "aliases": [
+        "disqus #2"
+      ]
     },
     "disroot": {
       "url": "https://cloud.disroot.org/u/{}",
@@ -37838,7 +37795,10 @@
       "url": "https://dribbble.com/{}/shots",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "dribbbble.shots"
+      "upstream_name": "dribbbble.shots",
+      "aliases": [
+        "dribbble.collections"
+      ]
     },
     "dribbble": {
       "url": "https://dribbble.com/{}",
@@ -37860,12 +37820,6 @@
         "aliens-eye"
       ],
       "disabled": true
-    },
-    "dribbble.collections": {
-      "url": "https://dribbble.com/{}/collections",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "dribbble.collections"
     },
     "drinkiwiki.com": {
       "url": "https://drinkiwiki.com/User:{}",
@@ -40053,19 +40007,10 @@
       ],
       "engine": "Discourse",
       "source": "maigret",
-      "upstream_name": "Elixirforum"
-    },
-    "elixirforum.com": {
-      "url": "https://elixirforum.com/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "coding",
-        "discussion",
-        "forum"
-      ],
-      "source": "maigret",
-      "upstream_name": "elixirforum.com"
+      "upstream_name": "Elixirforum",
+      "aliases": [
+        "elixirforum.com"
+      ]
     },
     "ellinikos-stratos.com": {
       "url": "https://www.ellinikos-stratos.com/phpBB3/memberlist.php?mode=viewprofile&un={}",
@@ -40988,30 +40933,18 @@
       "source": "maigret",
       "upstream_name": "entraide.diabete-felin.com"
     },
-    "envato": {
-      "url": "https://forums.envato.com/u/{}/summary",
-      "check_type": "message",
-      "presence": [
-        "<meta name=\"generator\" content=\"Discourse"
-      ],
-      "absence": [
-        "Oops! That page doesn’t exist or is private.",
-        "wrap not-found-container"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "au",
-        "forum"
-      ],
-      "engine": "Discourse",
-      "source": "maigret",
-      "upstream_name": "Envato"
-    },
     "envato forum": {
       "url": "https://forums.envato.com/u/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "envato forum"
+      "upstream_name": "envato forum",
+      "aliases": [
+        "envato"
+      ],
+      "tags": [
+        "au",
+        "forum"
+      ]
     },
     "enworld.org": {
       "url": "https://enworld.org/members/?username={}",
@@ -44339,19 +44272,11 @@
       "upstream_name": "Figma",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "figma.community",
+        "figma.files"
       ]
-    },
-    "figma.community": {
-      "url": "https://www.figma.com/@{}/community",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "figma.community"
-    },
-    "figma.files": {
-      "url": "https://www.figma.com/@{}/files",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "figma.files"
     },
     "figshare": {
       "url": "https://figshare.com/authors/{}",
@@ -44936,6 +44861,10 @@
       "upstream_name": "Flickr",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "flickr #2",
+        "flickr.albums"
       ]
     },
     "flickr groups": {
@@ -44969,12 +44898,6 @@
       "also_in": [
         "aliens-eye"
       ]
-    },
-    "flickr.albums": {
-      "url": "https://www.flickr.com/photos/{}/albums",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "flickr.albums"
     },
     "flightradar24": {
       "url": "https://my.flightradar24.com/{}",
@@ -50468,7 +50391,10 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "forum.cfx.re"
+      "upstream_name": "forum.cfx.re",
+      "aliases": [
+        "cfx.re forum"
+      ]
     },
     "forum.chatons.org": {
       "url": "https://forum.chatons.org/u/{}",
@@ -55204,17 +55130,6 @@
       "source": "maigret",
       "upstream_name": "forum.godotengine.org"
     },
-    "forum.golangbridge.org": {
-      "url": "https://forum.golangbridge.org/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "coding",
-        "forum"
-      ],
-      "source": "maigret",
-      "upstream_name": "forum.golangbridge.org"
-    },
     "forum.gong.bg": {
       "url": "https://forum.gong.bg/memberlist.php?username={}",
       "check_type": "message",
@@ -57570,25 +57485,6 @@
       "engine": "phpBB/Search",
       "source": "maigret",
       "upstream_name": "forum.league17.ru"
-    },
-    "forum.leasehackr.com": {
-      "url": "https://forum.leasehackr.com/u/{}/summary",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "auto",
-        "business",
-        "forum",
-        "us"
-      ],
-      "source": "maigret",
-      "upstream_name": "forum.leasehackr.com",
-      "aliases": [
-        "leasehackr"
-      ],
-      "also_in": [
-        "aliens-eye"
-      ]
     },
     "forum.leclub404.com": {
       "url": "https://forum.leclub404.com/u/{}/summary",
@@ -64493,24 +64389,6 @@
       "engine": "Flarum",
       "source": "maigret",
       "upstream_name": "forum.stuntex.ru"
-    },
-    "forum.sublimetext.com": {
-      "url": "https://forum.sublimetext.com/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "coding",
-        "forum",
-        "tech"
-      ],
-      "source": "maigret",
-      "upstream_name": "forum.sublimetext.com",
-      "aliases": [
-        "sublimeforum"
-      ],
-      "also_in": [
-        "aliens-eye"
-      ]
     },
     "forum.sun.io": {
       "url": "https://forum.sun.io/u/{}/summary",
@@ -73436,21 +73314,14 @@
       "url": "https://www.freelancer.com/u/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "freelancer"
-    },
-    "freelancer.com": {
-      "url": "https://www.freelancer.com/api/users/0.1/users?usernames%5B%5D={}&compact=true",
-      "check_type": "message",
-      "absence": [
-        "\"users\":{}"
+      "upstream_name": "freelancer",
+      "aliases": [
+        "freelancer.com"
       ],
-      "follow_redirects": true,
       "tags": [
         "business",
         "freelance"
-      ],
-      "source": "maigret",
-      "upstream_name": "Freelancer.com"
+      ]
     },
     "freelansim.ru": {
       "url": "https://freelansim.ru/freelancers/{}",
@@ -74165,32 +74036,6 @@
       "source": "maigret",
       "upstream_name": "Funnyordie"
     },
-    "fur affinity": {
-      "url": "https://www.furaffinity.net/gallery/{}",
-      "check_type": "message",
-      "presence": [
-        "og:title",
-        "display:flex",
-        "user-title",
-        " /><i title=",
-        "Beach Day"
-      ],
-      "absence": [
-        ">The username ",
-        " could not be found.</div>",
-        "standardpage",
-        "redirect-message",
-        "section-body alignleft"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "art",
-        "hobby",
-        "social"
-      ],
-      "source": "maigret",
-      "upstream_name": "Fur Affinity"
-    },
     "furaffinity": {
       "url": "https://www.furaffinity.net/user/{}",
       "check_type": "message",
@@ -74210,6 +74055,9 @@
       "upstream_name": "Furaffinity",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "fur affinity"
       ]
     },
     "furryfandom": {
@@ -75744,16 +75592,6 @@
       "source": "maigret",
       "upstream_name": "genwiki.nl"
     },
-    "geocaching": {
-      "url": "https://www.geocaching.com/p/?u={}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "hobby"
-      ],
-      "source": "maigret",
-      "upstream_name": "Geocaching"
-    },
     "geoclub.de": {
       "url": "https://geoclub.de/members/?username={}",
       "check_type": "message",
@@ -76258,26 +76096,6 @@
       ],
       "source": "maigret",
       "upstream_name": "Gingerbread"
-    },
-    "giphy": {
-      "url": "https://giphy.com/channel/{}",
-      "check_type": "message",
-      "presence": [
-        "Giphy",
-        "al:ios:app_name"
-      ],
-      "absence": [
-        "404 Not Found"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "art",
-        "sharing",
-        "social",
-        "video"
-      ],
-      "source": "maigret",
-      "upstream_name": "Giphy"
     },
     "gipsysteam": {
       "url": "https://site.gipsyteam.ru/profile/{}",
@@ -82552,13 +82370,10 @@
       "upstream_name": "GitHub",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "github.sponsors"
       ]
-    },
-    "github.sponsors": {
-      "url": "https://github.com/sponsors/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "github.sponsors"
     },
     "githubgist": {
       "url": "https://gist.github.com/{}",
@@ -86104,6 +85919,7 @@
       "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
+        "coding",
         "forum",
         "sa",
         "ua",
@@ -86111,7 +85927,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "Golangbridge"
+      "upstream_name": "Golangbridge",
+      "aliases": [
+        "forum.golangbridge.org"
+      ]
     },
     "golasa-vk-free.3dn.ru": {
       "url": "http://golasa-vk-free.3dn.ru/index/8-0-{}",
@@ -87720,13 +87539,10 @@
       "upstream_name": "Gumroad",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "gumroad.creator"
       ]
-    },
-    "gumroad.creator": {
-      "url": "https://{}.gumroad.com/",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "gumroad.creator"
     },
     "gunandgame": {
       "url": "https://www.gunandgame.com/members/?username={}",
@@ -88295,7 +88111,10 @@
         "education"
       ],
       "source": "maigret",
-      "upstream_name": "Hackerrank"
+      "upstream_name": "Hackerrank",
+      "aliases": [
+        "aliens-eye:hackerrank"
+      ]
     },
     "hackerspacenijmegen.nl": {
       "url": "https://hackerspacenijmegen.nl/User:{}",
@@ -91723,12 +91542,6 @@
       "source": "maigret",
       "upstream_name": "Iconfinder"
     },
-    "icons8 community": {
-      "url": "https://community.icons8.com/u/{}/summary",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "icons8 community"
-    },
     "icook.ucoz.ru": {
       "url": "http://icook.ucoz.ru/index/8-0-{}",
       "check_type": "message",
@@ -94637,6 +94450,9 @@
       "upstream_name": "JeuxVideo",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "jeuxvideo #2"
       ]
     },
     "jigidi": {
@@ -95282,25 +95098,12 @@
       "upstream_name": "Kaggle",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "kaggle.competitions",
+        "kaggle.datasets",
+        "kaggle.notebooks"
       ]
-    },
-    "kaggle.competitions": {
-      "url": "https://www.kaggle.com/{}/competitions",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "kaggle.competitions"
-    },
-    "kaggle.datasets": {
-      "url": "https://www.kaggle.com/{}/datasets",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "kaggle.datasets"
-    },
-    "kaggle.notebooks": {
-      "url": "https://www.kaggle.com/{}/notebooks",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "kaggle.notebooks"
     },
     "kaiserslautern.su": {
       "url": "http://kaiserslautern.su/index/8-0-{}",
@@ -96501,13 +96304,10 @@
       "upstream_name": "Kickstarter",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "kickstarter.projects"
       ]
-    },
-    "kickstarter.projects": {
-      "url": "https://www.kickstarter.com/profile/{}/projects",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "kickstarter.projects"
     },
     "kidicaruswiki.org": {
       "url": "https://kidicaruswiki.org/wiki/User:{}",
@@ -98820,7 +98620,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "leasehackr"
+      "upstream_name": "leasehackr",
+      "aliases": [
+        "forum.leasehackr.com"
+      ]
     },
     "led-vector.ru": {
       "url": "http://led-vector.ru/index/8-0-{}",
@@ -98856,7 +98659,11 @@
       "url": "https://leetcode.com/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "leetcode"
+      "upstream_name": "leetcode",
+      "aliases": [
+        "leetcode.contest",
+        "leetcode.rating"
+      ]
     },
     "leetcode cn": {
       "url": "https://leetcode.cn/u/{}/",
@@ -98871,18 +98678,6 @@
       ],
       "source": "maigret",
       "upstream_name": "LeetCode CN"
-    },
-    "leetcode.contest": {
-      "url": "https://leetcode.com/contest/author/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "leetcode.contest"
-    },
-    "leetcode.rating": {
-      "url": "https://leetcode.com/user/{}/",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "leetcode.rating"
     },
     "legalaid.wiki": {
       "url": "https://legalaid.wiki/index.php/User:{}",
@@ -100041,13 +99836,10 @@
       "url": "https://www.lemon8-app.com/@{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "lemon8"
-    },
-    "lemon8.creator": {
-      "url": "https://www.lemon8-app.com/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "lemon8.creator"
+      "upstream_name": "lemon8",
+      "aliases": [
+        "lemon8.creator"
+      ]
     },
     "lemy.lol": {
       "url": "https://lemy.lol/u/{}",
@@ -100176,25 +99968,6 @@
       ],
       "source": "maigret",
       "upstream_name": "lessonsinlove.wiki"
-    },
-    "lesswrong": {
-      "url": "https://www.lesswrong.com/users/@{}",
-      "probe_url": "https://www.lesswrong.com/graphql?query=%7B%20user(input%3A%20%7Bselector%3A%20%7Bslug%3A%20%22{}%22%7D%7D)%20%7B%20result%20%7B%20displayName%20%7D%20%7D%20%7D",
-      "check_type": "message",
-      "presence": [
-        "displayName"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "blog",
-        "discussion",
-        "education"
-      ],
-      "source": "maigret",
-      "upstream_name": "Lesswrong",
-      "also_in": [
-        "aliens-eye"
-      ]
     },
     "letitbit-film.my1.ru": {
       "url": "http://letitbit-film.my1.ru/index/8-0-{}",
@@ -100432,13 +100205,10 @@
       "upstream_name": "LibraryThing",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "librarything.collection"
       ]
-    },
-    "librarything.collection": {
-      "url": "https://www.librarything.com/catalog/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "librarything.collection"
     },
     "libregamewiki.org": {
       "url": "https://libregamewiki.org/User:{}",
@@ -100546,13 +100316,10 @@
       "upstream_name": "Lichess",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "lichess.tvs"
       ]
-    },
-    "lichess.tvs": {
-      "url": "https://lichess.org/@/{}/tv",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "lichess.tvs"
     },
     "liderdzr.my1.ru": {
       "url": "http://liderdzr.my1.ru/index/8-0-{}",
@@ -106106,24 +105873,6 @@
       "source": "maigret",
       "upstream_name": "meta.answer.dev"
     },
-    "meta.discourse.org": {
-      "url": "https://meta.discourse.org/u/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "discussion",
-        "forum",
-        "social"
-      ],
-      "source": "maigret",
-      "upstream_name": "meta.discourse.org",
-      "aliases": [
-        "discourse"
-      ],
-      "also_in": [
-        "aliens-eye"
-      ]
-    },
     "meta.jlericson.com": {
       "url": "https://meta.jlericson.com/u/{}/summary",
       "check_type": "message",
@@ -106271,11 +106020,16 @@
       "tags": [
         "discussion",
         "forum",
+        "social",
         "tech"
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "MetaDiscourse"
+      "upstream_name": "MetaDiscourse",
+      "aliases": [
+        "discourse",
+        "meta.discourse.org"
+      ]
     },
     "metal-archives": {
       "url": "https://www.metal-archives.com/users/{}",
@@ -116705,39 +116459,6 @@
       "upstream_name": "ourblworld.com",
       "disabled": true
     },
-    "ourdjtalk": {
-      "url": "https://ourdjtalk.com//members/?username={}",
-      "check_type": "message",
-      "presence": [
-        "Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
-        "Для того, чтобы это сделать, нужно сначала войти на форум.",
-        "You must be logged-in to do that.",
-        "You must be logged in to do that.",
-        "הינך נדרש להתחבר כדי לבצע פעולה זו.",
-        "برای انجام این کار باید به انجمن ورود کنید",
-        "memberHeader-content",
-        "profilePage",
-        "Du musst eingeloggt sein, um das zu tun.",
-        "Dazu muss man eingeloggt sein."
-      ],
-      "absence": [
-        "The requested page could not be found.",
-        "The specified member cannot be found. Please enter a member",
-        "Указанный пользователь не найден. Пожалуйста, введите другое имя.",
-        "Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
-        "Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
-        "Das angegebene Mitglied kann nicht gefunden werden. Bitte gib"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "discussion",
-        "forum",
-        "music"
-      ],
-      "engine": "XenForo",
-      "source": "maigret",
-      "upstream_name": "OurDJTalk"
-    },
     "ourfreedombook": {
       "url": "https://www.ourfreedombook.com/{}",
       "check_type": "message",
@@ -118810,7 +118531,10 @@
         "sharing"
       ],
       "source": "maigret",
-      "upstream_name": "Pexels"
+      "upstream_name": "Pexels",
+      "aliases": [
+        "aliens-eye:pexels"
+      ]
     },
     "pgpru": {
       "url": "http://www.pgpru.com/proekt/poljzovateli?profile={}",
@@ -121776,7 +121500,10 @@
         "de"
       ],
       "source": "maigret",
-      "upstream_name": "Pr0gramm"
+      "upstream_name": "Pr0gramm",
+      "aliases": [
+        "aliens-eye:pr0gramm"
+      ]
     },
     "precice.discourse.group": {
       "url": "https://precice.discourse.group/u/{}",
@@ -122257,13 +121984,10 @@
       "upstream_name": "ProductHunt",
       "also_in": [
         "aliens-eye"
+      ],
+      "aliases": [
+        "producthunt.collections"
       ]
-    },
-    "producthunt.collections": {
-      "url": "https://www.producthunt.com/@{}/collections",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "producthunt.collections"
     },
     "profe.social": {
       "url": "https://profe.social/users/{}/",
@@ -124596,27 +124320,6 @@
       "source": "maigret",
       "upstream_name": "Rappad"
     },
-    "rarible": {
-      "url": "https://rarible.com/{}",
-      "probe_url": "https://rarible.com/marketplace/api/v4/urls/{}",
-      "check_type": "message",
-      "presence": [
-        "\"type\":\"USER\""
-      ],
-      "absence": [
-        "Page Not Found"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "crypto",
-        "nft"
-      ],
-      "source": "maigret",
-      "upstream_name": "Rarible",
-      "also_in": [
-        "aliens-eye"
-      ]
-    },
     "rasa": {
       "url": "https://forum.rasa.com/u/{}",
       "probe_url": "https://forum.rasa.com/u/{}.json",
@@ -125156,24 +124859,10 @@
       ],
       "disabled": true,
       "source": "maigret",
-      "upstream_name": "Realmeye"
-    },
-    "realmeye-graveyard": {
-      "url": "https://www.realmeye.com/graveyard-of-player/{}",
-      "check_type": "message",
-      "presence": [
-        "entity-name"
-      ],
-      "absence": [
-        "player-not-found"
-      ],
-      "follow_redirects": true,
-      "username_regex": "^[a-zA-Z]+$",
-      "tags": [
-        "gaming"
-      ],
-      "source": "maigret",
-      "upstream_name": "Realmeye-graveyard"
+      "upstream_name": "Realmeye",
+      "aliases": [
+        "realmeye-graveyard"
+      ]
     },
     "realmuscleforum.com": {
       "url": "https://realmuscleforum.com/members/?username={}",
@@ -127648,7 +127337,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "Ruby-forum"
+      "upstream_name": "Ruby-forum",
+      "aliases": [
+        "ruby forums"
+      ]
     },
     "ruby.dating": {
       "url": "https://ruby.dating/en/users/{}",
@@ -127783,22 +127475,6 @@
       "source": "maigret",
       "upstream_name": "run-log.com",
       "disabled": true
-    },
-    "runescape": {
-      "url": "https://apps.runescape.com/runemetrics/profile/profile?user={}",
-      "check_type": "message",
-      "presence": [
-        "loggedIn"
-      ],
-      "absence": [
-        "{\"error\":\"NO_PROFILE\",\"loggedIn\":\"false\"}"
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "gaming"
-      ],
-      "source": "maigret",
-      "upstream_name": "Runescape"
     },
     "runescape.wiki": {
       "url": "https://runescape.wiki/wiki/User:{}",
@@ -134513,7 +134189,10 @@
         "coding"
       ],
       "source": "maigret",
-      "upstream_name": "SourceForge"
+      "upstream_name": "SourceForge",
+      "aliases": [
+        "aliens-eye:sourceforge"
+      ]
     },
     "sourceruns": {
       "url": "https://forums.sourceruns.org//u/{}",
@@ -135015,13 +134694,10 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "Speedrun.com"
-    },
-    "speedsolving": {
-      "url": "https://www.speedsolving.com/members/{}/",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "speedsolving"
+      "upstream_name": "Speedrun.com",
+      "aliases": [
+        "aliens-eye:speedrun.com"
+      ]
     },
     "speedsolving.com": {
       "url": "https://speedsolving.com/members/?username={}",
@@ -135053,7 +134729,10 @@
       ],
       "engine": "XenForo",
       "source": "maigret",
-      "upstream_name": "speedsolving.com"
+      "upstream_name": "speedsolving.com",
+      "aliases": [
+        "speedsolving"
+      ]
     },
     "spells8": {
       "url": "https://forum.spells8.com/u/{}",
@@ -136036,25 +135715,18 @@
       "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
+        "discussion",
+        "forum",
         "gaming"
       ],
       "source": "maigret",
       "upstream_name": "Star Citizen",
       "also_in": [
         "aliens-eye"
-      ]
-    },
-    "star citizens community": {
-      "url": "https://robertsspaceindustries.com/community-hub/user/{}",
-      "check_type": "status_code",
-      "follow_redirects": true,
-      "tags": [
-        "discussion",
-        "forum",
-        "gaming"
       ],
-      "source": "maigret",
-      "upstream_name": "Star Citizens Community"
+      "aliases": [
+        "star citizens community"
+      ]
     },
     "star-citizen.wiki": {
       "url": "https://star-citizen.wiki/User:{}",
@@ -137449,7 +137121,10 @@
       ],
       "engine": "DiscourseJson",
       "source": "maigret",
-      "upstream_name": "SublimeForum"
+      "upstream_name": "SublimeForum",
+      "aliases": [
+        "forum.sublimetext.com"
+      ]
     },
     "substack": {
       "url": "https://substack.com/@{}",
@@ -140710,7 +140385,10 @@
         "gaming"
       ],
       "source": "maigret",
-      "upstream_name": "Tetr.io"
+      "upstream_name": "Tetr.io",
+      "aliases": [
+        "aliens-eye:tetr.io"
+      ]
     },
     "tetris.wiki": {
       "url": "https://tetris.wiki/User:{}",
@@ -144983,7 +144661,10 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Tumblr"
+      "upstream_name": "Tumblr",
+      "aliases": [
+        "aliens-eye:tumblr"
+      ]
     },
     "tuna": {
       "url": "https://tuna.voicemod.net/user/{}",
@@ -159080,25 +158761,6 @@
       "source": "maigret",
       "upstream_name": "wikipedalia.com"
     },
-    "wikipedia": {
-      "url": "https://en.wikipedia.org/wiki/User:{}",
-      "probe_url": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={}&usprop=cancreate&formatversion=2",
-      "check_type": "message",
-      "presence": [
-        "\"userid\""
-      ],
-      "absence": [
-        "\"missing\""
-      ],
-      "follow_redirects": true,
-      "tags": [
-        "education",
-        "sharing",
-        "wiki"
-      ],
-      "source": "maigret",
-      "upstream_name": "Wikipedia"
-    },
     "wikirby.com": {
       "url": "https://wikirby.com/wiki/User:{}",
       "probe_url": "https://wikirby.com/w/api.php?action=query&list=users&ususers={}&usprop=editcount|registration|groups|gender&format=json",
@@ -161808,7 +161470,10 @@
         "writing"
       ],
       "source": "maigret",
-      "upstream_name": "Xanga"
+      "upstream_name": "Xanga",
+      "aliases": [
+        "aliens-eye:xanga"
+      ]
     },
     "xbox gamertag": {
       "url": "https://xboxgamertag.com/search/{}",
@@ -163298,30 +162963,6 @@
       "upstream_name": "YouPorn",
       "disabled": true
     },
-    "youtube": {
-      "url": "https://www.youtube.com/@{}/about",
-      "check_type": "message",
-      "presence": [
-        "visitorData",
-        "userAgent"
-      ],
-      "absence": [
-        "404 Not Found"
-      ],
-      "headers": {
-        "User-Agent": "curl/8.6.0",
-        "Accept": "*/*"
-      },
-      "follow_redirects": true,
-      "username_regex": "^[^\\/]+$",
-      "tags": [
-        "social",
-        "streaming",
-        "video"
-      ],
-      "source": "maigret",
-      "upstream_name": "YouTube"
-    },
     "youtube channel": {
       "url": "https://www.youtube.com/c/{}",
       "follow_redirects": true,
@@ -164092,7 +163733,10 @@
         "forum"
       ],
       "source": "maigret",
-      "upstream_name": "Zhihu"
+      "upstream_name": "Zhihu",
+      "aliases": [
+        "aliens-eye:zhihu"
+      ]
     },
     "zhyk": {
       "url": "https://zhyk.ru/member.php?username={}",

@@ -86,7 +86,7 @@ def build_server(sites: str | None = None, no_ml: bool = False):
         include_maybe: bool = False,
         limit: int = 200,
     ) -> dict[str, Any]:
-        """Find the profiles a username has across 7,700+ sites.
+        """Find the profiles a username has across 7,600+ sites.
 
         A scan of every site takes several minutes; name the sites when only a few
         matter. Returns the profiles found, most certain first, the counts, and

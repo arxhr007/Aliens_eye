@@ -392,3 +392,28 @@ def test_the_landing_address_ignores_scheme_www_query_and_case():
     assert landing("http://[broken") == ""
     with pytest.raises(CatalogError):
         SiteDefinition.from_dict("x", {"url": "https://a.example/{}", "missing_url": 5})
+
+
+def test_the_default_catalog_lists_an_account_once():
+    """``/u/{}`` and ``/u/{}/summary`` are one account: two hits would count it twice."""
+    import re
+
+    from aliens_eye import api
+
+    pages = "summary|about|profile|projects|albums|community|files|collections|competitions|datasets|notebooks|tv"
+    seen = {}
+    for name, url in api.load_sites(catalog="extended").items():
+        address = re.sub(r"(?<!:)//+", "/", canonical_template(url).lstrip("/"))
+        address = re.sub(rf"\{{\}}/(?:{pages})$", "{}", address)
+        assert address not in seen, (name, seen[address])
+        seen[address] = name
+
+
+def test_a_merged_entry_is_still_found_by_its_old_name():
+    from aliens_eye import api
+    from aliens_eye.core.scanner import filter_sites
+
+    catalog = api.load_sites(catalog="extended")
+    for old, kept in (("icons8 community", "community.icons8.com"), ("github.sponsors", "github")):
+        assert old not in catalog
+        assert kept in filter_sites(catalog, [old])
