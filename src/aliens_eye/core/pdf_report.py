@@ -25,7 +25,7 @@ from reportlab.platypus import (
 )
 
 from .expand import describe_lead
-from .explain import is_blocked_result
+from .explain import SHOWN_ORDER, shown_status
 from .profile import details_line
 
 _MAX_AVATARS = 40
@@ -69,7 +69,7 @@ def write_pdf(path: str | Path, results_data: dict[str, Any]) -> None:
         ]
         if not hits:
             continue
-        hits.sort(key=lambda kv: (kv[1].get("status") != "Found", is_blocked_result(kv[1]), -kv[1].get("confidence", 0)))
+        hits.sort(key=lambda kv: (SHOWN_ORDER.get(shown_status(kv[1]), 9), -kv[1].get("confidence", 0)))
         story.append(Paragraph(f"@{variation}", styles["Heading2"]))
 
         data = [["", "Site", "Status", "Conf", "Name / Bio", "URL"]]
@@ -92,7 +92,7 @@ def write_pdf(path: str | Path, results_data: dict[str, Any]) -> None:
             )
             url = Paragraph(_x(info.get("url", "")), styles["BodyText"])
             data.append([
-                img_cell, site, "Blocked" if is_blocked_result(info) else info.get("status", ""),
+                img_cell, site, shown_status(info),
                 f"{info.get('confidence', 0)}%", name_bio, url,
             ])
 

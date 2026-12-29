@@ -11,7 +11,7 @@ from rich.prompt import Prompt
 from rich.text import Text
 
 from aliens_eye.core.expand import describe_lead, report_leads
-from aliens_eye.core.explain import explanation_lines, is_blocked_result
+from aliens_eye.core.explain import SHOWN_ORDER, count_shown, explanation_lines, shown_status
 from aliens_eye.core.profile import DETAIL_FIELDS, details_line
 from aliens_eye.core.report import ReportError, load_report
 from aliens_eye.utils.console import ScanView, build_results_table, get_console, render_explanations
@@ -50,9 +50,33 @@ def _profile(info: dict[str, Any]) -> dict[str, Any]:
 _REPORTED_STATUSES = {"Found", "Maybe"}
 
 
-def _shown_status(info: dict[str, Any]) -> str:
-    """The status as people read it: a Maybe from a site that refused to answer is "Blocked"."""
-    return "Blocked" if is_blocked_result(info) else str(info.get("status", ""))
+def _brief_analysis(result: dict[str, Any]) -> dict[str, Any]:
+    """What is kept of a result nobody reads line by line: the verdict's reason and checks.
+
+    A full scan has thousands of Not Found, Blocked and failed sites. Their page
+    features and signals made up most of a report of some sixty megabytes.
+    """
+    analysis = result.get("ai_analysis") or {}
+    brief = {key: analysis[key] for key in ("error", "method") if analysis.get(key)}
+    rule = {key: value for key, value in (analysis.get("rule") or {}).items() if value and key not in {"source", "engine"}}
+    if rule:
+        brief["rule"] = rule
+    explanation = analysis.get("explanation")
+    if explanation:
+        brief["explanation"] = {
+            **{key: explanation[key] for key in ("schema_version", "summary", "reason_codes", "final") if key in explanation},
+            "checks": {
+                name: {key: value for key, value in check.items() if value is not None and key != "source"}
+                for name, check in (explanation.get("checks") or {}).items()
+                if check.get("outcome") not in {"not_run", "disabled"}
+            },
+        }
+    return brief
+
+
+def _clear_maybes(scan_info: dict[str, Any]) -> int:
+    """The Maybes worth opening by hand, without the sites that say nothing either way."""
+    return scan_info.get("maybe", 0) - scan_info.get("blocked", 0) - scan_info.get("undecided", 0)
 
 
 class ResultsExporter:
@@ -99,7 +123,7 @@ class ResultsExporter:
         if "json" in formats or "all" in formats:
             json_path = self.output_dir / f"{stem}.json"
             with json_path.open("w", encoding="utf-8") as handle:
-                json.dump(results_data, handle, indent=4)
+                json.dump(results_data, handle, indent=1)
             written.append(json_path)
 
         if "csv" in formats or "all" in formats:
@@ -160,6 +184,11 @@ class ResultsExporter:
         timestamp: str,
         followed: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
+        def analysis(result: dict[str, Any]) -> dict[str, Any]:
+            if self.explain or shown_status(result) in {"Found", "Maybe", "Can't tell"}:
+                return result.get("ai_analysis", {})
+            return _brief_analysis(result)
+
         variations_data: dict[str, Any] = {}
         scan_summary = {
             "base_username": base_username,
@@ -173,6 +202,7 @@ class ResultsExporter:
         high_confidence_matches: dict[str, int] = {}
 
         for username, results in all_results.items():
+            shown = count_shown(results)
             found_counts[username] = sum(1 for r in results if r["status"] == "Found")
             high_confidence_matches[username] = sum(
                 1
@@ -185,8 +215,10 @@ class ResultsExporter:
                     "sites_scanned": len(results),
                     "found": found_counts[username],
                     "maybe": sum(1 for r in results if r["status"] == "Maybe"),
-                    # How many of those Maybe results are sites that refused to answer.
-                    "blocked": sum(map(is_blocked_result, results)),
+                    # How many of those Maybe results are sites that refused to
+                    # answer, and sites that answer a made-up name the same way.
+                    "blocked": shown["Blocked"],
+                    "undecided": shown["Can't tell"],
                     "not_found": sum(
                         1 for r in results if r["status"] == "Not Found"
                     ),
@@ -206,7 +238,7 @@ class ResultsExporter:
                         "final_url": r.get("final_url", ""),
                         "response_time": r["response_time"],
                         "confidence": r.get("confidence", 0),
-                        "ai_analysis": r.get("ai_analysis", {}),
+                        "ai_analysis": analysis(r),
                     }
                     for r in results
                     if not self.only_found or r["status"] in _REPORTED_STATUSES
@@ -296,7 +328,7 @@ class ResultsExporter:
                 explanation = "<br>".join(_esc(line) for line in explanation_lines(info))
                 rows.append(
                     f"<tr><td>{_esc(variation)}</td><td>{_esc(site)}</td>"
-                    f"<td>{_esc(_shown_status(info))}</td>"
+                    f"<td>{_esc(shown_status(info))}</td>"
                     f"<td>{_esc(str(info.get('confidence',0)))}</td>"
                     f"<td>{_esc(str(info.get('code',0)))}</td>"
                     f"<td><a href='{_esc(url, quote=True)}'>{_esc(url)}</a></td>"
@@ -403,7 +435,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 [
                     f"## `{variation}`",
                     "",
-                    f"Found: {info.get('found', 0)} | Maybe: {info.get('maybe', 0) - info.get('blocked', 0)} | "
+                    f"Found: {info.get('found', 0)} | Maybe: {_clear_maybes(info)} | "
+                    f"Can't tell: {info.get('undecided', 0)} | "
                     f"Blocked: {info.get('blocked', 0)} | "
                     f"Not Found: {info.get('not_found', 0)} | Errors: {info.get('errors', 0)}",
                     "",
@@ -414,7 +447,7 @@ th {{ background-color: #f2f2f2; text-align: left; }}
             sites = sorted(
                 data.get("sites", {}).items(),
                 key=lambda item: (
-                    {"Found": 0, "Maybe": 1, "Blocked": 2}.get(_shown_status(item[1]), 3),
+                    SHOWN_ORDER.get(shown_status(item[1]), 9),
                     -item[1].get("confidence", 0),
                 ),
             )
@@ -431,7 +464,7 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 bio = _md_cell(profile.get("bio", ""))
                 details = _md_cell(details_line(profile, "; "))
                 lines.append(
-                    f"| {site} | {_shown_status(site_info)} | {site_info.get('confidence', 0)}% | "
+                    f"| {site} | {shown_status(site_info)} | {site_info.get('confidence', 0)}% | "
                     f"{site_info.get('code', 0)} | {name} | {bio} | {details} | {site_info.get('url', '')} |"
                 )
             lines.append("")
@@ -610,7 +643,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
         scan_info = variation_data.get("scan_info", {})
         body = (
             f"[bold green]Found: {scan_info.get('found', 0)}[/bold green]   "
-            f"[yellow]Maybe: {scan_info.get('maybe', 0) - scan_info.get('blocked', 0)}[/yellow]   "
+            f"[yellow]Maybe: {_clear_maybes(scan_info)}[/yellow]   "
+            f"[dim]Can't tell: {scan_info.get('undecided', 0)}[/dim]   "
             f"[dim]Blocked: {scan_info.get('blocked', 0)}[/dim]   "
             f"[red]Not Found: {scan_info.get('not_found', 0)}[/red]   "
             f"[dim]Errors: {scan_info.get('errors', 0)}[/dim]"

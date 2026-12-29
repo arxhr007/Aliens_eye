@@ -9,7 +9,7 @@
 <h1 align="center">AI-OSINT Username Scanner</h1>
 
 <h3 align="center">Advanced AI-Powered Social Media Username Finder</h3>
-<h4 align="center">Scan 7,900+ platforms with ML-blended detection</h4>
+<h4 align="center">Scan 8,000+ platforms with ML-blended detection</h4>
 
 <p align="center">
 <a href="https://pypi.org/project/aliens-eye/"><img alt="PyPI" src="https://img.shields.io/pypi/v/aliens-eye?style=for-the-badge&color=blue"></a>
@@ -50,7 +50,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 
 ## Highlights
 
-- **7,900+ platforms** scanned asynchronously by default (`--catalog standard` for the quicker 780+ original list)
+- **8,000+ platforms** scanned asynchronously by default (`--catalog standard` for the quicker 760+ original list)
 - **ML + heuristic detection** — a trained model blended with 30 structural signals (HTTP status, DOM shape, keywords, fingerprints) instead of naive status-code checks
 - **Profile extraction** — display name, bio, and avatar pulled from each hit (OpenGraph / JSON-LD / per-site CSS)
 - **Cross-site correlation** — cluster profiles that look like the same person by avatar hash, bio, shared links, and name (`--correlate`)
@@ -65,7 +65,7 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **Proxy & Tor support** — `--proxy socks5://...` or just `--tor`
 - **Site filtering** — `--site github,reddit`, `--exclude-site`, `--no-nsfw`, plus drop-in `sites.d/` plugin site maps
 - **A second opinion on every Found** — the site is also asked for a username that cannot exist; if it shows the same page, the hit is downgraded to Maybe
-- **Blocked is not Maybe** — sites that refused to answer are counted apart from the unclear pages worth opening by hand
+- **A Maybe is worth opening** — sites that refused to answer (Blocked) and sites that answer a made-up name the same way (Can't tell) are counted apart from the unclear pages worth a look
 - **Calibrated self-check** — `aliens_eye selfcheck` reports precision / recall / F1 / FPR per site
 - **Reproducible evaluation** — record a frozen response corpus once, then replay it for identical metrics run to run (`aliens_eye corpus record` / `selfcheck --corpus`)
 - **Ablations** — `aliens_eye eval ablate` scores detector configurations with bootstrap confidence intervals
@@ -161,7 +161,7 @@ aliens_eye username --json-stdout | jq '.variations[].sites | to_entries[] | sel
 # Only Found/Maybe sites in the report (the counts still cover every site scanned)
 aliens_eye username --json-stdout --only-found
 
-# List the sites that gave no clear answer too (reports always contain them)
+# List the unclear sites too: Maybe, Can't tell and Blocked (reports always contain them)
 aliens_eye username --show-maybe
 
 # View results from a previous scan
@@ -382,7 +382,7 @@ Aliens Eye merges a JSON config file with CLI flags (CLI wins). Search order wit
 
 Results are saved with timestamped filenames:
 
-- `username_level_YYYYMMDD_HHMMSS.json` — full detail including per-site feature analysis
+- `username_level_YYYYMMDD_HHMMSS.json` — full detail including the page evidence behind each Found and Maybe; the other sites keep their verdict, reason and checks (`--explain` keeps the evidence of all)
 - `.csv` — flat rows for spreadsheets
 - `.html` — styled standalone report
 - `.md` — Markdown summary of Found/Maybe hits

@@ -305,7 +305,7 @@ def test_packaged_extended_catalog_has_provenance_and_unique_templates():
 
     standard = api.load_sites(catalog="standard")
     extended = api.load_sites(catalog="extended")
-    assert len(standard) == 787
+    assert len(standard) == 764
     assert len(extended) > 7500
     assert isinstance(extended, SiteCatalog)
     identities = [canonical_template(site.url) for site in extended.definitions.values()]

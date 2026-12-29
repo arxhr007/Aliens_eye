@@ -86,7 +86,7 @@ def build_server(sites: str | None = None, no_ml: bool = False):
         include_maybe: bool = False,
         limit: int = 200,
     ) -> dict[str, Any]:
-        """Find the profiles a username has across 7,600+ sites.
+        """Find the profiles a username has across 8,000+ sites.
 
         A scan of every site takes several minutes; name the sites when only a few
         matter. Returns the profiles found, most certain first, the counts, and
@@ -94,7 +94,7 @@ def build_server(sites: str | None = None, no_ml: bool = False):
 
         level: basic (the name as given), intermediate or advanced (also variations; slow).
         sites_like: scan only sites whose name contains one of these, e.g. ["github", "reddit"].
-        include_maybe: also list sites that gave no clear answer.
+        include_maybe: also list the unclear pages worth opening by hand.
         limit: most profiles to list.
         """
         from aliens_eye.core.report import summarize_report

@@ -32,16 +32,35 @@ _REASONS = {
 _REFUSALS = {"bot_wall", "http_unavailable", "sign_in_required", "site_error"}
 
 
-def is_blocked_result(result: dict[str, Any]) -> bool:
-    """Whether a Maybe only means the site refused to show the page.
+def shown_status(result: dict[str, Any]) -> str:
+    """The status as people read it, with the Maybes that say nothing told apart.
 
-    Such a site says nothing about the account, so it is counted apart from the
-    pages that came through and are worth opening by hand.
+    "Blocked" is a site that refused to show the page. "Can't tell" is a site
+    that answers a made-up username the same way. Neither says anything about
+    the account; what is left as Maybe is worth opening by hand.
     """
-    if result.get("status") != "Maybe":
-        return False
+    status = str(result.get("status", ""))
+    if status != "Maybe":
+        return status
     final = ((result.get("ai_analysis") or {}).get("explanation") or {}).get("final") or {}
-    return final.get("override_reason") in _REFUSALS
+    if final.get("override_reason") in _REFUSALS:
+        return "Blocked"
+    if final.get("undecided") or final.get("override_reason") == "same_as_control":
+        return "Can't tell"
+    return "Maybe"
+
+
+#: The order results are listed in, best first.
+SHOWN_ORDER = {"Found": 0, "Maybe": 1, "Can't tell": 2, "Blocked": 3, "Not Found": 4}
+
+
+def count_shown(results) -> dict[str, int]:
+    """How many results there are of each shown status; 0 for one that has none."""
+    counts = dict.fromkeys(SHOWN_ORDER, 0)
+    for result in results:
+        status = shown_status(result)
+        counts[status] = counts.get(status, 0) + 1
+    return counts
 
 
 _SIGNALS = {

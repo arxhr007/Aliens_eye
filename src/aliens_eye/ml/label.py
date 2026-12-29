@@ -67,7 +67,7 @@ async def label_report(args) -> None:
         rows.append(vectorize_features(features) + [float(label)])
 
     if not rows:
-        console.print("[dim]No labels recorded.[/dim]")
+        console.print("[dim]No labels recorded. A report keeps page features only for Found and Maybe, unless the scan ran with --explain.[/dim]")
         return
 
     write_rows(Path(args.out), rows, append=True)

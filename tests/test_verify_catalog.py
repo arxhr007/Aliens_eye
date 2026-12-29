@@ -124,3 +124,37 @@ def test_the_benchmark_lists_every_changed_verdict():
     after = {"a": {"known": {"status": "Found"}, "made_up": {"status": "Maybe"}}, "b": {"known": {"status": "Found"}}}
     assert bench.compare(before, after) == {"known": {"Maybe -> Found": ["a"]}, "made_up": {}}
     assert bench.summarise(after)["known"] == {"Found": 2}
+
+
+def test_sites_unclear_for_a_made_up_name_are_marked(tmp_path, monkeypatch, verify):
+    from aliens_eye.core import scanner
+    from aliens_eye.core.sites import SiteCatalog, SiteDefinition
+
+    sites = {n: {"url": f"https://{n}.example/{{}}", "check_type": "status_code"} for n in ("clear", "vague", "walled", "unseen")}
+    sites["clear"]["undecided"] = sites["unseen"]["undecided"] = True
+    data = tmp_path / "src" / "aliens_eye" / "data"
+    data.mkdir(parents=True)
+    (tmp_path / "scripts").mkdir()
+    for name, content in (("extended_sites.json", sites), ("community_sites.json", {})):
+        (data / name).write_text(json.dumps({"schema_version": 1, "sites": content}), encoding="utf-8")
+    monkeypatch.setattr(verify, "__file__", str(tmp_path / "scripts" / "verify_catalog.py"))
+    catalog = SiteCatalog({n: SiteDefinition.from_dict(n, d) for n, d in sites.items()})
+    monkeypatch.setattr(scanner, "load_sites_data", lambda **_: catalog)
+
+    def result(status, **final):
+        return {"status": status, "ai_analysis": {"explanation": {"final": final}}}
+
+    report = tmp_path / "made_up.json"
+    report.write_text(json.dumps({"variations": {"qzx": {"sites": {
+        "clear": result("Not Found"), "vague": result("Maybe"), "walled": result("Maybe", override_reason="bot_wall"),
+        "unseen": result("Timeout"),
+    }}}}), encoding="utf-8")
+
+    def flags():
+        packaged = json.loads((data / "extended_sites.json").read_text("utf-8"))["sites"]
+        return {n for n, site in packaged.items() if site.get("undecided")}
+
+    verify.main(["undecided", str(report)])
+    assert flags() == {"clear", "unseen"}, "a dry run changes nothing"
+    verify.main(["undecided", str(report), "--write"])
+    assert flags() == {"vague", "unseen"}

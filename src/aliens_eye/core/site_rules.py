@@ -112,30 +112,33 @@ def _json_records(content: str):
             pending.extend((value, depth + 1) for value in item.values() if isinstance(value, (dict, list)))
 
 
-def json_names_another_user(content: str, username: str) -> bool:
-    """True when a JSON answer carries handles and none of them is ``username``.
+def json_names_another_user(content: str, *names: str) -> bool:
+    """True when a JSON answer carries handles and none of them is one of ``names``.
 
     A search or lookup endpoint can answer with the closest account instead of
     the requested one; such an answer matches the site's presence marker while
     describing somebody else.
     """
-    wanted, seen = _handle(username), False
+    wanted, seen = set(map(_handle, names)), False
     for record in _json_records(content):
         for key in HANDLE_KEYS:
             value = record.get(key)
             if isinstance(value, str) and value.strip():
-                if _handle(value) == wanted:
+                if _handle(value) in wanted:
                     return False
                 seen = True
     return seen
 
 
-def json_profile(content: str, username: str, url: str) -> dict | None:
-    """The user ``username`` as a JSON answer describes them, or None if it names nobody so called."""
-    wanted = _handle(username)
+def json_profile(content: str, username: str, url: str, also: tuple[str, ...] = ()) -> dict | None:
+    """The user ``username`` as a JSON answer describes them, or None if it names nobody so called.
+
+    ``also`` holds other names the site has for the account (``SiteDefinition.account_names``).
+    """
+    wanted = {_handle(name) for name in (username, *also)}
 
     def named(record: dict, keys) -> bool:
-        return any(isinstance(record.get(key), str) and _handle(record[key]) == wanted for key in keys)
+        return any(isinstance(record.get(key), str) and _handle(record[key]) in wanted for key in keys)
 
     records = list(_json_records(content))
     # An object found by its handle is the user. One found by a name may be
@@ -302,6 +305,10 @@ async def _fetch(scanner, site: SiteDefinition, session, url, config, rate_limit
     return rendered
 
 
+#: Seconds before a site marked ``ask_twice`` is asked again.
+SECOND_ASK_DELAY = 1.5
+
+
 async def scan_defined_site(scanner, site: SiteDefinition, username, session, rate_limiter) -> dict:
     from .scanner import _looks_like_bot_wall
 
@@ -341,6 +348,12 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
             analysis["error"], reason = response.error, "fetch_error"
         else:
             evidence = rule_evidence(site, response)
+            if site.ask_twice and evidence["reason"] == "absence_marker":
+                await asyncio.sleep(SECOND_ASK_DELAY)
+                again = await _fetch(scanner, site, session, request.url, config, rate_limiter, checks["browser"])
+                if not again.error:
+                    response, evidence = again, rule_evidence(site, again)
+                    checks["http"]["code"] = response.status
             analysis["rule"] = evidence
             checks["site_rule"] = {"outcome": evidence["reason"], "source": site.source}
             content_type = next((v for k, v in response.headers.items() if k.lower() == "content-type"), "")
@@ -348,10 +361,11 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
             analysis["model_applicable"] = not is_json
             signals, features = {}, {}
             if is_json:
-                profile = json_profile(response.content, username, profile_url)
+                names = site.account_names(username)
+                profile = json_profile(response.content, username, profile_url, names)
                 signals["profile"] = profile or {}
                 status, confidence = "Maybe", 50
-                if evidence["verdict"] == "Found" and (profile or not json_names_another_user(response.content, username)):
+                if evidence["verdict"] == "Found" and (profile or not json_names_another_user(response.content, *names)):
                     # The answer names the username, or the site's own marker for
                     # an existing account matched: either is the site saying yes.
                     # A bare status code is thinner, and needs the control's "no".
@@ -464,7 +478,10 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         # wiki shows both an account without a user page and an
                         # unknown name the same "no such page" text.
                         refused = control.status in GONE_CODES and 200 <= response.status < 300
-                        outcome = "different" if refused else compared()
+                        # So is its "no such user" text on one page and not on the
+                        # other, however alike the rest of the two pages is.
+                        told = control_evidence["reason"] == "absence_marker" and evidence["verdict"] == "Found"
+                        outcome = "different" if refused or told else compared()
                     elif control_evidence["verdict"] == "Found":
                         outcome = "same"
                     elif (
@@ -516,6 +533,8 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
         status, confidence, code=response.status if response else 0,
         detector=details, initial=initial, checks=checks, features=analysis.get("features"), reason=reason,
     )
+    if site.undecided and status == "Maybe":
+        analysis["explanation"]["final"]["undecided"] = True
     return {
         "site": site.name, "url": profile_url,
         "final_url": profile_url if site.probe_url else (response.final_url if response else profile_url),

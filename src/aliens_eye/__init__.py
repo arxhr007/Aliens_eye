@@ -1,3 +1,3 @@
 """Aliens Eye - AI-powered OSINT username scanner."""
 
-__version__ = "2.17.0"
+__version__ = "2.18.0"

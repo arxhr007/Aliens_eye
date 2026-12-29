@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.18.0 (2026-12-30)
+
+### Added
+- 443 more sites: forums and Misskey, Mastodon, Lemmy and PeerTube servers. Each one was checked live:
+  its real members are found and made-up names are not.
+- "Can't tell": sites that answer a made-up name as unclearly as a real one are counted apart
+  from Maybe, in the terminal and in Markdown, HTML and PDF reports. What is left as Maybe is
+  worth opening by hand. JSON and CSV keep `Maybe` as their status; `scan_info` has a new
+  `undecided` count, which is part of `maybe`. `scripts/verify_catalog.py undecided` learns
+  these sites from full scans of made-up names.
+
+### Changed
+- A saved report keeps the page evidence of Found and Maybe results only; the other sites keep
+  their verdict, its reason and the checks. `--explain` keeps everything, which `label --band all`
+  needs.
+- One account is listed once: 49 entries that led to an account already listed under another
+  address are merged into it (Twitch, Gitea, Substack, Flipboard, Designspiration, SourceHut,
+  Dribbble, the Envato markets and others). `--site` still accepts the old names.
+- 192 sites that no longer answer are off. They failed in four full scans and two later
+  checks; where a site only timed out, servers in other countries could not reach it either.
+  12 more are off because their profile addresses now lead to an unrelated page.
+- 21 entries that are not profile pages are off, among them Google+, App Store Connect, Spotify
+  shows, npm packages, Steam and Flickr groups, and searches for paper authors. So is a lookup
+  that reported whether a name appears in stolen data, which is not an account.
+
+### Fixed
+- Bluesky accounts are Found. Its answer names the full handle, `name.bsky.social`, which was
+  taken for somebody else.
+- Twitch no longer misses real channels. It answers the first request for a channel it has not
+  looked up lately as if there were none; such a site is now asked a second time.
+- Dribbble's profile pages are back.
+- A site's own "no such user" text on the made-up name's page, and not on this one, now settles
+  the matter even when the rest of the two pages is alike (Proza.ru, Stihi.ru, Paltalk).
+
 ## 2.17.0 (2026-12-30)
 
 - 263 more sites, for 7,906 in all. 165 are active Mastodon servers; the rest are

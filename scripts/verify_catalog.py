@@ -415,6 +415,51 @@ def landings(args, log) -> None:
         print(json.dumps(learned, indent=1, ensure_ascii=False))
 
 
+def undecided(args, log) -> None:
+    """Record ``undecided`` from full scans of made-up usernames.
+
+    A site that ends as Maybe for a name nobody has says nothing when it ends as
+    Maybe for a real one. Sites that refused to answer are left out: they are
+    reported as Blocked. Every flag is worked out anew for the sites in the reports.
+    """
+    from aliens_eye.core.explain import shown_status
+    from aliens_eye.core.scanner import load_sites_data
+    from aliens_eye.core.sites import canonical_template
+
+    catalog = load_sites_data(catalog="extended")
+    names = {alias: name for name, site in catalog.definitions.items() for alias in site.aliases}
+    names.update({name: name for name in catalog})
+    seen, unclear = set(), set()
+    for path in args.reports:
+        for scan in json.loads(Path(path).read_text("utf-8"))["variations"].values():
+            for name, result in scan["sites"].items():
+                if name in names:
+                    identity = canonical_template(catalog.definitions[names[name]].url)
+                    if result["status"] == "Found":
+                        log.warning("%s reports a made-up name as Found", name)
+                    if result["status"] in {"Found", "Maybe", "Not Found"} and shown_status(result) != "Blocked":
+                        seen.add(identity)
+                    if shown_status(result) in {"Maybe", "Can't tell"}:
+                        unclear.add(identity)
+    data = Path(__file__).resolve().parents[1] / "src" / "aliens_eye" / "data"
+    changes = Counter()
+    for name in ("extended_sites.json", "community_sites.json"):
+        path = data / name
+        packaged = json.loads(path.read_text("utf-8"))
+        for site in packaged["sites"].values():
+            identity = canonical_template(site["url"])
+            if site.get("disabled") or identity not in seen or bool(site.get("undecided")) == (identity in unclear):
+                continue
+            changes["added" if identity in unclear else "removed"] += 1
+            if identity in unclear:
+                site["undecided"] = True
+            else:
+                del site["undecided"]
+        if args.write:
+            path.write_text(json.dumps(packaged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({"sites": len(unclear), "changed": dict(changes), "written": bool(args.write)}, indent=2))
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="stage", required=True)
@@ -439,6 +484,10 @@ def main(argv: list[str] | None = None) -> None:
     land.add_argument("--corpus", required=True)
     land.add_argument("--write", action="store_true", help="Change the packaged catalogs (default: dry run)")
     land.add_argument("-v", "--verbose", action="store_true")
+    flag = sub.add_parser("undecided", help="Mark sites that end as Maybe for a made-up username")
+    flag.add_argument("reports", nargs="+", help="JSON reports of full scans of made-up usernames")
+    flag.add_argument("--write", action="store_true")
+    flag.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     log = _log(args.verbose)
     if args.stage == "apply":
@@ -446,6 +495,9 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.stage == "landings":
         landings(args, log)
+        return
+    if args.stage == "undecided":
+        undecided(args, log)
         return
     asyncio.run(record(args, log) if args.stage == "record" else report(args, log))
 

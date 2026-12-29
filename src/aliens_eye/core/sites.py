@@ -216,6 +216,13 @@ class SiteDefinition:
     #: The presence markers appear on accounts' pages only, so a match stands
     #: even when the site refuses to answer for a made-up username.
     conclusive: bool = False
+    #: A made-up username ends as Maybe here too, so a Maybe from this site says
+    #: nothing about the account. Learned from full scans of made-up names by
+    #: ``scripts/verify_catalog.py undecided``.
+    undecided: bool = False
+    #: The site answers the first request for a name it has not looked up lately
+    #: with its "no such user" page, whoever it is, so that page is asked for twice.
+    ask_twice: bool = False
 
     @classmethod
     def from_dict(cls, name: str, data: dict[str, Any]) -> SiteDefinition:
@@ -240,7 +247,7 @@ class SiteDefinition:
         if not isinstance(codes, (list, tuple)) or any(type(c) is not int or not 100 <= c < 600 for c in codes):
             raise CatalogError(f"{name}: invalid HTTP status codes")
         values["error_codes"] = tuple(codes)
-        for key in ("follow_redirects", "nsfw", "disabled", "browser_like", "conclusive"):
+        for key in ("follow_redirects", "nsfw", "disabled", "browser_like", "conclusive", "undecided", "ask_twice"):
             if key in values and type(values[key]) is not bool:
                 raise CatalogError(f"{name}: {key} must be boolean")
         for key in ("encoding", "username_regex", "engine", "source", "upstream_name", "missing_url"):
@@ -278,6 +285,17 @@ class SiteDefinition:
 
     def profile_url(self, username: str) -> str:
         return self.url.replace("{}", quote(username, safe=""))
+
+    def account_names(self, username: str) -> tuple[str, ...]:
+        """The username, and the names its addresses give the account.
+
+        A site can call the account something longer than what was typed:
+        ``bsky.app/profile/{}.bsky.social`` answers about ``alice.bsky.social``.
+        """
+        names = [username]
+        for template in filter(None, (self.url, self.probe_url)):
+            names += (part.replace("{}", username) for part in re.findall(r"[^/?=&#]*\{\}[^/?=&#]*", template))
+        return tuple(dict.fromkeys(names))
 
     def request(self, username: str) -> SiteRequest:
         return SiteRequest(

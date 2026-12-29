@@ -724,3 +724,70 @@ async def test_a_conclusive_marker_shown_to_everybody_proves_nothing(tmp_path, l
         tmp_path, logger, page, page, check_type="message", presence=["profile:first_name"], conclusive=True,
     )
     assert result["status"] == "Maybe"
+
+
+async def test_the_missing_user_text_settles_two_otherwise_equal_pages(tmp_path, logger):
+    page = f"<title>Board</title>{SAME_BODY}"
+    result = await titled_site(
+        tmp_path, logger, page, page.replace("sign in", "no such user", 1), check_type="message", absence=["no such user"],
+    )
+    assert result["status"] == "Found"
+
+
+@pytest.mark.parametrize("handle, verdict", [
+    ("alice.example.social", "Found"),      # the account, named the way the address names it
+    ("alice", "Found"),
+    ("bob.example.social", "Maybe"),
+])
+async def test_an_account_may_be_called_what_its_address_says(tmp_path, logger, handle, verdict):
+    site = definition(
+        url="https://example.app/profile/{}.example.social", check_type="status_code", presence=[], absence=[],
+        probe_url="https://api.example/profile?actor={}.example.social",
+    )
+    assert site.account_names("alice") == ("alice", "alice.example.social")
+    scanner = make_scanner(SiteCatalog({site.name: site}), tmp_path, logger)
+
+    async def fetch(session, url, config, limiter, log):
+        if "alice" in url:
+            return fetched(url, json.dumps({"handle": handle}))
+        return fetched(url, '{"error":"not found"}', 404)
+
+    scanner.fetch = fetch
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    assert result["status"] == verdict
+
+
+async def test_a_maybe_on_an_undecided_site_is_marked(tmp_path, logger):
+    page = f"<title>Board</title>{SAME_BODY}"
+    result = await titled_site(tmp_path, logger, page, page, undecided=True)
+    assert result["status"] == "Maybe" and result["ai_analysis"]["explanation"]["final"]["undecided"] is True
+    found = await titled_site(tmp_path, logger, f"<title>Alice | Board</title>{SAME_BODY}", page, undecided=True)
+    assert found["status"] == "Found" and "undecided" not in found["ai_analysis"]["explanation"]["final"]
+
+
+@pytest.mark.parametrize("answers, ask_twice, verdict, asked", [
+    (["missing", "real"], True, "Found", 2),            # looked up only after the first request
+    (["missing", "missing"], True, "Not Found", 2),
+    (["missing", "real"], False, "Not Found", 1),
+    (["real"], True, "Found", 1),                       # nothing to doubt
+])
+async def test_a_hasty_no_such_user_page_is_asked_for_again(
+    tmp_path, logger, monkeypatch, answers, ask_twice, verdict, asked,
+):
+    monkeypatch.setattr("aliens_eye.core.site_rules.SECOND_ASK_DELAY", 0)
+    site = SiteDefinition.from_dict("example", {
+        "url": "https://profiles.example/{}", "check_type": "message", "absence": ["the front page"],
+        "source": "aliens-eye", "ask_twice": ask_twice,
+    })
+    pages = {"real": f"<title>Alice | Site</title>{SAME_BODY}", "missing": f"<title>Site</title>the front page{SAME_BODY}"}
+    scanner, seen = make_scanner(SiteCatalog({site.name: site}), tmp_path, logger), []
+
+    async def fetch(session, url, config, limiter, log):
+        if not url.endswith("/alice"):
+            return fetched(url, pages["missing"], content_type="text/html")
+        seen.append(url)
+        return fetched(url, pages[answers[len(seen) - 1]], content_type="text/html")
+
+    scanner.fetch = fetch
+    result = await scanner._scan_site(site.name, site.url, "alice", None, None)
+    assert (result["status"], len(seen)) == (verdict, asked)

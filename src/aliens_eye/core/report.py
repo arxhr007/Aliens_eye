@@ -99,12 +99,12 @@ def summarize_report(report: dict[str, Any], limit: int = 200, include_maybe: bo
 
     Most certain first. ``not_listed`` counts the profiles left out by ``limit``.
     """
-    from .explain import is_blocked_result
+    from .explain import shown_status
 
     counts: dict[str, int] = {}
     rows = []
     for variation, site, info in iter_sites(report):
-        status = "Blocked" if is_blocked_result(info) else info.get("status", "")
+        status = shown_status(info)
         counts[status] = counts.get(status, 0) + 1
         if status == "Found" or (include_maybe and status == "Maybe"):
             profile = ((info.get("ai_analysis") or {}).get("signals") or {}).get("profile") or {}
