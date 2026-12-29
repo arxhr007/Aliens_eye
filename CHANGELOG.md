@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.16.0 (2026-12-30)
 
 ### Added
 - Sites that refused to answer are shown as Blocked, apart from Maybe, in the terminal and in
