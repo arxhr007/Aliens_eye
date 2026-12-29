@@ -58,7 +58,6 @@ pip install "aliens-eye[correlate]" # Pillow, avatar matching in --correlate
 pip install "aliens-eye[pdf]"       # reportlab, for --format pdf
 pip install "aliens-eye[tui]"       # textual, interactive `tui` browser
 pip install "aliens-eye[serve]"     # mcp, the `serve` MCP server
-pip install "aliens-eye[laya]"      # laya + torch + transformers, page-text judge
 ```
 
 Docker:
@@ -154,40 +153,6 @@ probe URLs, and handle-key matching on JSON API answers.
 
 ---
 
-## The laya page-text judge (optional)
-
-An optional third opinion on what a page *shows*, powered by the `laya`
-typed-decision engine (`pip install "aliens-eye[laya]"` — pulls torch,
-transformers, and a Hugging Face checkpoint; never a hard dependency).
-
-- `--laya` enables it; `--laya-model` picks the checkpoint
-  (default `convaiinnovations/laya-multilingual`)
-- `--laya-head path/to/head.json` replaces the zero-shot judge with a logistic
-  head trained over the encoder's embeddings
-- The judge runs on Found/Maybe candidates only: P(profile) at or below the
-  veto threshold (0.15) demotes a Found to Maybe; at or above the promote
-  threshold (0.90) lifts a Maybe to Found, which then faces the control check
-  like any other Found. It never runs on JSON answers or bot-walled pages.
-- Verdicts are recorded per-site under `checks["laya"]` and explanation reasons
-  `laya_veto` / `laya_promote`.
-
-Measured on the frozen holdout corpus (696 rows): the zero-shot judge does not
-beat the shipped detector. The trained head makes it a precision-biased second
-opinion — roughly break-even on F1, slightly better precision and false-positive
-rate — so it stays opt-in. Train and evaluate it offline:
-
-```bash
-pip install "aliens-eye[laya]" "aliens-eye[train]"
-python scripts/train_laya_head.py --corpus paper/corpus/v3 --out models/laya_head.json
-python scripts/eval_laya.py --corpus paper/corpus/v3 --split holdout --laya-head models/laya_head.json
-```
-
-`eval_laya.py` scores four configurations over the same frozen rows —
-status_only, shipped, laya_alone, shipped+laya — with bootstrap confidence
-intervals and paired delta tests, mirroring `eval ablate`.
-
----
-
 ## Retraining the shipped model
 
 ```bash
@@ -239,8 +204,7 @@ report = asyncio.run(scan("torvalds", level="basic"))
 
 Exported names: `scan`, `correlate`, `load_sites`, `match_profile_url`,
 `fetch_page` (see `aliens_eye/api.py` docstrings for exact signatures).
-`scan(...)` accepts `use_laya` / `laya_model` / `laya_head` among other scan
-options. Everything outside the package root is internal.
+Everything outside the package root is internal.
 
 ---
 
@@ -259,7 +223,6 @@ src/aliens_eye/
     control.py      control-username check
     sites.py        SiteCatalog / SiteDefinition, training groups
     site_rules.py   catalog-rule verification scan path
-    laya_judge.py   optional laya text judge + trained-head inference
     netguard.py     SSRF protection
     config.py       ScannerConfig dataclass
     explain.py      per-result explanations
@@ -272,8 +235,6 @@ src/aliens_eye/
   data/             sites.json, extended_sites.json, model.json, ground truth
 scripts/
   train_expanded.py   expanded-catalog training pipeline
-  train_laya_head.py  train the laya embedding head offline
-  eval_laya.py        evaluate laya configurations against a frozen corpus
   verify_catalog.py   catalog verification pipeline
 tests/                pytest suite; fake fetchers/local aiohttp, no live scans
 paper/                captured evaluation corpora + ablation bundles
