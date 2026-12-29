@@ -108,27 +108,36 @@ async def fetch_url(
     rate_limiter: DomainRateLimiter,
     logger,
 ) -> FetchResult:
-    result = await _fetch_plain(session, url, config, rate_limiter, logger)
-    if not getattr(config, "impersonate", False):
-        return result
-    from .impersonate import fetch_like_browser, is_blocked
+    proxy, request = config.proxy, config.request
+    if not getattr(config, "impersonate", False) or (
+        # A SOCKS proxy is wired into aiohttp's connector only.
+        proxy and not proxy.lower().startswith(("http://", "https://"))
+    ):
+        return await _fetch_plain(session, url, config, rate_limiter, logger)
+    from .impersonate import fetch_like_browser, is_blocked, is_challenge
 
-    if not is_blocked(result):
+    async def like_browser() -> FetchResult | None:
+        if rate_limiter is not None:
+            await rate_limiter.wait_for_slot(urlparse(url).netloc, config.rate_limit_delay, None)
+        answer = await fetch_like_browser(
+            url, timeout=config.timeout, max_bytes=config.max_content_bytes,
+            headers=request.headers if request is not None else None,
+            follow_redirects=request.follow_redirects if request is not None else True,
+            encoding=request.encoding if request is not None else None,
+            proxy=proxy,
+        )
+        return None if answer is None or is_blocked(answer) or is_challenge(answer) else answer
+
+    asked_first = request is not None and request.browser_like
+    if asked_first:
+        answer = await like_browser()
+        if answer is not None:
+            return answer
+    result = await _fetch_plain(session, url, config, rate_limiter, logger)
+    if asked_first or not (is_blocked(result) or is_challenge(result)):
         return result
-    proxy = config.proxy
-    if proxy and not proxy.lower().startswith(("http://", "https://")):
-        return result       # a SOCKS proxy is wired into aiohttp's connector only
-    request = config.request
-    if rate_limiter is not None:
-        await rate_limiter.wait_for_slot(urlparse(url).netloc, config.rate_limit_delay, None)
-    retried = await fetch_like_browser(
-        url, timeout=config.timeout, max_bytes=config.max_content_bytes,
-        headers=request.headers if request is not None else None,
-        follow_redirects=request.follow_redirects if request is not None else True,
-        encoding=request.encoding if request is not None else None,
-        proxy=proxy,
-    )
-    if retried is None or is_blocked(retried):
+    retried = await like_browser()
+    if retried is None:
         return result
     logger.debug("%s answered a browser-like retry with HTTP %s", url, retried.status)
     return retried

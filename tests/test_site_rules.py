@@ -676,3 +676,51 @@ def test_a_marker_matches_whichever_quotes_the_page_uses(page, verdict_):
     site = definition(probe_url=None, check_type="message", presence=[], absence=["content='The world&#39;s videos'"])
     url = "https://example.org/alice"
     assert rule_evidence(site, landed(url, url, page))["verdict"] == verdict_
+
+
+def titled_site(tmp_path, logger, page, other, other_status=200, **changes):
+    """A site with a status rule: ``page`` for alice, ``other`` for everybody else ({} is the name)."""
+    site = SiteDefinition.from_dict("example", {
+        "url": "https://profiles.example/{}", "check_type": "status_code", "source": "aliens-eye", **changes,
+    })
+    scanner = make_scanner(SiteCatalog({site.name: site}), tmp_path, logger)
+
+    async def fetch(session, url, config, limiter, log):
+        name = url.rsplit("/", 1)[1]
+        body, status = (page, 200) if name == "alice" else (other, other_status)
+        return fetched(url, body.replace("{}", name), status, content_type="text/html")
+
+    scanner.fetch = fetch
+    return scanner._scan_site(site.name, site.url, "alice", None, None)
+
+
+SAME_BODY = "<body>" + "Welcome to the board, sign in to see more. " * 20 + "</body>"
+
+
+@pytest.mark.parametrize("other, status, verdict", [
+    ("<title>Members | Board</title>", 200, "Found"),       # names nobody
+    ("<title>{} | Board</title>", 200, "Maybe"),            # repeats whatever it is asked
+    ("<title>Alice's Board</title>", 200, "Maybe"),         # the word is always there
+    ("<title>Just a moment...</title>", 200, "Maybe"),      # not the site's answer
+    ("<title>Forbidden</title>", 403, "Maybe"),
+])
+async def test_a_title_naming_only_this_user_settles_it(tmp_path, logger, other, status, verdict):
+    result = await titled_site(tmp_path, logger, f"<title>Alice | Board</title>{SAME_BODY}", other + SAME_BODY, status)
+    assert result["status"] == verdict
+
+
+@pytest.mark.parametrize("conclusive, verdict", [(True, "Found"), (False, "Maybe")])
+async def test_a_conclusive_marker_stands_when_made_up_names_are_refused(tmp_path, logger, conclusive, verdict):
+    page = f'<title>Somebody</title><meta property="profile:first_name" content="A">{SAME_BODY}'
+    result = await titled_site(
+        tmp_path, logger, page, "", 999, check_type="message", presence=["profile:first_name"], conclusive=conclusive,
+    )
+    assert result["status"] == verdict
+
+
+async def test_a_conclusive_marker_shown_to_everybody_proves_nothing(tmp_path, logger):
+    page = f'<title>Somebody</title><meta property="profile:first_name" content="A">{SAME_BODY}'
+    result = await titled_site(
+        tmp_path, logger, page, page, check_type="message", presence=["profile:first_name"], conclusive=True,
+    )
+    assert result["status"] == "Maybe"

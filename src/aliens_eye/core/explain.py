@@ -9,6 +9,7 @@ _REASONS = {
     "same_as_control": "The response resembles the site's response to a random control username.",
     "unlike_an_account": "The page differs from a made-up user's page, but not in the way an existing account's does.",
     "account_by_comparison": "The page differs from a made-up user's page the way an existing account's does.",
+    "only_this_user": "The page title names this user; a made-up user's names nobody.",
     "control_unavailable": "The control response was unavailable; it did not verify this result.",
     "control_disabled": "The control comparison was disabled.",
     "fetch_error": "The page could not be fetched; account existence is unknown.",
@@ -26,6 +27,22 @@ _REASONS = {
     "site_error": "The response matched a site-specific error marker.",
     "no_rule_evidence": "The expected site-specific evidence was not observed.",
 }
+
+# Reasons that mean the site declined to answer, rather than answered unclearly.
+_REFUSALS = {"bot_wall", "http_unavailable", "sign_in_required", "site_error"}
+
+
+def is_blocked_result(result: dict[str, Any]) -> bool:
+    """Whether a Maybe only means the site refused to show the page.
+
+    Such a site says nothing about the account, so it is counted apart from the
+    pages that came through and are worth opening by hand.
+    """
+    if result.get("status") != "Maybe":
+        return False
+    final = ((result.get("ai_analysis") or {}).get("explanation") or {}).get("final") or {}
+    return final.get("override_reason") in _REFUSALS
+
 
 _SIGNALS = {
     "http_200": "HTTP 200 response",

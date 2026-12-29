@@ -174,10 +174,16 @@ class SiteRequest:
     headers: dict[str, str] = field(default_factory=dict)
     follow_redirects: bool = True
     encoding: str | None = None
+    #: Ask with a browser's handshake first: the site answers other clients with
+    #: an empty shell and HTTP 200, which looks nothing like a refusal.
+    browser_like: bool = False
 
     @property
     def identity(self) -> str:
-        return sha256(json.dumps(asdict(self), sort_keys=True).encode()).hexdigest()
+        values = asdict(self)
+        if not self.browser_like:
+            values.pop("browser_like")      # recordings from before the field keep their identity
+        return sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -206,6 +212,10 @@ class SiteDefinition:
     #: ``host/path`` (see ``landing``): its sign-in page, a member list, the
     #: front page. Only set when a real account was seen to land elsewhere.
     missing_url: str | None = None
+    browser_like: bool = False      # see SiteRequest
+    #: The presence markers appear on accounts' pages only, so a match stands
+    #: even when the site refuses to answer for a made-up username.
+    conclusive: bool = False
 
     @classmethod
     def from_dict(cls, name: str, data: dict[str, Any]) -> SiteDefinition:
@@ -230,7 +240,7 @@ class SiteDefinition:
         if not isinstance(codes, (list, tuple)) or any(type(c) is not int or not 100 <= c < 600 for c in codes):
             raise CatalogError(f"{name}: invalid HTTP status codes")
         values["error_codes"] = tuple(codes)
-        for key in ("follow_redirects", "nsfw", "disabled"):
+        for key in ("follow_redirects", "nsfw", "disabled", "browser_like", "conclusive"):
             if key in values and type(values[key]) is not bool:
                 raise CatalogError(f"{name}: {key} must be boolean")
         for key in ("encoding", "username_regex", "engine", "source", "upstream_name", "missing_url"):
@@ -272,7 +282,7 @@ class SiteDefinition:
     def request(self, username: str) -> SiteRequest:
         return SiteRequest(
             (self.probe_url or self.url).replace("{}", quote(username, safe="")),
-            dict(self.headers), self.follow_redirects, self.encoding,
+            dict(self.headers), self.follow_redirects, self.encoding, self.browser_like,
         )
 
     def to_dict(self) -> dict[str, Any]:

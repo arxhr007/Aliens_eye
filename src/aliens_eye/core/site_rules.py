@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import re
 import secrets
@@ -226,11 +227,37 @@ def _still_names(response, username: str) -> bool:
     return username.casefold() in unquote(response.final_url).casefold()
 
 
+_TITLE_RE = re.compile(r"<title[^>]*>([^<]*)", re.IGNORECASE)
+
+
+def _title_names(response, username: str) -> bool:
+    """Whether the page's title carries the username as a word of its own."""
+    title = _TITLE_RE.search(response.content)
+    return bool(title) and re.search(
+        rf"(?<!\w){re.escape(username.casefold())}(?!\w)", html.unescape(title.group(1)).casefold(),
+    ) is not None
+
+
+def _only_names_this_user(response, username: str, control, name: str | None) -> bool:
+    """Whether the title names this user, and a made-up user's title names nobody.
+
+    A site that repeats whatever it was asked for names the made-up user too, and
+    a word the site always has in its title is in both.
+    """
+    return bool(
+        control is not None and not control.error and name
+        and 200 <= response.status < 300 and 200 <= control.status < 300
+        and not _challenge_page(control) and _TITLE_RE.search(control.content)
+        and _title_names(response, username)
+        and not _title_names(control, username) and not _title_names(control, name)
+    )
+
+
 def _challenge_page(response) -> bool:
     """A challenge or block page, judged from the status and the title alone."""
-    from .impersonate import is_blocked
+    from .impersonate import is_blocked, is_challenge
 
-    if is_blocked(response):
+    if is_blocked(response) or is_challenge(response):
         return True
     title = response.content[:4096].lower()
     return any(marker in title for marker in (
@@ -474,6 +501,13 @@ async def scan_defined_site(scanner, site: SiteDefinition, username, session, ra
                         reason = "same_as_control" if outcome == "same" else evidence["reason"] if site.check_type else None
                 elif site.check_type is None and comparison is not None and comparison.doubts:
                     status, confidence, reason = "Maybe", min(confidence, 55), "unlike_an_account"
+                elif (
+                    outcome != "different" and evidence["verdict"] == "Found" and not is_json
+                    and _only_names_this_user(response, username, control, name)
+                ):
+                    confidence, reason = min(confidence, 65), "only_this_user"
+                elif outcome == "unavailable" and site.conclusive and evidence["reason"] == "presence_marker":
+                    pass        # the marker settles it; the site just won't answer for a made-up name
                 elif outcome != "different":
                     status, confidence = "Maybe", min(confidence, 55)
                     reason = "same_as_control" if outcome == "same" else "control_unavailable"

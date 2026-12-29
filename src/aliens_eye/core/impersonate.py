@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import socket
 import time
 from urllib.parse import urljoin, urlparse
@@ -87,6 +88,19 @@ async def _public_address(host: str, port: int, allow_private: bool) -> str | No
 
 def _pin(host: str, port: int, address: str) -> str:
     return f"{host}:{port}:{f'[{address}]' if ':' in address else address}"
+
+
+#: Titles of the pages that check the visitor before showing the site.
+_CHALLENGE_TITLES = (
+    "client challenge", "checking your browser", "just a moment", "browser verification", "validating browser",
+)
+_TITLE_RE = re.compile(r"<title[^>]*>([^<]*)", re.IGNORECASE)
+
+
+def is_challenge(result: FetchResult) -> bool:
+    """Whether a page that arrived with HTTP 200 only checks the visitor's browser."""
+    title = _TITLE_RE.search(result.content)
+    return bool(title) and title.group(1).strip().lower().startswith(_CHALLENGE_TITLES)
 
 
 async def fetch_like_browser(

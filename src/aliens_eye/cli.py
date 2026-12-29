@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import sys
-from argparse import ArgumentParser
+from argparse import Action, ArgumentParser
 from pathlib import Path
 from typing import Any
 
@@ -68,6 +68,14 @@ def display_banner(site_count: int) -> None:
     console.print()
 
 
+class _AddToList(Action):
+    """A comma-separated option that adds up when it is given more than once."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        earlier = getattr(namespace, self.dest, None)
+        setattr(namespace, self.dest, f"{earlier},{values}" if earlier else values)
+
+
 def build_parser() -> ArgumentParser:
     parser = ArgumentParser(
         prog="aliens_eye",
@@ -121,13 +129,13 @@ def build_parser() -> ArgumentParser:
     )
     parser.add_argument(
         "--site",
-        type=str,
-        help="Only scan sites whose name matches (comma-separated, substring match)",
+        action=_AddToList,
+        help="Only scan sites whose name matches (comma-separated or repeated, substring match)",
     )
     parser.add_argument(
         "--exclude-site",
-        type=str,
-        help="Skip sites whose name matches (comma-separated, substring match)",
+        action=_AddToList,
+        help="Skip sites whose name matches (comma-separated or repeated, substring match)",
     )
     parser.add_argument("--no-nsfw", action="store_true", help="Skip NSFW sites")
     parser.add_argument("--no-ml", action="store_true", help="Disable ML detection, heuristics only")
@@ -137,7 +145,7 @@ def build_parser() -> ArgumentParser:
         "--catalog", choices=["standard", "extended"],
         help="Site catalog: extended (default, 7,600+ sites) or standard (the smaller original list)",
     )
-    parser.add_argument("--tag", help="Filter structured sites by tags (comma-separated)")
+    parser.add_argument("--tag", action=_AddToList, help="Filter structured sites by tags (comma-separated or repeated)")
     parser.add_argument("--source", help="Filter structured sites by source")
     parser.add_argument("--plain", action="store_true", help="Plain output (no colors/progress)")
     parser.add_argument("--explain", action="store_true", help="Explain recorded verdict evidence (also with --read)")
@@ -407,6 +415,27 @@ def parse_formats_value(value: Any) -> list[str]:
     if isinstance(value, list):
         return parse_formats(",".join(str(item) for item in value))
     return parse_formats(str(value))
+
+
+def _person_at_keyboard() -> bool:
+    """Whether a question on the terminal can be answered.
+
+    On Windows the null device calls itself a terminal, so a scheduled task or a
+    script with no input would be asked, and stop at the first question.
+    """
+    if sys.stdin is None or not sys.stdin.isatty():
+        return False
+    if sys.platform != "win32":
+        return True
+    import ctypes
+    import msvcrt
+
+    try:
+        handle = msvcrt.get_osfhandle(sys.stdin.fileno())
+    except (OSError, ValueError):
+        return False
+    mode = ctypes.c_ulong()
+    return bool(ctypes.windll.kernel32.GetConsoleMode(ctypes.c_void_p(handle), ctypes.byref(mode)))
 
 
 def parse_site_list(value: str | None) -> list[str] | None:
@@ -770,7 +799,7 @@ async def run_scan(args) -> None:
     fingerprints = FingerprintStore(config.fingerprints_path, config.max_fingerprints_per_label)
     fingerprints.load(logger)
 
-    interactive = sys.stdin.isatty() and not args.read and not config.json_stdout
+    interactive = _person_at_keyboard() and not args.read and not config.json_stdout
 
     scan_level = args.level or defaults.get("level")
     if scan_level not in {"basic", "intermediate", "advanced"}:

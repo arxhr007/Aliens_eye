@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Sites that refused to answer are shown as Blocked, apart from Maybe, in the terminal and in
+  Markdown, HTML and PDF reports. In one full scan they were 848 of 1,301 unclear results.
+  JSON and CSV keep `Maybe` as their status; `scan_info` has a new `blocked` count, which is
+  part of `maybe`. The MCP server's counts list Blocked separately.
+- Where a site answers every name with success, a page title that names this user, while the
+  made-up user's title names nobody, tells the two apart.
+
+### Changed
+- X, Instagram, Threads, Facebook, LinkedIn, Pinterest, Quora, Last.fm, Kaggle, SlideShare,
+  Lichess, Codeforces and TryHackMe have rules that recognise real accounts; most used to end as
+  Maybe for everyone. Instagram, Threads, Facebook and LinkedIn do not say clearly that an
+  account is missing, so a missing one stays Maybe or Blocked there.
+- The browser-like retry also runs when a site sends a "checking your browser" page with
+  HTTP 200, and a few sites are asked that way first.
+- Four entries that looked an address up in a web archive are off: a saved copy is not an
+  account. `youtube.com/c/name` and a second Venmo address are merged into the entries for the
+  same account. The catalog now has 7,643 enabled sites.
+
+### Fixed
+- `--site`, `--exclude-site` and `--tag` add up when given more than once. Only the last one
+  counted.
+- On Windows, a scan with no input attached (a scheduled task, `< NUL`) no longer stops at the
+  scan level question.
+- The PUBG entry of op.gg no longer reports a name it does not know as Found.
+
 ## 2.15.0 (2026-12-23)
 
 ### Added

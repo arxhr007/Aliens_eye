@@ -3,6 +3,9 @@ import json
 import pytest
 
 from aliens_eye.catalog import SOURCES, import_catalog, merge_catalogs, merge_maigret_entry, write_catalog
+from aliens_eye.core.http import FetchResult
+from aliens_eye.core.scanner import filter_sites, load_sites_data
+from aliens_eye.core.site_rules import rule_evidence
 from aliens_eye.core.sites import (
     CatalogError,
     SiteCatalog,
@@ -417,3 +420,33 @@ def test_a_merged_entry_is_still_found_by_its_old_name():
     for old, kept in (("icons8 community", "community.icons8.com"), ("github.sponsors", "github")):
         assert old not in catalog
         assert kept in filter_sites(catalog, [old])
+
+
+def test_accounts_are_not_counted_twice_or_read_from_an_archive():
+    catalog = load_sites_data(catalog="extended")
+    assert not [name for name, url in catalog.items() if "archive.org/wayback" in url]
+    assert list(filter_sites(catalog, include=["youtube channel"])) == ["aliens-eye:youtube"]
+    assert "aliens-eye:venmo" in catalog.definitions["venmo"].aliases
+
+
+@pytest.mark.parametrize("name, page, missing", [
+    ("twitter", '{"url":"https:\\/\\/x.com\\/a","provider_name":"X"}', None),
+    ("pinterest", '{"author_url":"https://www.pinterest.com/a/"}', '{"error":"Url was not found: x"}'),
+    ("codeforces.com", '{"status":"OK","result":[{"handle":"a"}]}', '{"status":"FAILED","comment":"no"}'),
+    ("instagram", '<meta property="al:ios:url" content="instagram://user?username=a" />', None),
+    ("threads", '<meta property="al:ios:url" content="barcelona://user?username=a" />', None),
+    ("facebook", '<meta property="al:android:url" content="fb://profile/4" />', None),
+    ("linkedin", '<meta property="profile:first_name" content="A">', None),
+    ("op.gg [pubg]", "<title>a - PUBG Player Stats</title>", "<title>PUBG Stats Tracker, Match History</title>"),
+    ("hackernews", "<title>Profile: a | Hacker News</title>", "No such user."),
+])
+def test_rules_of_the_large_sites_match_their_pages(name, page, missing):
+    site = load_sites_data(catalog="extended").definitions[name]
+
+    def verdict(body):
+        return rule_evidence(site, FetchResult(site.url, site.url, 200, body, 0.1, {}, None, 0))["verdict"]
+
+    assert verdict(page) == "Found"
+    assert verdict("<title>Sign in</title>") is None
+    if missing:
+        assert verdict(missing) == "Not Found"

@@ -19,6 +19,7 @@ from rich.progress import (
 from rich.table import Table
 from rich.text import Text
 
+from aliens_eye.core.explain import is_blocked_result
 from aliens_eye.core.profile import details_brief
 
 _console: Console | None = None
@@ -26,6 +27,7 @@ _console: Console | None = None
 STATUS_STYLES = {
     "Found": "bold green",
     "Maybe": "yellow",
+    "Blocked": "dim yellow",
     "Not Found": "red",
     "Error": "dim red",
     "Timeout": "dim red",
@@ -95,15 +97,16 @@ class ScanView:
     def render_results(self, results: list[dict[str, Any]], show_maybe: bool = False) -> None:
         """The Found rows as a table, and how many sites gave no clear answer.
 
-        A full scan leaves a thousand or more sites on Maybe, nearly all of them
-        sites that block or answer everyone alike; listed, they bury the hits.
+        A full scan leaves a thousand or more sites on Maybe, most of them sites
+        that refused to answer; listed, they bury the hits.
         """
-        maybe = sum(1 for r in results if r["status"] == "Maybe")
+        blocked = sum(map(is_blocked_result, results))
+        maybe = sum(1 for r in results if r["status"] == "Maybe") - blocked
         shown = {"Found", "Maybe"} if show_maybe else {"Found"}
         interesting = [r for r in results if r["status"] in shown]
         interesting.sort(
             key=lambda r: (
-                0 if r["status"] == "Found" else 1,
+                0 if r["status"] == "Found" else 1 + is_blocked_result(r),
                 -r.get("confidence", 0),
             )
         )
@@ -111,20 +114,24 @@ class ScanView:
             self.console.print(build_results_table(interesting))
         else:
             self.console.print("[dim]No profiles found.[/dim]")
-        if maybe and not show_maybe:
+        if (maybe or blocked) and not show_maybe:
+            unclear = [f"[yellow]{maybe:,} more site(s) gave no clear answer (Maybe).[/yellow]"] if maybe else []
+            refused = [f"[dim]{blocked:,} refused to answer (Blocked).[/dim]"] if blocked else []
             self.console.print(
-                f"[yellow]{maybe:,} more site(s) gave no clear answer (Maybe).[/yellow] "
-                "[dim]They are in the saved report; --show-maybe lists them here.[/dim]"
+                " ".join(unclear + refused)
+                + " [dim]They are in the saved report; --show-maybe lists them here.[/dim]"
             )
 
     def render_summary(self, results: list[dict[str, Any]], elapsed: float) -> None:
         found = sum(1 for r in results if r["status"] == "Found")
-        maybe = sum(1 for r in results if r["status"] == "Maybe")
+        blocked = sum(map(is_blocked_result, results))
+        maybe = sum(1 for r in results if r["status"] == "Maybe") - blocked
         not_found = sum(1 for r in results if r["status"] == "Not Found")
-        errors = len(results) - found - maybe - not_found
+        errors = len(results) - found - maybe - blocked - not_found
         body = (
             f"[bold green]Found: {found}[/bold green]   "
             f"[yellow]Maybe: {maybe}[/yellow]   "
+            f"[dim]Blocked: {blocked}[/dim]   "
             f"[red]Not Found: {not_found}[/red]   "
             f"[dim]Errors: {errors}[/dim]\n"
             f"[blue]Scanned {len(results)} sites in {elapsed:.1f}s[/blue]"
@@ -168,7 +175,7 @@ def build_results_table(results: list[dict[str, Any]], title: str | None = None)
             name.append(f"\n{details}", style="dim")
         table.add_row(
             str(r.get("site", ""))[:30],
-            status_text(r.get("status", "Unknown"), r.get("confidence", 0)),
+            status_text("Blocked") if is_blocked_result(r) else status_text(r.get("status", "Unknown"), r.get("confidence", 0)),
             Text(str(code), style="green" if code == 200 else "red"),
             name,
             r.get("url", ""),

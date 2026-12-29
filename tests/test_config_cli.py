@@ -302,3 +302,24 @@ def test_the_banner_is_only_the_banner(monkeypatch):
     assert "AI-OSINT USERNAME SCANNER" in text and "arxhr007" in text
     assert "New from the author" not in text and "github.com" not in text
     assert not hasattr(cli, "_promo_panel")
+
+
+def test_repeated_filters_add_up():
+    args = build_parser().parse_args(
+        ["alice", "--site", "github", "--site", "reddit,gitlab", "--exclude-site", "a", "--exclude-site", "b", "--tag", "x"]
+    )
+    assert parse_site_list(args.site) == ["github", "reddit", "gitlab"]
+    assert parse_site_list(args.exclude_site) == ["a", "b"]
+    assert parse_site_list(args.tag) == ["x"]
+
+
+def test_the_null_device_is_nobody_to_ask(monkeypatch):
+    import os
+
+    from aliens_eye.cli import _person_at_keyboard
+
+    with open(os.devnull) as nothing:
+        monkeypatch.setattr("sys.stdin", nothing)
+        assert not _person_at_keyboard()
+    monkeypatch.setattr("sys.stdin", None)
+    assert not _person_at_keyboard()

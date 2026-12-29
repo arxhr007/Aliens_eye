@@ -3339,12 +3339,6 @@
       "source": "aliens-eye",
       "upstream_name": "velomania"
     },
-    "aliens-eye:venmo": {
-      "url": "https://account.venmo.com/u/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "venmo"
-    },
     "aliens-eye:whonix forum": {
       "url": "https://forums.whonix.org/u/{}/summary",
       "follow_redirects": true,
@@ -3393,7 +3387,8 @@
       "source": "aliens-eye",
       "upstream_name": "youtube",
       "aliases": [
-        "youtube"
+        "youtube",
+        "youtube channel"
       ],
       "tags": [
         "social",
@@ -6218,7 +6213,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Archive.orgParlerPosts"
+      "upstream_name": "Archive.orgParlerPosts",
+      "disabled": true
     },
     "archive.orgparlerprofiles": {
       "url": "http://archive.org/wayback/available?url=https://parler.com/profile/{}",
@@ -6235,7 +6231,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Archive.orgParlerProfiles"
+      "upstream_name": "Archive.orgParlerProfiles",
+      "disabled": true
     },
     "archive.orgtwitterprofiles": {
       "url": "http://archive.org/wayback/available?url=https://twitter.com/{}",
@@ -6252,7 +6249,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Archive.orgTwitterProfiles"
+      "upstream_name": "Archive.orgTwitterProfiles",
+      "disabled": true
     },
     "archive.orgtwittertweets": {
       "url": "http://archive.org/wayback/available?url=https://twitter.com/{}/status/*",
@@ -6269,7 +6267,8 @@
         "social"
       ],
       "source": "maigret",
-      "upstream_name": "Archive.orgTwitterTweets"
+      "upstream_name": "Archive.orgTwitterTweets",
+      "disabled": true
     },
     "archive.paragonwiki.com": {
       "url": "https://archive.paragonwiki.com/wiki/User:{}",
@@ -18419,10 +18418,10 @@
       "missing_url": "codechef.com"
     },
     "codeforces.com": {
-      "url": "http://codeforces.com/profile/{}",
+      "url": "https://codeforces.com/profile/{}",
       "check_type": "message",
       "presence": [
-        "Contest rating"
+        "\"status\":\"OK\""
       ],
       "error_markers": [
         "The page is temporarily blocked by administrator."
@@ -18439,6 +18438,10 @@
       ],
       "also_in": [
         "aliens-eye"
+      ],
+      "probe_url": "https://codeforces.com/api/user.info?handles={}",
+      "absence": [
+        "\"status\":\"FAILED\""
       ]
     },
     "codementor": {
@@ -42454,14 +42457,8 @@
       "url": "https://www.facebook.com/{}",
       "check_type": "message",
       "presence": [
-        "first_name"
+        "fb://profile/"
       ],
-      "absence": [
-        "rsrcTags"
-      ],
-      "headers": {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36"
-      },
       "follow_redirects": true,
       "username_regex": "^[a-zA-Z0-9_\\.]{3,49}(?<!\\.com|\\.org|\\.net)$",
       "tags": [
@@ -42471,7 +42468,9 @@
       "upstream_name": "Facebook",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "browser_like": true,
+      "conclusive": true
     },
     "faceit": {
       "url": "https://www.faceit.com/en/players/{}",
@@ -88050,10 +88049,9 @@
     },
     "hackernews": {
       "url": "https://news.ycombinator.com/user?id={}",
-      "probe_url": "https://hacker-news.firebaseio.com/v0/user/{}.json?shallow=true",
       "check_type": "message",
       "presence": [
-        "\"created\""
+        "<title>Profile: "
       ],
       "follow_redirects": true,
       "tags": [
@@ -88065,7 +88063,11 @@
       "upstream_name": "HackerNews",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "absence": [
+        "No such user."
+      ],
+      "conclusive": true
     },
     "hackernoon": {
       "url": "https://hackernoon.com/u/{}",
@@ -92964,10 +92966,16 @@
       "upstream_name": "inspeer.eduge.ch"
     },
     "instagram": {
-      "url": "https://instagram.com/{}",
+      "url": "https://www.instagram.com/{}/",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "instagram"
+      "upstream_name": "instagram",
+      "check_type": "message",
+      "presence": [
+        "instagram://user?username="
+      ],
+      "browser_like": true,
+      "conclusive": true
     },
     "instantcms.ru": {
       "url": "https://instantcms.ru/users/{}",
@@ -98426,8 +98434,8 @@
       "upstream_name": "laserwar48.ru"
     },
     "last.fm": {
-      "url": "https://last.fm/user/{}",
-      "check_type": "status_code",
+      "url": "https://www.last.fm/user/{}",
+      "check_type": "message",
       "follow_redirects": true,
       "tags": [
         "music",
@@ -98441,7 +98449,12 @@
       ],
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "presence": [
+        "Music Profile | Last.fm</title>"
+      ],
+      "browser_like": true,
+      "conclusive": true
     },
     "latinoamerica.pl": {
       "url": "https://latinoamerica.pl/forums/users/{}/",
@@ -100294,18 +100307,10 @@
       "url": "https://lichess.org/@/{}",
       "check_type": "message",
       "presence": [
-        "us_profile",
-        "og:title",
-        "profile-side",
-        " data-username=",
-        "og:site_name"
+        "\"username\":"
       ],
       "absence": [
-        "page-small box box-pad page",
-        "><h1 class=",
-        ">No such player</h1><div><p>This username doesn",
-        "})()</script></body></html>",
-        "IR0Cf7qpkpcOhvI9r03a0QbI"
+        "\"error\":\"Not found\""
       ],
       "follow_redirects": true,
       "tags": [
@@ -100319,7 +100324,8 @@
       ],
       "aliases": [
         "lichess.tvs"
-      ]
+      ],
+      "probe_url": "https://lichess.org/api/user/{}"
     },
     "liderdzr.my1.ru": {
       "url": "http://liderdzr.my1.ru/index/8-0-{}",
@@ -100611,8 +100617,8 @@
       "upstream_name": "Lingvolive"
     },
     "linkedin": {
-      "url": "https://linkedin.com/in/{}",
-      "check_type": "status_code",
+      "url": "https://www.linkedin.com/in/{}",
+      "check_type": "message",
       "headers": {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Accept-Language": "en-US,en;q=0.9",
@@ -100630,7 +100636,11 @@
       "upstream_name": "LinkedIn",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "presence": [
+        "property=\"profile:first_name\""
+      ],
+      "conclusive": true
     },
     "linkkle": {
       "url": "https://linkkle.com/{}",
@@ -109942,14 +109952,7 @@
     },
     "my.mail.ru@bk.ru": {
       "url": "https://my.mail.ru/bk/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -109959,14 +109962,7 @@
     },
     "my.mail.ru@gmail.com": {
       "url": "https://my.mail.ru/gmail.com/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -109976,14 +109972,7 @@
     },
     "my.mail.ru@list.ru": {
       "url": "https://my.mail.ru/list/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -109993,14 +109982,7 @@
     },
     "my.mail.ru@mail.ru": {
       "url": "https://my.mail.ru/mail/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -110010,14 +109992,7 @@
     },
     "my.mail.ru@ya.ru": {
       "url": "https://my.mail.ru/ya.ru/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -110027,14 +110002,7 @@
     },
     "my.mail.ru@yandex.ru": {
       "url": "https://my.mail.ru/yandex.ru/{}/",
-      "check_type": "message",
-      "presence": [
-        "profile__content_header_user"
-      ],
-      "absence": [
-        "mm-profile_not-found_content",
-        "<title>Мой Мир@Mail.Ru</title>"
-      ],
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
         "ru"
@@ -114955,10 +114923,10 @@
       "url": "https://pubg.op.gg/user/{}",
       "check_type": "message",
       "presence": [
-        "userNickname"
+        "PUBG Player Stats"
       ],
       "absence": [
-        "notFoundPlayer"
+        "<title>PUBG Stats Tracker"
       ],
       "follow_redirects": true,
       "tags": [
@@ -119293,10 +119261,10 @@
       "url": "https://www.pinterest.com/{}/",
       "check_type": "message",
       "presence": [
-        "\"@type\":\"ProfilePage\""
+        "\"author_url\""
       ],
       "absence": [
-        "User not found."
+        "Url was not found"
       ],
       "follow_redirects": true,
       "tags": [
@@ -119310,7 +119278,8 @@
       "upstream_name": "Pinterest",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "probe_url": "https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/{}/"
     },
     "pio-bets.ucoz.ru": {
       "url": "http://pio-bets.ucoz.ru/index/8-0-{}",
@@ -123667,8 +123636,8 @@
     },
     "quora": {
       "url": "https://www.quora.com/profile/{}",
-      "check_type": "response_url",
-      "follow_redirects": false,
+      "check_type": "message",
+      "follow_redirects": true,
       "tags": [
         "discussion",
         "education",
@@ -123679,6 +123648,9 @@
       "upstream_name": "Quora",
       "also_in": [
         "aliens-eye"
+      ],
+      "presence": [
+        " - Quora</title>"
       ]
     },
     "qwas": {
@@ -132308,16 +132280,10 @@
       "url": "https://www.slideshare.net/{}",
       "check_type": "message",
       "presence": [
-        "user-name",
-        "pageInfo",
-        "listitem",
-        "strippedTitle"
+        "\"@type\":\"Person\""
       ],
       "absence": [
-        "blankProfile",
-        "username-available",
-        "robots",
-        "noindex,nofollow"
+        ">Page no longer exists</title>"
       ],
       "follow_redirects": true,
       "tags": [
@@ -141763,10 +141729,16 @@
       "upstream_name": "threadless"
     },
     "threads": {
-      "url": "https://www.threads.net/@{}",
+      "url": "https://www.threads.com/@{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "threads"
+      "upstream_name": "threads",
+      "check_type": "message",
+      "presence": [
+        "barcelona://user?username="
+      ],
+      "browser_like": true,
+      "conclusive": true
     },
     "thuthuattonghop.com": {
       "url": "https://thuthuattonghop.com/members/?username={}",
@@ -144234,10 +144206,10 @@
       "url": "https://tryhackme.com/p/{}",
       "check_type": "message",
       "presence": [
-        "heatmap-user-activity"
+        "\"username\":"
       ],
       "absence": [
-        "Found. Redirecting to /404"
+        "Profile not found"
       ],
       "follow_redirects": true,
       "tags": [
@@ -144248,7 +144220,8 @@
       "upstream_name": "TryHackMe",
       "also_in": [
         "aliens-eye"
-      ]
+      ],
+      "probe_url": "https://tryhackme.com/api/v2/public-profile?username={}"
     },
     "tsibulskiy.my1.ru": {
       "url": "http://tsibulskiy.my1.ru/index/8-0-{}",
@@ -145146,10 +145119,16 @@
       "disabled": true
     },
     "twitter": {
-      "url": "https://twitter.com/{}",
+      "url": "https://x.com/{}",
       "follow_redirects": true,
       "source": "aliens-eye",
-      "upstream_name": "twitter"
+      "upstream_name": "twitter",
+      "probe_url": "https://publish.x.com/oembed?url=https://x.com/{}",
+      "check_type": "message",
+      "presence": [
+        "\"provider_name\":\"X\""
+      ],
+      "username_regex": "^[A-Za-z0-9_]{1,15}$"
     },
     "twitter shadowban": {
       "url": "https://shadowban.eu/{}",
@@ -147457,7 +147436,10 @@
         "us"
       ],
       "source": "maigret",
-      "upstream_name": "Venmo"
+      "upstream_name": "Venmo",
+      "aliases": [
+        "aliens-eye:venmo"
+      ]
     },
     "vento-club.com": {
       "url": "http://vento-club.com/index/8-0-{}",
@@ -162962,12 +162944,6 @@
       "source": "maigret",
       "upstream_name": "YouPorn",
       "disabled": true
-    },
-    "youtube channel": {
-      "url": "https://www.youtube.com/c/{}",
-      "follow_redirects": true,
-      "source": "aliens-eye",
-      "upstream_name": "youtube channel"
     },
     "youtube user": {
       "url": "https://www.youtube.com/user/{}",

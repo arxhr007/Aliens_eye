@@ -11,7 +11,7 @@ from rich.prompt import Prompt
 from rich.text import Text
 
 from aliens_eye.core.expand import describe_lead, report_leads
-from aliens_eye.core.explain import explanation_lines
+from aliens_eye.core.explain import explanation_lines, is_blocked_result
 from aliens_eye.core.profile import DETAIL_FIELDS, details_line
 from aliens_eye.core.report import ReportError, load_report
 from aliens_eye.utils.console import ScanView, build_results_table, get_console, render_explanations
@@ -48,6 +48,11 @@ def _profile(info: dict[str, Any]) -> dict[str, Any]:
 
 
 _REPORTED_STATUSES = {"Found", "Maybe"}
+
+
+def _shown_status(info: dict[str, Any]) -> str:
+    """The status as people read it: a Maybe from a site that refused to answer is "Blocked"."""
+    return "Blocked" if is_blocked_result(info) else str(info.get("status", ""))
 
 
 class ResultsExporter:
@@ -180,6 +185,8 @@ class ResultsExporter:
                     "sites_scanned": len(results),
                     "found": found_counts[username],
                     "maybe": sum(1 for r in results if r["status"] == "Maybe"),
+                    # How many of those Maybe results are sites that refused to answer.
+                    "blocked": sum(map(is_blocked_result, results)),
                     "not_found": sum(
                         1 for r in results if r["status"] == "Not Found"
                     ),
@@ -289,7 +296,7 @@ class ResultsExporter:
                 explanation = "<br>".join(_esc(line) for line in explanation_lines(info))
                 rows.append(
                     f"<tr><td>{_esc(variation)}</td><td>{_esc(site)}</td>"
-                    f"<td>{_esc(info.get('status',''))}</td>"
+                    f"<td>{_esc(_shown_status(info))}</td>"
                     f"<td>{_esc(str(info.get('confidence',0)))}</td>"
                     f"<td>{_esc(str(info.get('code',0)))}</td>"
                     f"<td><a href='{_esc(url, quote=True)}'>{_esc(url)}</a></td>"
@@ -396,7 +403,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 [
                     f"## `{variation}`",
                     "",
-                    f"Found: {info.get('found', 0)} | Maybe: {info.get('maybe', 0)} | "
+                    f"Found: {info.get('found', 0)} | Maybe: {info.get('maybe', 0) - info.get('blocked', 0)} | "
+                    f"Blocked: {info.get('blocked', 0)} | "
                     f"Not Found: {info.get('not_found', 0)} | Errors: {info.get('errors', 0)}",
                     "",
                     "| Site | Status | Confidence | HTTP | Name | Bio | Details | URL |",
@@ -406,7 +414,7 @@ th {{ background-color: #f2f2f2; text-align: left; }}
             sites = sorted(
                 data.get("sites", {}).items(),
                 key=lambda item: (
-                    {"Found": 0, "Maybe": 1}.get(item[1].get("status", ""), 2),
+                    {"Found": 0, "Maybe": 1, "Blocked": 2}.get(_shown_status(item[1]), 3),
                     -item[1].get("confidence", 0),
                 ),
             )
@@ -423,7 +431,7 @@ th {{ background-color: #f2f2f2; text-align: left; }}
                 bio = _md_cell(profile.get("bio", ""))
                 details = _md_cell(details_line(profile, "; "))
                 lines.append(
-                    f"| {site} | {status} | {site_info.get('confidence', 0)}% | "
+                    f"| {site} | {_shown_status(site_info)} | {site_info.get('confidence', 0)}% | "
                     f"{site_info.get('code', 0)} | {name} | {bio} | {details} | {site_info.get('url', '')} |"
                 )
             lines.append("")
@@ -602,7 +610,8 @@ th {{ background-color: #f2f2f2; text-align: left; }}
         scan_info = variation_data.get("scan_info", {})
         body = (
             f"[bold green]Found: {scan_info.get('found', 0)}[/bold green]   "
-            f"[yellow]Maybe: {scan_info.get('maybe', 0)}[/yellow]   "
+            f"[yellow]Maybe: {scan_info.get('maybe', 0) - scan_info.get('blocked', 0)}[/yellow]   "
+            f"[dim]Blocked: {scan_info.get('blocked', 0)}[/dim]   "
             f"[red]Not Found: {scan_info.get('not_found', 0)}[/red]   "
             f"[dim]Errors: {scan_info.get('errors', 0)}[/dim]"
         )

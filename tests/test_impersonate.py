@@ -1,5 +1,7 @@
 """Browser-like retries: only for blocked answers, never past the network guard."""
 
+import logging
+
 import aiohttp
 import pytest
 from aiohttp import web
@@ -46,7 +48,7 @@ def browser_answers(monkeypatch):
 
 async def fetch(config=None):
     return await fetch_url(None, "https://site.example/alice", config or ScannerConfig(retries=0, rate_limit_delay=0.0),
-                           DomainRateLimiter(), None)
+                           DomainRateLimiter(), logging.getLogger("test"))
 
 
 @pytest.mark.parametrize("status", [401, 403, 429, 503])
@@ -287,3 +289,40 @@ async def test_the_aiohttp_path_is_untouched_for_a_normal_page(local_server, log
         got = await fetch_url(session, f"http://127.0.0.1:{local_server.port}/page",
                               ScannerConfig(retries=0, rate_limit_delay=0.0), DomainRateLimiter(), logger)
     assert got.status == 200 and got.via == "http"
+
+
+CHALLENGE = "<html><head><title>Client Challenge</title></head><body>One moment</body></html>"
+
+
+async def test_a_challenge_sent_with_success_is_asked_again(server_answers, browser_answers, logger):
+    server_answers["value"] = result(200, CHALLENGE)
+    assert (await fetch()).via == "impersonated"
+    browser_answers["value"] = result(200, CHALLENGE, via="impersonated")
+    assert (await fetch()).via == "http"
+
+
+def test_a_profile_that_mentions_a_challenge_is_not_one():
+    assert impersonate.is_challenge(result(200, CHALLENGE))
+    assert not impersonate.is_challenge(result(200, "<title>My client challenge diary</title>Just a moment"))
+
+
+async def test_a_site_can_be_asked_like_a_browser_first(server_answers, browser_answers, logger):
+    url = "https://site.example/alice"
+    config = ScannerConfig(retries=0, rate_limit_delay=0.0, request=SiteRequest(url, browser_like=True))
+    assert (await fetch(config)).via == "impersonated"
+    browser_answers["value"] = None
+    assert (await fetch(config)).via == "http"
+    assert len(browser_answers["calls"]) == 2       # a failed first try is not repeated
+    config.impersonate = False
+    assert (await fetch(config)).via == "http"
+    assert len(browser_answers["calls"]) == 2
+
+
+def test_requests_recorded_before_the_browser_field_keep_their_identity():
+    import json
+    from hashlib import sha256
+
+    old = {"url": "https://site.example/a", "headers": {}, "follow_redirects": True, "encoding": None}
+    plain = SiteRequest("https://site.example/a")
+    assert plain.identity == sha256(json.dumps(old, sort_keys=True).encode()).hexdigest()
+    assert SiteRequest("https://site.example/a", browser_like=True).identity != plain.identity

@@ -61,10 +61,11 @@ Power your web scraping and data collection with **[Swiftproxy](https://www.swif
 - **Resumable scans** — checkpoint progress and continue after an interruption (`--resume file.jsonl`)
 - **Modern terminal UI** — live progress, sorted result tables, summary panels (powered by [rich](https://github.com/Textualize/rich)); plus an interactive browser (`aliens_eye tui`, optional extra)
 - **MCP server** — let an LLM agent scan (`aliens_eye serve`, optional extra); it gets the hits and the counts, and the complete report stays on disk
-- **Past script blockers** — a site that answers 401/403/429/503 is asked once more with a browser-like connection (Chrome's TLS and HTTP/2 handshake, via curl_cffi); `--no-impersonate` turns it off
+- **Past script blockers** — a site that answers 401/403/429/503 or with a "checking your browser" page is asked once more with a browser-like connection (Chrome's TLS and HTTP/2 handshake, via curl_cffi); `--no-impersonate` turns it off
 - **Proxy & Tor support** — `--proxy socks5://...` or just `--tor`
 - **Site filtering** — `--site github,reddit`, `--exclude-site`, `--no-nsfw`, plus drop-in `sites.d/` plugin site maps
 - **A second opinion on every Found** — the site is also asked for a username that cannot exist; if it shows the same page, the hit is downgraded to Maybe
+- **Blocked is not Maybe** — sites that refused to answer are counted apart from the unclear pages worth opening by hand
 - **Calibrated self-check** — `aliens_eye selfcheck` reports precision / recall / F1 / FPR per site
 - **Reproducible evaluation** — record a frozen response corpus once, then replay it for identical metrics run to run (`aliens_eye corpus record` / `selfcheck --corpus`)
 - **Ablations** — `aliens_eye eval ablate` scores detector configurations with bootstrap confidence intervals
@@ -233,7 +234,7 @@ A **Found** then has to survive these checks, because a page is scored on how pr
 - a site that answers the control username with `404` and the searched one with success has told them apart, even where the text is the same;
 - on some 350 sites the catalog records where unknown names are sent (a sign-in page, a member list), and landing there is Not Found. A GitLab server that has since closed to visitors sends everybody there, so its public `/explore` page is checked first.
 
-A site that blocks the first request (401/403/429/503, or a dropped connection) is asked once more with a browser-like connection. The second answer is judged by the same checks; if it is also a block, the first answer stands. The retry never leaves public addresses and pins the address it checked. It is skipped through a SOCKS proxy; `--no-impersonate` (or `"impersonate": false` in `config.json`) turns it off. With `--playwright` (and the `browser` extra), a catalog site that still answers with a block or a challenge page is then rendered in a real browser; API-probe sites never are.
+A site that blocks the first request (401/403/429/503, a dropped connection, or a "checking your browser" page) is asked once more with a browser-like connection. The second answer is judged by the same checks; if it is also a block, the first answer stands. The retry never leaves public addresses and pins the address it checked. It is skipped through a SOCKS proxy; `--no-impersonate` (or `"impersonate": false` in `config.json`) turns it off. With `--playwright` (and the `browser` extra), a catalog site that still answers with a block or a challenge page is then rendered in a real browser; API-probe sites never are.
 
 > **Treat Found/Maybe as leads to verify, not as findings or proof of identity.** The shipped model was fit on 1,455 samples and is unchanged by the catalog expansion. Archived benchmark results describe particular captured responses, not current live accuracy. Historical splits used site names, and aliases such as `chess` / `chess.com` cross that boundary; older “unseen platform” claims therefore need qualification. New training collection excludes holdout host groups, and new grouped cross-validation keeps aliases together. Source-provided account labels still require independent review.
 
