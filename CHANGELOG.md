@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.17.0 (2026-12-30)
+
+- 263 more sites, for 7,906 in all. 165 are active Mastodon servers; the rest are
+  smaller profile, link, art, music, writing, blog and developer sites, among them
+  Cara, Hardcover, Musicboard, daily.dev, SourceHut, Tildes, Indie Hackers, Ollama,
+  Suno, guns.lol, Bear Blog and Nekoweb. Each one was checked live before it went in:
+  real accounts are found on it and made-up names are not.
+
 ## 2.16.0 (2026-12-30)
 
 ### Added

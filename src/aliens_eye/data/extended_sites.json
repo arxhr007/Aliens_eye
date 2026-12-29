@@ -14973,23 +14973,14 @@
       "upstream_name": "Ccm"
     },
     "ccmixter": {
-      "url": "http://ccmixter.org/people/{}/profile",
-      "check_type": "message",
-      "presence": [
-        "Member since"
-      ],
-      "absence": [
-        "ERROR(2)",
-        "Sorry, we don't know who that is..."
-      ],
+      "url": "https://ccmixter.org/people/{}",
+      "check_type": "status_code",
       "follow_redirects": true,
       "tags": [
-        "music",
-        "sharing"
+        "music"
       ],
-      "disabled": true,
-      "source": "maigret",
-      "upstream_name": "Ccmixter"
+      "source": "aliens-eye",
+      "upstream_name": "ccmixter"
     },
     "cd-action": {
       "url": "https://cdaction.pl/uzytkownicy/{}",
@@ -164186,6 +164177,3419 @@
       "follow_redirects": true,
       "source": "aliens-eye",
       "upstream_name": "花瓣网"
+    },
+    "adplist": {
+      "url": "https://adplist.org/mentors/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business",
+        "professional"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "adplist"
+    },
+    "aipi.social": {
+      "url": "https://aipi.social/@{}",
+      "probe_url": "https://aipi.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "aipi.social"
+    },
+    "annict": {
+      "url": "https://annict.com/@{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "anime",
+        "jp"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "annict"
+    },
+    "apobangpo.space": {
+      "url": "https://apobangpo.space/@{}",
+      "probe_url": "https://apobangpo.space/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "apobangpo.space"
+    },
+    "archaeo.social": {
+      "url": "https://archaeo.social/@{}",
+      "probe_url": "https://archaeo.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "archaeo.social"
+    },
+    "archidekt": {
+      "url": "https://archidekt.com/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "gaming",
+        "hobby"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "archidekt"
+    },
+    "arvr.social": {
+      "url": "https://arvr.social/@{}",
+      "probe_url": "https://arvr.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "arvr.social"
+    },
+    "babka.social": {
+      "url": "https://babka.social/@{}",
+      "probe_url": "https://babka.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "babka.social"
+    },
+    "bahn.social": {
+      "url": "https://bahn.social/@{}",
+      "probe_url": "https://bahn.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "bahn.social"
+    },
+    "bark.lgbt": {
+      "url": "https://bark.lgbt/@{}",
+      "probe_url": "https://bark.lgbt/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "bark.lgbt"
+    },
+    "bearblog": {
+      "url": "https://{}.bearblog.dev/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "bearblog",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "beehiiv": {
+      "url": "https://{}.beehiiv.com/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "beehiiv",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "bigcartel": {
+      "url": "https://{}.bigcartel.com/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "shopping"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "bigcartel",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "bio.link": {
+      "url": "https://bio.link/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "bio.link"
+    },
+    "bio.site": {
+      "url": "https://bio.site/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "bio.site"
+    },
+    "biolink.website": {
+      "url": "https://biolink.website/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "biolink.website"
+    },
+    "blorbo.social": {
+      "url": "https://blorbo.social/@{}",
+      "probe_url": "https://blorbo.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "blorbo.social"
+    },
+    "bologna.one": {
+      "url": "https://bologna.one/@{}",
+      "probe_url": "https://bologna.one/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "bologna.one"
+    },
+    "bonn.social": {
+      "url": "https://bonn.social/@{}",
+      "probe_url": "https://bonn.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "bonn.social"
+    },
+    "booksie": {
+      "url": "https://booksie.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "social",
+        "writing"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "booksie"
+    },
+    "bricksafe": {
+      "url": "https://bricksafe.com/pages/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "hobby"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "bricksafe"
+    },
+    "burningboard.net": {
+      "url": "https://burningboard.net/@{}",
+      "probe_url": "https://burningboard.net/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "burningboard.net"
+    },
+    "c7.io": {
+      "url": "https://c7.io/@{}",
+      "probe_url": "https://c7.io/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "c7.io"
+    },
+    "cal.com": {
+      "url": "https://cal.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "cal.com"
+    },
+    "campsite.bio": {
+      "url": "https://campsite.bio/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "campsite.bio"
+    },
+    "cara": {
+      "url": "https://cara.app/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "cara"
+    },
+    "catarse": {
+      "url": "https://www.catarse.me/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "br",
+        "finance"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "catarse"
+    },
+    "challonge": {
+      "url": "https://challonge.com/users/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "gaming"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "challonge",
+      "presence": [
+        "'s Profile - "
+      ],
+      "absence": [
+        "Tournament Brackets - Single"
+      ]
+    },
+    "clojars": {
+      "url": "https://clojars.org/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "clojars"
+    },
+    "comicfury": {
+      "url": "https://comicfury.com/profile.php?username={}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "reading"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "comicfury",
+      "presence": [
+        "'s Profile - Comic Fury"
+      ],
+      "absence": [
+        "<title>Error! - Comic Fury"
+      ]
+    },
+    "commaful": {
+      "url": "https://www.commaful.com/play/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "social",
+        "writing"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "commaful"
+    },
+    "commentcamarche": {
+      "url": "https://www.commentcamarche.net/profile/user/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "fr",
+        "tech"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "commentcamarche"
+    },
+    "connectop.us": {
+      "url": "https://connectop.us/@{}",
+      "probe_url": "https://connectop.us/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "connectop.us"
+    },
+    "contra": {
+      "url": "https://contra.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business",
+        "design"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "contra"
+    },
+    "crd.co": {
+      "url": "https://{}.crd.co/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "crd.co",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "cultur.social": {
+      "url": "https://cultur.social/@{}",
+      "probe_url": "https://cultur.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "cultur.social"
+    },
+    "cupoftea.social": {
+      "url": "https://cupoftea.social/@{}",
+      "probe_url": "https://cupoftea.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "cupoftea.social"
+    },
+    "cyberplace.social": {
+      "url": "https://cyberplace.social/@{}",
+      "probe_url": "https://cyberplace.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "cyberplace.social"
+    },
+    "daily.dev": {
+      "url": "https://app.daily.dev/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "daily.dev"
+    },
+    "darmstadt.social": {
+      "url": "https://darmstadt.social/@{}",
+      "probe_url": "https://darmstadt.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "darmstadt.social"
+    },
+    "datasci.social": {
+      "url": "https://datasci.social/@{}",
+      "probe_url": "https://datasci.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "datasci.social"
+    },
+    "devianze.city": {
+      "url": "https://devianze.city/@{}",
+      "probe_url": "https://devianze.city/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "devianze.city"
+    },
+    "direct.me": {
+      "url": "https://direct.me/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "direct.me"
+    },
+    "discuss.systems": {
+      "url": "https://discuss.systems/@{}",
+      "probe_url": "https://discuss.systems/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "discuss.systems"
+    },
+    "dmv.community": {
+      "url": "https://dmv.community/@{}",
+      "probe_url": "https://dmv.community/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "dmv.community"
+    },
+    "dndbeyond": {
+      "url": "https://www.dndbeyond.com/members/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "gaming"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "dndbeyond"
+    },
+    "donphan.social": {
+      "url": "https://donphan.social/@{}",
+      "probe_url": "https://donphan.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "donphan.social"
+    },
+    "dresden.network": {
+      "url": "https://dresden.network/@{}",
+      "probe_url": "https://dresden.network/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "dresden.network"
+    },
+    "drupal.community": {
+      "url": "https://drupal.community/@{}",
+      "probe_url": "https://drupal.community/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "drupal.community"
+    },
+    "elekk.xyz": {
+      "url": "https://elekk.xyz/@{}",
+      "probe_url": "https://elekk.xyz/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "elekk.xyz"
+    },
+    "en.osm.town": {
+      "url": "https://en.osm.town/@{}",
+      "probe_url": "https://en.osm.town/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "en.osm.town"
+    },
+    "epicure.social": {
+      "url": "https://epicure.social/@{}",
+      "probe_url": "https://epicure.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "epicure.social"
+    },
+    "epsilon.social": {
+      "url": "https://epsilon.social/@{}",
+      "probe_url": "https://epsilon.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "epsilon.social"
+    },
+    "est.social": {
+      "url": "https://est.social/@{}",
+      "probe_url": "https://est.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "est.social"
+    },
+    "eupolicy.social": {
+      "url": "https://eupolicy.social/@{}",
+      "probe_url": "https://eupolicy.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "eupolicy.social"
+    },
+    "fairmove.net": {
+      "url": "https://fairmove.net/@{}",
+      "probe_url": "https://fairmove.net/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "fairmove.net"
+    },
+    "famichiki.jp": {
+      "url": "https://famichiki.jp/@{}",
+      "probe_url": "https://famichiki.jp/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "famichiki.jp"
+    },
+    "fediscience.org": {
+      "url": "https://fediscience.org/@{}",
+      "probe_url": "https://fediscience.org/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "fediscience.org"
+    },
+    "feds.lol": {
+      "url": "https://feds.lol/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "feds.lol"
+    },
+    "flat.io": {
+      "url": "https://flat.io/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "music"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "flat.io"
+    },
+    "flipboard.social": {
+      "url": "https://flipboard.social/@{}",
+      "probe_url": "https://flipboard.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "flipboard.social"
+    },
+    "flowpage": {
+      "url": "https://flow.page/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "flowpage"
+    },
+    "forex factory": {
+      "url": "https://www.forexfactory.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "finance",
+        "forum"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "forex factory"
+    },
+    "frankfurt.social": {
+      "url": "https://frankfurt.social/@{}",
+      "probe_url": "https://frankfurt.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "frankfurt.social"
+    },
+    "freiburg.social": {
+      "url": "https://freiburg.social/@{}",
+      "probe_url": "https://freiburg.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "freiburg.social"
+    },
+    "friendsofdesoto.social": {
+      "url": "https://friendsofdesoto.social/@{}",
+      "probe_url": "https://friendsofdesoto.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "friendsofdesoto.social"
+    },
+    "frikiverse.zone": {
+      "url": "https://frikiverse.zone/@{}",
+      "probe_url": "https://frikiverse.zone/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "frikiverse.zone"
+    },
+    "frontrange.co": {
+      "url": "https://frontrange.co/@{}",
+      "probe_url": "https://frontrange.co/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "frontrange.co"
+    },
+    "fulda.social": {
+      "url": "https://fulda.social/@{}",
+      "probe_url": "https://fulda.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "fulda.social"
+    },
+    "furries.club": {
+      "url": "https://furries.club/@{}",
+      "probe_url": "https://furries.club/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "furries.club"
+    },
+    "furry.engineer": {
+      "url": "https://furry.engineer/@{}",
+      "probe_url": "https://furry.engineer/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "furry.engineer"
+    },
+    "gamepad.club": {
+      "url": "https://gamepad.club/@{}",
+      "probe_url": "https://gamepad.club/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "gamepad.club"
+    },
+    "gamerstavern.online": {
+      "url": "https://gamerstavern.online/@{}",
+      "probe_url": "https://gamerstavern.online/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "gamerstavern.online"
+    },
+    "ghost.io": {
+      "url": "https://{}.ghost.io/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "ghost.io",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "glasgow.social": {
+      "url": "https://glasgow.social/@{}",
+      "probe_url": "https://glasgow.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "glasgow.social"
+    },
+    "glass": {
+      "url": "https://glass.photo/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "photo",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "glass"
+    },
+    "graz.social": {
+      "url": "https://graz.social/@{}",
+      "probe_url": "https://graz.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "graz.social"
+    },
+    "guns.lol": {
+      "url": "https://guns.lol/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "guns.lol",
+      "presence": [
+        " | guns.lol</title>"
+      ],
+      "absence": [
+        "<title>guns.lol: Everything"
+      ]
+    },
+    "hangar": {
+      "url": "https://hangar.papermc.io/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding",
+        "gaming"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hangar"
+    },
+    "hardcover": {
+      "url": "https://hardcover.app/@{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "reading",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hardcover"
+    },
+    "hashnode blog": {
+      "url": "https://{}.hashnode.dev/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog",
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hashnode blog",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "hatena bookmark": {
+      "url": "https://b.hatena.ne.jp/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "jp",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hatena bookmark"
+    },
+    "haunt.gg": {
+      "url": "https://haunt.gg/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "haunt.gg",
+      "presence": [
+        "<title>haunt.gg | @"
+      ],
+      "absence": [
+        "<title>haunt.gg</title>"
+      ]
+    },
+    "hear-me.social": {
+      "url": "https://hear-me.social/@{}",
+      "probe_url": "https://hear-me.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "hear-me.social"
+    },
+    "hearthis.at": {
+      "url": "https://hearthis.at/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "music",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hearthis.at"
+    },
+    "hello poetry": {
+      "url": "https://hellopoetry.com/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "social",
+        "writing"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hello poetry"
+    },
+    "hex.pm": {
+      "url": "https://hex.pm/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hex.pm"
+    },
+    "hey.xyz": {
+      "url": "https://hey.xyz/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "crypto",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hey.xyz"
+    },
+    "heylink.me": {
+      "url": "https://heylink.me/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "heylink.me"
+    },
+    "hipolink": {
+      "url": "https://hipolink.net/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hipolink"
+    },
+    "hometech.social": {
+      "url": "https://hometech.social/@{}",
+      "probe_url": "https://hometech.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "hometech.social"
+    },
+    "hoo.be": {
+      "url": "https://hoo.be/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "hoo.be"
+    },
+    "howlongtobeat": {
+      "url": "https://howlongtobeat.com/user/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "gaming"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "howlongtobeat"
+    },
+    "ieji.de": {
+      "url": "https://ieji.de/@{}",
+      "probe_url": "https://ieji.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "ieji.de"
+    },
+    "indie hackers": {
+      "url": "https://www.indiehackers.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "indie hackers"
+    },
+    "indieauthors.social": {
+      "url": "https://indieauthors.social/@{}",
+      "probe_url": "https://indieauthors.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "indieauthors.social"
+    },
+    "indieweb.social": {
+      "url": "https://indieweb.social/@{}",
+      "probe_url": "https://indieweb.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "indieweb.social"
+    },
+    "inkitt": {
+      "url": "https://www.inkitt.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "reading",
+        "writing"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "inkitt"
+    },
+    "inprnt": {
+      "url": "https://www.inprnt.com/gallery/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "shopping"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "inprnt"
+    },
+    "ioc.exchange": {
+      "url": "https://ioc.exchange/@{}",
+      "probe_url": "https://ioc.exchange/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "ioc.exchange"
+    },
+    "jazztodon.com": {
+      "url": "https://jazztodon.com/@{}",
+      "probe_url": "https://jazztodon.com/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "jazztodon.com"
+    },
+    "karlsruhe-social.de": {
+      "url": "https://karlsruhe-social.de/@{}",
+      "probe_url": "https://karlsruhe-social.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "karlsruhe-social.de"
+    },
+    "katholisch.social": {
+      "url": "https://katholisch.social/@{}",
+      "probe_url": "https://katholisch.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "katholisch.social"
+    },
+    "kattis": {
+      "url": "https://open.kattis.com/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "kattis"
+    },
+    "know your meme": {
+      "url": "https://knowyourmeme.com/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "know your meme"
+    },
+    "koalendar": {
+      "url": "https://koalendar.com/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "koalendar"
+    },
+    "kurry.social": {
+      "url": "https://kurry.social/@{}",
+      "probe_url": "https://kurry.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "kurry.social"
+    },
+    "layers.to": {
+      "url": "https://layers.to/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "design",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "layers.to"
+    },
+    "leipzig.town": {
+      "url": "https://leipzig.town/@{}",
+      "probe_url": "https://leipzig.town/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "leipzig.town"
+    },
+    "lewacki.space": {
+      "url": "https://lewacki.space/@{}",
+      "probe_url": "https://lewacki.space/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "lewacki.space"
+    },
+    "library.love": {
+      "url": "https://library.love/@{}",
+      "probe_url": "https://library.love/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "library.love"
+    },
+    "link.me": {
+      "url": "https://link.me/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "link.me"
+    },
+    "livellosegreto.it": {
+      "url": "https://livellosegreto.it/@{}",
+      "probe_url": "https://livellosegreto.it/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "livellosegreto.it"
+    },
+    "lsbt.me": {
+      "url": "https://lsbt.me/@{}",
+      "probe_url": "https://lsbt.me/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "lsbt.me"
+    },
+    "ludosphere.fr": {
+      "url": "https://ludosphere.fr/@{}",
+      "probe_url": "https://ludosphere.fr/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "ludosphere.fr"
+    },
+    "m.otter.homes": {
+      "url": "https://m.otter.homes/@{}",
+      "probe_url": "https://m.otter.homes/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "m.otter.homes"
+    },
+    "manylink": {
+      "url": "https://manylink.co/@{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "manylink",
+      "presence": [
+        ") on Manylink</title>"
+      ],
+      "absence": [
+        "<title>Manylink</title>"
+      ]
+    },
+    "mapstodon.space": {
+      "url": "https://mapstodon.space/@{}",
+      "probe_url": "https://mapstodon.space/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mapstodon.space"
+    },
+    "mast.dragon-fly.club": {
+      "url": "https://mast.dragon-fly.club/@{}",
+      "probe_url": "https://mast.dragon-fly.club/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mast.dragon-fly.club"
+    },
+    "mast.hpc.social": {
+      "url": "https://mast.hpc.social/@{}",
+      "probe_url": "https://mast.hpc.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mast.hpc.social"
+    },
+    "masto.nyc": {
+      "url": "https://masto.nyc/@{}",
+      "probe_url": "https://masto.nyc/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "masto.nyc"
+    },
+    "masto.pt": {
+      "url": "https://masto.pt/@{}",
+      "probe_url": "https://masto.pt/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "masto.pt"
+    },
+    "masto.yttrx.com": {
+      "url": "https://masto.yttrx.com/@{}",
+      "probe_url": "https://masto.yttrx.com/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "masto.yttrx.com"
+    },
+    "mastodon.africa": {
+      "url": "https://mastodon.africa/@{}",
+      "probe_url": "https://mastodon.africa/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.africa"
+    },
+    "mastodon.au": {
+      "url": "https://mastodon.au/@{}",
+      "probe_url": "https://mastodon.au/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.au"
+    },
+    "mastodon.berlin": {
+      "url": "https://mastodon.berlin/@{}",
+      "probe_url": "https://mastodon.berlin/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.berlin"
+    },
+    "mastodon.bida.im": {
+      "url": "https://mastodon.bida.im/@{}",
+      "probe_url": "https://mastodon.bida.im/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.bida.im"
+    },
+    "mastodon.cl": {
+      "url": "https://mastodon.cl/@{}",
+      "probe_url": "https://mastodon.cl/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.cl"
+    },
+    "mastodon.com.br": {
+      "url": "https://mastodon.com.br/@{}",
+      "probe_url": "https://mastodon.com.br/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.com.br"
+    },
+    "mastodon.com.pl": {
+      "url": "https://mastodon.com.pl/@{}",
+      "probe_url": "https://mastodon.com.pl/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.com.pl"
+    },
+    "mastodon.cr": {
+      "url": "https://mastodon.cr/@{}",
+      "probe_url": "https://mastodon.cr/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.cr"
+    },
+    "mastodon.de": {
+      "url": "https://mastodon.de/@{}",
+      "probe_url": "https://mastodon.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.de"
+    },
+    "mastodon.energy": {
+      "url": "https://mastodon.energy/@{}",
+      "probe_url": "https://mastodon.energy/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.energy"
+    },
+    "mastodon.eus": {
+      "url": "https://mastodon.eus/@{}",
+      "probe_url": "https://mastodon.eus/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.eus"
+    },
+    "mastodon.gal": {
+      "url": "https://mastodon.gal/@{}",
+      "probe_url": "https://mastodon.gal/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.gal"
+    },
+    "mastodon.ie": {
+      "url": "https://mastodon.ie/@{}",
+      "probe_url": "https://mastodon.ie/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.ie"
+    },
+    "mastodon.ml": {
+      "url": "https://mastodon.ml/@{}",
+      "probe_url": "https://mastodon.ml/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.ml"
+    },
+    "mastodon.nu": {
+      "url": "https://mastodon.nu/@{}",
+      "probe_url": "https://mastodon.nu/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.nu"
+    },
+    "mastodon.pnpde.social": {
+      "url": "https://mastodon.pnpde.social/@{}",
+      "probe_url": "https://mastodon.pnpde.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.pnpde.social"
+    },
+    "mastodon.tn": {
+      "url": "https://mastodon.tn/@{}",
+      "probe_url": "https://mastodon.tn/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.tn"
+    },
+    "mastodon.uy": {
+      "url": "https://mastodon.uy/@{}",
+      "probe_url": "https://mastodon.uy/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.uy"
+    },
+    "mastodon.wien": {
+      "url": "https://mastodon.wien/@{}",
+      "probe_url": "https://mastodon.wien/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodon.wien"
+    },
+    "mastodontech.de": {
+      "url": "https://mastodontech.de/@{}",
+      "probe_url": "https://mastodontech.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodontech.de"
+    },
+    "mastodontti.fi": {
+      "url": "https://mastodontti.fi/@{}",
+      "probe_url": "https://mastodontti.fi/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mastodontti.fi"
+    },
+    "mataroa": {
+      "url": "https://{}.mataroa.blog/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "mataroa",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "mathstodon.xyz": {
+      "url": "https://mathstodon.xyz/@{}",
+      "probe_url": "https://mathstodon.xyz/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mathstodon.xyz"
+    },
+    "mementomori.social": {
+      "url": "https://mementomori.social/@{}",
+      "probe_url": "https://mementomori.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mementomori.social"
+    },
+    "metalhead.club": {
+      "url": "https://metalhead.club/@{}",
+      "probe_url": "https://metalhead.club/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "metalhead.club"
+    },
+    "milkshake": {
+      "url": "https://msha.ke/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "milkshake"
+    },
+    "mograph.social": {
+      "url": "https://mograph.social/@{}",
+      "probe_url": "https://mograph.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mograph.social"
+    },
+    "momou.social": {
+      "url": "https://momou.social/@{}",
+      "probe_url": "https://momou.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "momou.social"
+    },
+    "mountains.social": {
+      "url": "https://mountains.social/@{}",
+      "probe_url": "https://mountains.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mountains.social"
+    },
+    "moxfield": {
+      "url": "https://www.moxfield.com/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "gaming",
+        "hobby"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "moxfield"
+    },
+    "mstdn.animexx.de": {
+      "url": "https://mstdn.animexx.de/@{}",
+      "probe_url": "https://mstdn.animexx.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mstdn.animexx.de"
+    },
+    "mstdn.dk": {
+      "url": "https://mstdn.dk/@{}",
+      "probe_url": "https://mstdn.dk/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mstdn.dk"
+    },
+    "muenchen.social": {
+      "url": "https://muenchen.social/@{}",
+      "probe_url": "https://muenchen.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "muenchen.social"
+    },
+    "muri.network": {
+      "url": "https://muri.network/@{}",
+      "probe_url": "https://muri.network/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "muri.network"
+    },
+    "musicboard": {
+      "url": "https://musicboard.app/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "music",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "musicboard",
+      "presence": [
+        " profile - Musicboard</title>"
+      ],
+      "absence": [
+        "<title>Musicboard - Ratings"
+      ]
+    },
+    "musician.social": {
+      "url": "https://musician.social/@{}",
+      "probe_url": "https://musician.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "musician.social"
+    },
+    "musicworld.social": {
+      "url": "https://musicworld.social/@{}",
+      "probe_url": "https://musicworld.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "musicworld.social"
+    },
+    "mustard.blog": {
+      "url": "https://mustard.blog/@{}",
+      "probe_url": "https://mustard.blog/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "mustard.blog"
+    },
+    "nekoweb": {
+      "url": "https://{}.nekoweb.org/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "nekoweb",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "neocities site": {
+      "url": "https://neocities.org/site/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "neocities site"
+    },
+    "nerdculture.de": {
+      "url": "https://nerdculture.de/@{}",
+      "probe_url": "https://nerdculture.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "nerdculture.de"
+    },
+    "nightcafe": {
+      "url": "https://creator.nightcafe.studio/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "nightcafe"
+    },
+    "noc.social": {
+      "url": "https://noc.social/@{}",
+      "probe_url": "https://noc.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "noc.social"
+    },
+    "norden.social": {
+      "url": "https://norden.social/@{}",
+      "probe_url": "https://norden.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "norden.social"
+    },
+    "notist": {
+      "url": "https://noti.st/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "notist"
+    },
+    "nrw.social": {
+      "url": "https://nrw.social/@{}",
+      "probe_url": "https://nrw.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "nrw.social"
+    },
+    "nwb.social": {
+      "url": "https://nwb.social/@{}",
+      "probe_url": "https://nwb.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "nwb.social"
+    },
+    "ollama": {
+      "url": "https://ollama.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "ai",
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "ollama"
+    },
+    "openclipart": {
+      "url": "https://openclipart.org/artist/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "openclipart"
+    },
+    "opencoaster.net": {
+      "url": "https://opencoaster.net/@{}",
+      "probe_url": "https://opencoaster.net/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "opencoaster.net"
+    },
+    "organica.social": {
+      "url": "https://organica.social/@{}",
+      "probe_url": "https://organica.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "organica.social"
+    },
+    "oslo.town": {
+      "url": "https://oslo.town/@{}",
+      "probe_url": "https://oslo.town/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "oslo.town"
+    },
+    "p5.js editor": {
+      "url": "https://editor.p5js.org/{}/sketches",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "p5.js editor"
+    },
+    "paragraph.xyz": {
+      "url": "https://paragraph.xyz/@{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "blog",
+        "crypto"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "paragraph.xyz"
+    },
+    "peing": {
+      "url": "https://peing.net/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "jp",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "peing",
+      "presence": [
+        "s Questionbox | Questionbox</title>"
+      ],
+      "absence": [
+        "<title>User does not exist"
+      ]
+    },
+    "peoplemaking.games": {
+      "url": "https://peoplemaking.games/@{}",
+      "probe_url": "https://peoplemaking.games/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "peoplemaking.games"
+    },
+    "photocrowd": {
+      "url": "https://www.photocrowd.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "photo",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "photocrowd"
+    },
+    "phpc.social": {
+      "url": "https://phpc.social/@{}",
+      "probe_url": "https://phpc.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "phpc.social"
+    },
+    "pixabay": {
+      "url": "https://pixabay.com/users/{}/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "photo"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "pixabay"
+    },
+    "pixieset": {
+      "url": "https://{}.pixieset.com/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "photo"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "pixieset",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "planetearth.social": {
+      "url": "https://planetearth.social/@{}",
+      "probe_url": "https://planetearth.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "planetearth.social"
+    },
+    "pointless.chat": {
+      "url": "https://pointless.chat/@{}",
+      "probe_url": "https://pointless.chat/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "pointless.chat"
+    },
+    "poliversity.it": {
+      "url": "https://poliversity.it/@{}",
+      "probe_url": "https://poliversity.it/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "poliversity.it"
+    },
+    "privacysafe.social": {
+      "url": "https://privacysafe.social/@{}",
+      "probe_url": "https://privacysafe.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "privacysafe.social"
+    },
+    "pronouns.cc": {
+      "url": "https://pronouns.cc/@{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "pronouns.cc"
+    },
+    "puntarella.party": {
+      "url": "https://puntarella.party/@{}",
+      "probe_url": "https://puntarella.party/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "puntarella.party"
+    },
+    "qaf.men": {
+      "url": "https://qaf.men/@{}",
+      "probe_url": "https://qaf.men/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "qaf.men"
+    },
+    "retro-gaiden.com": {
+      "url": "https://retro-gaiden.com/@{}",
+      "probe_url": "https://retro-gaiden.com/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "retro-gaiden.com"
+    },
+    "retro.pizza": {
+      "url": "https://retro.pizza/@{}",
+      "probe_url": "https://retro.pizza/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "retro.pizza"
+    },
+    "rivals.space": {
+      "url": "https://rivals.space/@{}",
+      "probe_url": "https://rivals.space/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "rivals.space"
+    },
+    "rollenspiel.social": {
+      "url": "https://rollenspiel.social/@{}",
+      "probe_url": "https://rollenspiel.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "rollenspiel.social"
+    },
+    "ruby.social": {
+      "url": "https://ruby.social/@{}",
+      "probe_url": "https://ruby.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "ruby.social"
+    },
+    "ruhr.social": {
+      "url": "https://ruhr.social/@{}",
+      "probe_url": "https://ruhr.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "ruhr.social"
+    },
+    "sakurajima.moe": {
+      "url": "https://sakurajima.moe/@{}",
+      "probe_url": "https://sakurajima.moe/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "sakurajima.moe"
+    },
+    "savee": {
+      "url": "https://savee.com/{}/",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "design",
+        "photo"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "savee",
+      "presence": [
+        ") – Savee</title>"
+      ],
+      "absence": [
+        ">Savee</title>"
+      ]
+    },
+    "shelter.moe": {
+      "url": "https://shelter.moe/@{}",
+      "probe_url": "https://shelter.moe/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "shelter.moe"
+    },
+    "snabelen.no": {
+      "url": "https://snabelen.no/@{}",
+      "probe_url": "https://snabelen.no/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "snabelen.no"
+    },
+    "socel.net": {
+      "url": "https://socel.net/@{}",
+      "probe_url": "https://socel.net/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "socel.net"
+    },
+    "social.anoxinon.de": {
+      "url": "https://social.anoxinon.de/@{}",
+      "probe_url": "https://social.anoxinon.de/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.anoxinon.de"
+    },
+    "social.cologne": {
+      "url": "https://social.cologne/@{}",
+      "probe_url": "https://social.cologne/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.cologne"
+    },
+    "social.linux.pizza": {
+      "url": "https://social.linux.pizza/@{}",
+      "probe_url": "https://social.linux.pizza/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.linux.pizza"
+    },
+    "social.politicaconciencia.org": {
+      "url": "https://social.politicaconciencia.org/@{}",
+      "probe_url": "https://social.politicaconciencia.org/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.politicaconciencia.org"
+    },
+    "social.sciences.re": {
+      "url": "https://social.sciences.re/@{}",
+      "probe_url": "https://social.sciences.re/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.sciences.re"
+    },
+    "social.silicon.moe": {
+      "url": "https://social.silicon.moe/@{}",
+      "probe_url": "https://social.silicon.moe/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.silicon.moe"
+    },
+    "social.spejset.org": {
+      "url": "https://social.spejset.org/@{}",
+      "probe_url": "https://social.spejset.org/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.spejset.org"
+    },
+    "social.vivaldi.net": {
+      "url": "https://social.vivaldi.net/@{}",
+      "probe_url": "https://social.vivaldi.net/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "social.vivaldi.net"
+    },
+    "socialbc.ca": {
+      "url": "https://socialbc.ca/@{}",
+      "probe_url": "https://socialbc.ca/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "socialbc.ca"
+    },
+    "solo.to": {
+      "url": "https://solo.to/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "solo.to"
+    },
+    "sourcehut": {
+      "url": "https://git.sr.ht/~{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "sourcehut"
+    },
+    "spore.social": {
+      "url": "https://spore.social/@{}",
+      "probe_url": "https://spore.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "spore.social"
+    },
+    "stan.store": {
+      "url": "https://stan.store/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "creator",
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "stan.store"
+    },
+    "stocktwits": {
+      "url": "https://stocktwits.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "finance",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "stocktwits"
+    },
+    "straw.page": {
+      "url": "https://{}.straw.page/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "straw.page",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "subscribestar": {
+      "url": "https://www.subscribestar.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "creator"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "subscribestar"
+    },
+    "sueden.social": {
+      "url": "https://sueden.social/@{}",
+      "probe_url": "https://sueden.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "sueden.social"
+    },
+    "sunny.garden": {
+      "url": "https://sunny.garden/@{}",
+      "probe_url": "https://sunny.garden/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "sunny.garden"
+    },
+    "suno": {
+      "url": "https://suno.com/@{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "ai",
+        "music"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "suno"
+    },
+    "syzito.xyz": {
+      "url": "https://syzito.xyz/@{}",
+      "probe_url": "https://syzito.xyz/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "syzito.xyz"
+    },
+    "tapas": {
+      "url": "https://tapas.io/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "reading"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "tapas"
+    },
+    "taste.io": {
+      "url": "https://taste.io/users/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "movies"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "taste.io"
+    },
+    "teepublic": {
+      "url": "https://www.teepublic.com/user/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "shopping"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "teepublic",
+      "presence": [
+        "<title>T-Shirts by "
+      ],
+      "absence": [
+        "<title>TeePublic</title>"
+      ]
+    },
+    "thangs": {
+      "url": "https://thangs.com/designer/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "3d"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "thangs"
+    },
+    "theatl.social": {
+      "url": "https://theatl.social/@{}",
+      "probe_url": "https://theatl.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "theatl.social"
+    },
+    "theblower.au": {
+      "url": "https://theblower.au/@{}",
+      "probe_url": "https://theblower.au/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "theblower.au"
+    },
+    "thecanadian.social": {
+      "url": "https://thecanadian.social/@{}",
+      "probe_url": "https://thecanadian.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "thecanadian.social"
+    },
+    "thingiverse designs": {
+      "url": "https://www.thingiverse.com/{}/designs",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "3d"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "thingiverse designs",
+      "presence": [
+        "<title>Designs - "
+      ],
+      "absence": [
+        "<title>Thingiverse - The community"
+      ]
+    },
+    "throne": {
+      "url": "https://throne.com/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "creator",
+        "shopping"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "throne",
+      "presence": [
+        " - Wishlist | Throne</title>"
+      ],
+      "absence": [
+        "<title data-next-head=\"\">Throne | Wishlist for"
+      ]
+    },
+    "tidycal": {
+      "url": "https://tidycal.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "tidycal"
+    },
+    "tilde.zone": {
+      "url": "https://tilde.zone/@{}",
+      "probe_url": "https://tilde.zone/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "tilde.zone"
+    },
+    "tildes": {
+      "url": "https://tildes.net/user/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "discussion",
+        "social"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "tildes"
+    },
+    "tipeee": {
+      "url": "https://tipeee.com/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "creator",
+        "finance"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "tipeee"
+    },
+    "toot.funami.tech": {
+      "url": "https://toot.funami.tech/@{}",
+      "probe_url": "https://toot.funami.tech/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.funami.tech"
+    },
+    "toot.kif.rocks": {
+      "url": "https://toot.kif.rocks/@{}",
+      "probe_url": "https://toot.kif.rocks/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.kif.rocks"
+    },
+    "toot.paris": {
+      "url": "https://toot.paris/@{}",
+      "probe_url": "https://toot.paris/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.paris"
+    },
+    "toot.re": {
+      "url": "https://toot.re/@{}",
+      "probe_url": "https://toot.re/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.re"
+    },
+    "toot.si": {
+      "url": "https://toot.si/@{}",
+      "probe_url": "https://toot.si/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.si"
+    },
+    "toot.wales": {
+      "url": "https://toot.wales/@{}",
+      "probe_url": "https://toot.wales/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "toot.wales"
+    },
+    "tooting.ch": {
+      "url": "https://tooting.ch/@{}",
+      "probe_url": "https://tooting.ch/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "tooting.ch"
+    },
+    "town.voyager.blue": {
+      "url": "https://town.voyager.blue/@{}",
+      "probe_url": "https://town.voyager.blue/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "town.voyager.blue"
+    },
+    "tuiter.rocks": {
+      "url": "https://tuiter.rocks/@{}",
+      "probe_url": "https://tuiter.rocks/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "tuiter.rocks"
+    },
+    "umbracocommunity.social": {
+      "url": "https://umbracocommunity.social/@{}",
+      "probe_url": "https://umbracocommunity.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "umbracocommunity.social"
+    },
+    "union.place": {
+      "url": "https://union.place/@{}",
+      "probe_url": "https://union.place/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "union.place"
+    },
+    "uri.life": {
+      "url": "https://uri.life/@{}",
+      "probe_url": "https://uri.life/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "uri.life"
+    },
+    "veganism.social": {
+      "url": "https://veganism.social/@{}",
+      "probe_url": "https://veganism.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "veganism.social"
+    },
+    "vkl.world": {
+      "url": "https://vkl.world/@{}",
+      "probe_url": "https://vkl.world/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "vkl.world"
+    },
+    "vocadb": {
+      "url": "https://vocadb.net/Profile/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "anime",
+        "music"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "vocadb"
+    },
+    "w3c.social": {
+      "url": "https://w3c.social/@{}",
+      "probe_url": "https://w3c.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "w3c.social"
+    },
+    "wargamers.social": {
+      "url": "https://wargamers.social/@{}",
+      "probe_url": "https://wargamers.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "wargamers.social"
+    },
+    "webtoons creator": {
+      "url": "https://www.webtoons.com/en/creator/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "art",
+        "reading"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "webtoons creator"
+    },
+    "wehavecookies.social": {
+      "url": "https://wehavecookies.social/@{}",
+      "probe_url": "https://wehavecookies.social/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "wehavecookies.social"
+    },
+    "wellfound": {
+      "url": "https://wellfound.com/u/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business",
+        "professional"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "wellfound"
+    },
+    "woodworking.group": {
+      "url": "https://woodworking.group/@{}",
+      "probe_url": "https://woodworking.group/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "woodworking.group"
+    },
+    "woof.tech": {
+      "url": "https://woof.tech/@{}",
+      "probe_url": "https://woof.tech/api/v1/accounts/lookup?acct={}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "username_regex": "^[a-zA-Z0-9_]+$",
+      "tags": [
+        "mastodon",
+        "social"
+      ],
+      "engine": "Mastodon",
+      "source": "aliens-eye",
+      "upstream_name": "woof.tech"
+    },
+    "world anvil": {
+      "url": "https://www.worldanvil.com/author/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "gaming",
+        "writing"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "world anvil"
+    },
+    "zcal": {
+      "url": "https://zcal.co/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "business"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "zcal"
+    },
+    "zenfolio": {
+      "url": "https://{}.zenfolio.com/",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "photo"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "zenfolio",
+      "username_regex": "^[a-zA-Z0-9-]{1,63}$"
+    },
+    "zenn": {
+      "url": "https://zenn.dev/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "coding",
+        "jp"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "zenn"
+    },
+    "zindi": {
+      "url": "https://zindi.africa/users/{}",
+      "check_type": "message",
+      "follow_redirects": true,
+      "tags": [
+        "ai",
+        "coding"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "zindi",
+      "presence": [
+        " - AI Builder on Zindi</title>"
+      ],
+      "absence": [
+        ">404 not found</title>"
+      ]
+    },
+    "znap.link": {
+      "url": "https://znap.link/{}",
+      "check_type": "status_code",
+      "follow_redirects": true,
+      "tags": [
+        "links"
+      ],
+      "source": "aliens-eye",
+      "upstream_name": "znap.link"
     }
   },
   "issues": [
