@@ -147,7 +147,7 @@ A Found must then survive three checks:
   the hit at Maybe (`--no-control-check` skips this, costing one extra request
   per Found)
 
-Catalog sites (maigret/sherlock-derived rules) additionally verify by
+Catalog sites with rules of their own additionally verify by
 presence/absence markers, error codes, `check_type`, custom headers/encodings,
 probe URLs, and handle-key matching on JSON API answers.
 
